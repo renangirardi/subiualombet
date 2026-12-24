@@ -21,7 +21,7 @@ vi.mock("@vercel/analytics/next", () => ({ Analytics: () => null }));
 vi.mock("@vercel/speed-insights/next", () => ({ SpeedInsights: () => null }));
 
 const optionsOf = (name: string) =>
-  loaded.get(name) as FontOptions & { display?: string };
+  loaded.get(name) as FontOptions & { display?: string; preload?: boolean };
 
 describe("RootLayout fonts", () => {
   const html = renderToStaticMarkup(<RootLayout>conteúdo</RootLayout>);
@@ -35,6 +35,10 @@ describe("RootLayout fonts", () => {
 
   it("criterion 3: serves Google Sans Medium for the Google button", () => {
     expect(optionsOf("Google_Sans").weight).toBe("500");
+  });
+
+  it("criterion 3: does not preload Google Sans, used by one view only", () => {
+    expect(optionsOf("Google_Sans").preload).toBe(false);
   });
 
   it.each([

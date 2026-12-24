@@ -11,6 +11,7 @@ import { cssRules } from "@/testing/cssRules";
 import styles from "./authViews.module.css";
 import { SignedInView } from "./SignedInView";
 import { SignedOutView } from "./SignedOutView";
+import { TestSignInSection } from "./TestSignInSection";
 import { UnavailableView } from "./UnavailableView";
 
 const sheets = [
@@ -20,6 +21,14 @@ const sheets = [
 const rules = sheets.flatMap((sheet) => [...sheet]);
 const rule = (selector: string) =>
   Object.assign({}, ...sheets.map((sheet) => sheet.get(selector)));
+// One entry per declaration, so that no later or longer form goes unread.
+const declared = rules.flatMap(([selector, declarations]) =>
+  Object.entries(declarations).map(([property, value]) => ({
+    selector,
+    property,
+    value,
+  })),
+);
 
 const action = async () => {};
 const signedOut = (
@@ -46,8 +55,25 @@ const unavailable = (
     signOutAction={action}
   />
 );
+const withTestSignIn = (
+  <SignedOutView
+    heading={messages.appName}
+    buttonLabel={messages.signIn.button}
+    message={null}
+    signInAction={action}
+  >
+    <TestSignInSection
+      heading={messages.testSignIn.heading}
+      note={messages.testSignIn.note}
+      problem={null}
+      choices={[{ value: "Ana", label: messages.testSignIn.button("Ana") }]}
+      signInAction={action}
+    />
+  </SignedOutView>
+);
 const views = [
   ["signed out", signedOut],
+  ["signed out, with the test sign-in", withTestSignIn],
   ["signed in", signedIn("https://example.com/a.png")],
   ["unavailable", unavailable],
 ] as const;
@@ -66,6 +92,9 @@ describe("visual-theme: colors and fonts in the stylesheets", () => {
   // Shapes that never hold text.
   const SHAPES = [".view::before", ".view::after", ".photo"];
   const token = (value = "") => /var\(--color-([a-z-]+)\)/.exec(value)?.[1];
+  // Every property that can color an edge: not radius, width, style or offset.
+  const EDGE =
+    /^(border|outline)(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?$/;
 
   it("criterion 1: text is only drawn in measured pairs", () => {
     const used = rules.flatMap(([selector, declarations]) => {
@@ -93,30 +122,40 @@ describe("visual-theme: colors and fonts in the stylesheets", () => {
           /^var\(--color-[a-z-]+\)$/,
         );
       }
-      const edge =
-        declarations["border-color"] ??
-        declarations.border ??
-        declarations.outline;
-      if (!edge || edge.endsWith("transparent")) continue;
+    }
+    for (const { selector, property, value } of declared) {
+      if (!EDGE.test(property) || value.endsWith("transparent")) continue;
       // Google's own stroke, inside its own white button.
       const allowed = selector === ".googleButton" ? ["google-stroke"] : EDGES;
-      expect(allowed, `${selector} edge`).toContain(token(edge));
+      const colors = value.match(/var\(--color-[a-z-]+\)/g) ?? [value];
+      for (const color of colors) {
+        expect(allowed, `${selector} ${property}`).toContain(token(color));
+      }
     }
   });
 
   it("criterion 2: only h1 takes the heading font, in bold", () => {
-    const fonts = rules
-      .filter(([, declarations]) => declarations["font-family"])
-      .map(([selector, declarations]) => [
-        selector,
-        declarations["font-family"],
+    const fonts = declared
+      .filter(({ property }) => /^font(-family)?$/.test(property))
+      .map(({ selector, property, value }) => [
+        `${selector} ${property}`,
+        value,
       ]);
     expect(Object.fromEntries(fonts)).toEqual({
-      body: "var(--font-family)",
-      h1: "var(--font-family-heading)",
-      ".googleButton": "var(--font-family-google)",
+      "body font-family": "var(--font-family)",
+      "h1 font-family": "var(--font-family-heading)",
+      ".googleButton font-family": "var(--font-family-google)",
+      // A button takes its parent's font; no heading may (it would lose its own).
+      ".button font": "inherit",
     });
     expect(rule("h1")["font-weight"]).toBe("700");
+    const otherWeights = declared.filter(
+      ({ selector, property, value }) =>
+        /\bh1\b/.test(selector) &&
+        property === "font-weight" &&
+        value !== "700",
+    );
+    expect(otherWeights).toEqual([]);
   });
 
   it("reads no CSS variable that nothing defines", () => {
@@ -204,13 +243,13 @@ describe("visual-theme: focus, photo and scene", () => {
   );
 
   it("criterion 4: no rule removes an outline", () => {
-    const removed = rules.filter(([, declarations]) =>
-      Object.entries(declarations).some(
-        ([property, value]) =>
-          property.startsWith("outline") && /^(none|0)\b/.test(value),
-      ),
+    // Only the focus rings, checked above, may say anything about outlines.
+    const rings = [".button:focus-visible", ".googleButton:focus-visible"];
+    const others = declared.filter(
+      ({ selector, property }) =>
+        property.startsWith("outline") && !rings.includes(selector),
     );
-    expect(removed).toEqual([]);
+    expect(others).toEqual([]);
   });
 
   it("criterion 5: a photo is a 64 px circle with a moon border, cropped", () => {
@@ -244,6 +283,17 @@ describe("visual-theme: focus, photo and scene", () => {
         : [],
     );
     expect(files).toEqual([".googleLogo"]);
+  });
+
+  it("criterion 6: the moon takes room, and the hill stays behind", () => {
+    // A positioned moon could lie over the text.
+    expect(rule(".view::before")).not.toHaveProperty("position");
+    expect(rule(".view::after")).toMatchObject({
+      position: "absolute",
+      "z-index": "-1",
+    });
+    // Without its own stacking context the hill would fall behind the page.
+    expect(rule(".view").isolation).toBe("isolate");
   });
 
   it.each(views)("criterion 6: %s, the view carries the scene", (_, view) => {
