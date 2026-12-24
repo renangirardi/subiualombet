@@ -205,8 +205,8 @@ Every other assertion holds unedited, including:
 `draft-board` and `draft-undo`, starting with this one. Set aside: keeping it whole, and merging
 `draft-board` into `draft-picks`.
 
-**Herald's defaults, awaiting this Brief's Checkpoint.** The developer was shown 1 to 5 beside the
-split and has not answered them. The split proposal also held 7 and 12; the rest are new.
+**Herald's defaults, confirmed as written by the developer on 2026-12-24**, at this Brief's
+Checkpoint:
 1. **Year**: from 1 December suggest the next one; only the current and next can be started. Set
    aside: always the current year; nothing preselected; any year.
 2. **Mistaken start**: a clear confirmation now, `draft-undo` later. Undoing also means a new random
