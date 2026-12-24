@@ -7,6 +7,7 @@ export type FakeProfile = {
   email: string;
   email_verified: boolean;
   name?: string;
+  picture?: string;
   sub?: string;
 };
 

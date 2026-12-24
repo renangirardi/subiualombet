@@ -16,4 +16,22 @@ describe("SignedInView", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sair" }));
     await waitFor(() => expect(signOutAction).toHaveBeenCalledOnce());
   });
+
+  it("shows a new photo address after the previous one failed", () => {
+    const view = (photoUrl: string) => (
+      <SignedInView
+        greeting="Olá, Ana!"
+        photoUrl={photoUrl}
+        buttonLabel="Sair"
+        signOutAction={async () => {}}
+      />
+    );
+    const { container, rerender } = render(view("https://example.com/a.png"));
+    fireEvent.error(container.querySelector("img")!);
+    expect(container.querySelector("img")).toBeNull();
+    rerender(view("https://example.com/b.png"));
+    expect(container.querySelector("img")?.getAttribute("src")).toBe(
+      "https://example.com/b.png",
+    );
+  });
 });
