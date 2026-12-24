@@ -62,6 +62,8 @@ export const sizing = {
   column: 480,
   moon: 80,
   hill: 160,
+  // The drawing on the hill; it shrinks with a narrower column.
+  scene: 328,
   photo: 64,
   photoBorder: 3,
   border: 1,

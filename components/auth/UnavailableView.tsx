@@ -1,3 +1,4 @@
+import { CemeteryScene } from "@/components/art/CemeteryScene";
 import styles from "./authViews.module.css";
 
 type Props = {
@@ -20,6 +21,7 @@ export function UnavailableView(props: Props) {
           {props.buttonLabel}
         </button>
       </form>
+      <CemeteryScene />
     </main>
   );
 }

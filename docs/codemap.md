@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer (visual-theme).
+> of truth. Updated 2026-12-24 by Artificer (welcome-illustration).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/draft/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
-| `components/auth/` | Views of `/`: signed out, signed in, unavailable; their scene | `styles/` |
-| `components/art/` (planned) | Shared visual assets | `styles/` |
+| `components/auth/` | Views of `/` and their scene | `components/art/`, `styles/` |
+| `components/art/` | Shared visual assets | `styles/` |
 | `components/draft/` (planned) | Draft room UI | `components/art/`, `hooks/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
@@ -35,6 +35,7 @@ Node, so both must stay free of imports. It also starts the built app.
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
 - `app/page.tsx` — sign-in page, and the landing page of signed-in friends
 - `app/authActions.ts` — server actions of sign-in and sign-out
+- `app/icon.svg` — browser-tab icon, linked by Next.js on every page
 - `app/seasons/[year]/draft/page.tsx` (planned) — live draft room
 - `app/seasons/[year]/page.tsx` (planned) — the four lists, with captain choice
 - `app/api/seasons/` (planned) — start a draft, read its state, pick, set a captain
