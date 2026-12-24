@@ -3,23 +3,29 @@
 ## Context
 The draft needs four known players (`docs/quest-brief.md`, criteria 2 and 4), but sign-in stores
 nothing today: a friend exists only in their browser's cookie. This feature gives each friend one
-lasting record that orders, picks and captains can point to. It touches `prisma/` (first table),
-`lib/db/`, `lib/auth/`, `app/page.tsx` and `lib/messages/`. Design: `docs/architecture.md`,
-"Persistence" and "Access and privacy".
+lasting record that orders, picks and captains can point to, and shows them their own photo on `/`.
+It touches `prisma/` (first table), `lib/db/`, `lib/auth/`, `components/auth/`, `app/page.tsx` and
+`lib/messages/`. Design: `docs/architecture.md`, "Persistence" and "Access and privacy".
 
 ## Scope
 - The first database table, `users`, with one record per friend, and its migration.
 - The access check of `google-sign-in` (`getSignedInFriend`) creates the record on a friend's first
-  request that passes, or finds it on later ones. No screen or button is involved.
+  request that passes, or finds it on later ones. The friend does nothing extra for this.
 - The check also returns the record's `id`. Its name and photo address now come from the record, so
   every device of a friend shows the same ones.
 - Name and photo follow the friend's **most recent sign-in**. An older session still open on another
   device never brings old values back.
+- `/` shows the signed-in friend's own photo, from their record, beside the greeting. With no photo
+  to show, the greeting stands alone.
 - When the database cannot be reached, a signed-in friend sees a message on `/`, with the sign-out
   button.
 - `docs/setup-guide.md`, "Check sign-in with real Google": apply pending migrations first
-  (`npx prisma migrate deploy`), because signing in locally now needs the table.
-- New interface text is in Brazilian Portuguese, in `lib/messages/`.
+  (`npx prisma migrate deploy`), because signing in locally now needs the table. Its step 2 also
+  checks that the photo appears, since the automated tests never load a real Google photo.
+- New interface text is in Brazilian Portuguese, in `lib/messages/`. The photo needs none.
+
+**Visual minimum for the photo**: existing design tokens, and one fixed size whatever the size or
+proportions of the file, without distortion.
 
 **The record**, which later features rely on:
 
@@ -42,11 +48,12 @@ access, but its record stays, so past drafts keep their player.
   showing who is missing. This feature owns the records; that one counts them, for the addresses
   listed at that moment only.
 - `test-sign-in`: the made-up friends and their cookie.
-- `live-draft-room`, `season-lists` and `visual-identity`: showing the photo. `/` looks the same
-  as today when everything works.
+- `live-draft-room` and `season-lists`: photos of the other friends, and photos on any other screen.
+- `visual-identity`: the final look of the photo (shape, frame, size) and any drawn substitute for
+  a missing one, such as initials or an illustration. This feature owns when a photo appears.
 - Nicknames, or editing the name or photo in the app; they come from Google.
 - Moving a record to a new address. A new address is a new friend (ADR 0002).
-- Copying photos: only the address is stored.
+- Copying, resizing or serving photos from the app: only the address is stored.
 
 ## Acceptance criteria
 "Listed" and "verified" mean the same as in `docs/features/google-sign-in.md`. Tests of stored
@@ -74,6 +81,14 @@ records use a real, disposable Postgres, never Neon.
    It shows neither the sign-in button nor a technical detail. The check reports a failure
    distinct from "not signed in". The signed-out page still loads as usual.
    This narrows criterion 1 of `google-sign-in`: the greeting now needs the database.
+7. **Own photo on `/`.** With `https://example.com/a.png` in Ana's record, `/` shows one image, from
+   exactly that address, beside "Olá, Ana!". The image is decorative (`alt=""`): a screen reader
+   meets only the greeting, and the page has no accessibility violation. The browser's request for
+   it carries no referrer. At a 360 px width, with a name of 60 characters, nothing overlaps or
+   scrolls sideways, and the sign-out button stays usable (checked by hand, signed in locally).
+8. **No photo to show.** When the record's photo address is null, `/` has no image element. When the
+   photo fails to load, the image is removed. In both cases the greeting and the sign-out button
+   remain, with no broken-image icon, empty space or message in place of the photo.
 
 ## Edge cases
 - **Friends already signed in when this ships**: their next request creates the record. They do not
@@ -84,6 +99,13 @@ records use a real, disposable Postgres, never Neon.
   whichever request finishes last.
 - **Google sends no name or photo at the newest sign-in**: the record becomes empty or null too, and
   `/` greets neutrally. Later screens need a fallback for a friend with no name.
+- **No name and no photo**: `/` shows "Olá!" and the sign-out button only. The email is not shown.
+- **A photo but no name**: the photo beside "Olá!", still decorative.
+- **A photo that fails before the page's scripts are ready**: removed too, once they are.
+- **A photo that no longer exists at Google**: the same as one that fails to load, until the next
+  sign-in brings a new address. The record is not changed.
+- **A photo on any `https` host**: shown. The app does not assume which host Google uses.
+- **Signed out, refused, or database unavailable**: `/` shows no photo and requests none.
 - **A photo address that is not `https`**: stored as null; sign-in is not refused.
 - **Two friends with the same name**: two records. Only the email tells friends apart.
 - **`Ana@Example.com` and `ana@example.com`**: the same record.
@@ -97,38 +119,51 @@ records use a real, disposable Postgres, never Neon.
 - **Rollback to the previous version**: it ignores the new table and keeps working.
 
 ## Open questions / assumptions
-For the developer to decide at this Checkpoint:
+Decided by the developer on 2026-12-24, at this Brief's Checkpoint (approved with one change, in
+decision 2):
 1. **How current the name and photo are.** Google sends them only at sign-in, so a change made at
-   Google appears in the app at the friend's next sign-in, up to 30 days later. Assumption:
-   acceptable, since signing out and in updates them at once. Set aside: shorter sessions, or
-   keeping Google's tokens to ask again. Both would reopen approved decisions.
-2. **Nothing new to see.** Assumption: the photo waits for the draft screens. Set aside: showing it
-   on `/` now.
-3. **Database tests on the developer's computer.** The architecture defines a disposable Postgres
-   for CI only. Assumption: locally the tests use one in Docker; without it, only the tests that
-   need Postgres are skipped, visibly, and CI still runs them and blocks the merge. Set aside:
-   requiring Docker for every local run. The Neon `dev` branch is not an option.
-
-Assumptions with a proposed default, to confirm by approving this Brief:
-
+   Google appears in the app at the friend's next sign-in, up to 30 days later. Signing out and in
+   updates them at once. Set aside: shorter sessions, or keeping Google's tokens to ask again.
+2. **The photo appears on `/` in this feature.** This replaces the proposal to wait for the draft
+   screens.
+3. **Database tests on the developer's computer** use a disposable Postgres in Docker. Without it,
+   only the tests that need Postgres are skipped, visibly, and CI still runs them and blocks the
+   merge. Set aside: requiring Docker for every local run. The Neon `dev` branch is not an option.
 4. **Database unavailable**: a message and the sign-out button. Set aside: showing the signed-out
    page, which would wrongly suggest that signing in again helps.
 5. **Empty values from Google** replace the stored ones. Set aside: keeping the last known name.
 
+New assumptions, which follow from decision 2 and which the developer has not seen yet:
+
+6. **The browser asks Google for the photo directly.** No referrer is sent, but Google still sees
+   the friend's IP address and browser. Assumption: acceptable, since the friend has just signed in
+   with Google. Set aside: passing photos through Vercel's image optimization, which would hide the
+   browser but use up a free-plan quota and need a list of allowed hosts.
+7. **No substitute for a missing photo.** The greeting stands alone. Set aside: initials or a
+   generic icon, which belong to `visual-identity`.
+8. **Decorative, not labelled.** The greeting already names the friend, so a label would only make a
+   screen reader say the name twice.
+9. **Size of the feature.** Eight criteria pass the Guild's signal of six. Assumption: keep it
+   whole, since the photo is a small addition to an existing screen. Set aside: a separate
+   feature for the photo.
+
 Already settled, not reopened: identification by email, creation by `lib/auth/` on the first
 protected request, UUID keys, and no use of Better Auth's own user id.
 
-Differences from `docs/architecture.md`, for Loremaster to update once approved:
+Differences from `docs/architecture.md`, owed by Loremaster:
 - "Later ones refresh a changed name or photo" is not enough. Sessions keep the values of their own
   sign-in, so two open devices would overwrite each other on every request, every 2 seconds
   during a draft. Criterion 3 replaces it.
 - `users` gains `signed_in_at`, which that rule needs.
 - `getSignedInFriend` also returns the `id`, and can fail when the database is unavailable.
 - `lib/auth/` now depends on `lib/db/` (Artificer updates `docs/codemap.md`).
+- "Access and privacy" gains the photo rule: requested directly from its host, with no referrer.
 
 For Artificer:
 - Confirm that the installed Better Auth gives the original sign-in time of a stateless session. If
   it does not, stop and report instead of changing criterion 3.
 - The `google-sign-in` suites open `/` with no database. They may gain setup for the record, but
   no assertion changes except the one named in criterion 1.
+- The project sets no content security policy and no image hosts (`next.config.ts`), so nothing
+  blocks the photo today. Do not send it through Next.js image optimization (assumption 6).
 - Tests that write or delete records must refuse to run against a database that is not local.

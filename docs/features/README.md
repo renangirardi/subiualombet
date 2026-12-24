@@ -8,5 +8,5 @@ Acceptance criteria, Edge cases, Open questions / assumptions),
 and `docs/feature-backlog.md` for the loose, pre-detail list of
 candidate features this directory expands on one at a time.
 
-This directory has no Feature Briefs yet — nothing here until the
-first `/quest-forge` invocation.
+For which features are forged, and their status, see
+`docs/feature-backlog.md`.
