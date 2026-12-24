@@ -35,3 +35,7 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
 - [Newest major the toolchain supports](2026-12-23-newest-major-the-toolchain-supports.md)
   — Code Style, Ops/Infra — subiualombet, 2026-12-23
+- [Test each security setting](2026-12-24-test-each-security-setting.md)
+  — Testing/QA, Security — subiualombet, 2026-12-24
+- [Route only used library endpoints](2026-12-24-route-only-used-library-endpoints.md)
+  — Security — subiualombet, 2026-12-24

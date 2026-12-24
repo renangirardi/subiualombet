@@ -34,6 +34,11 @@ or changes data. `lib/auth/` creates the `users` row, by email, on the first req
 A test sign-in exists only when `NODE_ENV` is `development`, to play the four friends locally. It
 uses its own cookie, outside Better Auth, which every built version ignores.
 
+> Note, 2026-12-24 (`google-sign-in`): refined, not reversed. A session lasts 30 days from sign-in
+> and use does not renew it. The `users` row arrives with `friend-records` and the test sign-in with
+> `test-sign-in`. The API details below are confirmed: a hook refuses an address at every sign-in.
+> The results are in `docs/architecture.md`, "Better Auth settings to keep".
+
 ## Consequences
 - Easier: no authentication tables and no extra service. Removing an address blocks it on the next
   request.

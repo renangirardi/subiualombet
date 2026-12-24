@@ -14,6 +14,8 @@ export default defineConfig({
           name: "node",
           environment: "node",
           include: ["{app,lib,styles,testing,scripts}/**/*.test.{ts,mts}"],
+          // Lets a test fake Next's request scope for the library's cookie plugin.
+          server: { deps: { inline: ["better-auth"] } },
         },
       },
       {
@@ -32,7 +34,7 @@ export default defineConfig({
       thresholds: {
         // Never lower by hand: the run rewrites it upward (Ops/Infra Guild,
         // "Regression gates"). The Testing/QA floor is 80.
-        lines: 95,
+        lines: 98,
         autoUpdate: (value: number) => Math.floor(value),
       },
     },

@@ -17,8 +17,12 @@ Each entry: one to two sentences, tagged with a status.
 
 ### First version (v1)
 
-- **google-sign-in** (`planned`): Each of the four friends enters with their own Google account.
+- **google-sign-in** (`done`): Each of the four friends enters with their own Google account.
   Anyone else is kept out, so the game stays private.
+- **friend-records** (`planned`): The app remembers each friend who has signed in, with their
+  current Google name and photo. The draft needs all four before it can start.
+- **test-sign-in** (`planned`): In local development only, the developer can enter as any of four
+  made-up friends, to try a whole draft alone. The published app never offers or accepts it.
 - **draft-order** (`planned`): Starting the yearly draft generates a random picking order for the
   four friends, reversed each round (snake draft). Everyone sees the same order.
 - **draft-picks** (`planned`): Friends take turns typing and confirming one famous name each until

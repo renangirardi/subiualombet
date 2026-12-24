@@ -235,6 +235,28 @@ It warns you by email when the app or the database is down.
 **Not checked:** the exact labels in UptimeRobot's dashboard. A day after creating the monitor,
 also look at Neon's usage page: the monitor should account for a small part of the free hours.
 
+## Check sign-in with real Google
+
+The automated tests use a fake Google, so check the real one by hand, with one Google account that
+is in `ALLOWED_EMAILS` and one that is not:
+
+- on your computer, before merging a change to sign-in;
+- in production, right after promoting it.
+
+In local development, `.env.local` needs all five sign-in variables, with exactly four different
+addresses in `ALLOWED_EMAILS`. Run `npm run dev` and open <http://localhost:3000>. In production,
+open the production address.
+
+1. Choose **Entrar com o Google** and the account that is **not** on the list. The page must say
+   that the account is not on the list, and stay signed out.
+2. Choose the button again and the listed account. The page must greet you by name.
+3. Reload. You must still be signed in.
+4. Choose **Sair**, then reload. The page must show the sign-in button.
+5. Choose the button, then cancel on Google's page (**Cancel**, or the link back to the app). The
+   page must say that sign-in was not finished.
+
+A local restart does not sign you out: the session lives in the cookie, for 30 days.
+
 ## When something goes wrong
 
 | Symptom | Likely cause |
