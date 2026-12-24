@@ -18,4 +18,24 @@ fails on a score below 90 and that the pull request is not green before it ends.
 
 ## Manual keyboard and screen-reader checks
 
-None yet: no interactive pattern exists.
+No screen-reader check yet.
+
+## Visual theme, by-hand checks (2026-12-24)
+
+Built app (`next start`) in headless Chromium, `docs/features/visual-theme.md`. Signed-in and
+unavailable views used made-up credentials, a local database and a stand-in for Google.
+
+| Check | Result |
+| --- | --- |
+| Three views at 360 and 1280 px: moon and hill shown, no horizontal scroll | Pass |
+| Nothing overlaps the moon, also with a message and a 60-character name | Pass |
+| Short (360x200, 640x320) and tall (1280x1600) windows | Pass |
+| 180 px wide, a stand-in for 200% zoom at 360 px: nothing cut off | Pass |
+| "Olá, João Conceição!" drawn entirely in Grandstander | Pass |
+| Keyboard focus ring on each button: 3 px `moon`, 3 px gap | Pass |
+| Signed out, no request to a Google host | Pass |
+| Forced colors: button, text and focus ring stay visible | Pass |
+| axe (WCAG 2 A and AA) on the three views | No violations |
+
+axe could not judge color contrast over the scene, so contrast rests on `styles/tokens.test.ts`.
+Not checked: Safari, Firefox, a real phone, and text-only enlargement.

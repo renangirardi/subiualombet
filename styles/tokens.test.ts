@@ -7,12 +7,34 @@ import { colors } from "./tokens";
 const textPairs = [
   ["text", "background"],
   ["textMuted", "background"],
+  ["text", "surface"],
+  ["textMuted", "surface"],
+  ["onPrimary", "primary"],
+  ["googleText", "googleFill"],
+] as const;
+
+// Edges, the focus ring and the photo's border are not text: 3:1 is enough.
+const edgePairs = [
+  ["primary", "background"],
+  ["primary", "surface"],
+  ["googleFill", "background"],
+  ["googleFill", "surface"],
+  ["borderStrong", "background"],
+  ["borderStrong", "surface"],
+  ["moon", "background"],
+  ["moon", "surface"],
 ] as const;
 
 describe("tokens", () => {
   it.each(textPairs)("%s on %s reads at 4.5:1", (front, back) => {
     expect(contrastRatio(colors[front], colors[back])).toBeGreaterThanOrEqual(
       4.5,
+    );
+  });
+
+  it.each(edgePairs)("%s on %s marks an edge at 3:1", (front, back) => {
+    expect(contrastRatio(colors[front], colors[back])).toBeGreaterThanOrEqual(
+      3,
     );
   });
 
