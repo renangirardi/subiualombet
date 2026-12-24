@@ -43,3 +43,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA, Data — subiualombet, 2026-12-24
 - [Force the losing order in concurrency tests](2026-12-24-force-the-losing-order.md)
   — Testing/QA — subiualombet, 2026-12-24
+- [Time limit on database queries](2026-12-24-time-limit-on-database-queries.md)
+  — Data — subiualombet, 2026-12-24

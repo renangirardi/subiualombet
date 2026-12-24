@@ -74,6 +74,11 @@ non-commercial use.
 1. Sign up at <https://vercel.com/signup> with **Continue with GitHub**, and choose Hobby.
 2. Choose **Add New** > **Project**, give Vercel access to the `subiualombet` repository, and
    click **Import**.
+
+   This guide makes the repository public. If yours is private, Hobby deploys only commits whose
+   author owns the team (<https://vercel.com/docs/git>), so the Git email of your commits must
+   belong to your Vercel account.
+
 3. Keep the detected settings (framework **Next.js**) and click **Deploy**.
 
 **The first build fails.** That is expected: there is no database yet.

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T14:37:42Z",
+  "updatedAt": "2026-12-24T14:46:41Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -68,17 +68,55 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "approved"
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        {
+          "file": "lib/db/getDb.ts",
+          "rule": "Feature Brief, criterion 6 (Database unavailable)",
+          "guild": "Feature Brief",
+          "summary": "Only connecting has a timeout. A database that accepts the connection but never answers hangs the page; bound every query so the unavailable message appears."
+        },
+        {
+          "file": "lib/db/saveFriendSignIn.db.test.ts",
+          "rule": "What makes a test good enough (deterministic)",
+          "guild": "Testing/QA",
+          "summary": "Force the reverse order: an older sign-in creates the record while a newer first call is inserting; the newer values must remain."
+        },
+        {
+          "file": "docs/setup-guide.md",
+          "rule": "Size of docs/architecture.md: nothing is dropped to fit, it moves",
+          "guild": "Architecture",
+          "summary": "Restore the lost caveat: with a private repository, Vercel Hobby deploys only commits whose author owns the team."
+        },
+        {
+          "file": "README.md",
+          "rule": "Feature Brief, decision 3 (database tests skipped locally without Docker)",
+          "guild": "Feature Brief",
+          "summary": "Say that check:ci needs Docker or TEST_DATABASE_URL, or the coverage threshold fails. Do not lower the threshold."
+        },
+        {
+          "file": "app/friendRecordsEdgeCases.db.test.ts",
+          "rule": "Input validation (one-sentence justification for raw SQL)",
+          "guild": "Security",
+          "summary": "Add the justification comment to $executeRawUnsafe."
+        },
+        {
+          "file": "app/friendRecordsUnavailable.test.ts",
+          "rule": "File organization (shared helpers live in testing/)",
+          "guild": "Testing/QA",
+          "summary": "Import PHOTO from the harness and drop the unnecessary cast."
+        }
+      ]
     }
   ],
   "deploys": []

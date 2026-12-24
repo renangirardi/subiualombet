@@ -3,6 +3,7 @@ import { readDatabaseEnv } from "@/lib/config/readDatabaseEnv";
 import { PrismaClient } from "./generated/client";
 
 const CONNECT_TIMEOUT_MS = 5000;
+const QUERY_TIMEOUT_MS = 5000;
 
 const store = globalThis as unknown as { db?: PrismaClient };
 
@@ -15,6 +16,11 @@ export function getDb(): PrismaClient {
     adapter: new PrismaPg({
       connectionString: readDatabaseEnv().DATABASE_URL,
       connectionTimeoutMillis: CONNECT_TIMEOUT_MS,
+      // Limits every query of the app; migrations use the Prisma CLI, not this.
+      // Only `pipeline` makes pg close a connection that timed out: without it,
+      // one in a transaction goes back to the pool with the transaction open.
+      query_timeout: QUERY_TIMEOUT_MS,
+      pipeline: true,
     }),
   });
   return store.db;
