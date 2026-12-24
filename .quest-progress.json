@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T22:05:35Z",
+  "updatedAt": "2026-12-24T22:07:35Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -217,18 +217,21 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "components/art/FriendAvatar.test.tsx:61: the moved edge check matches only border, outline and their -color forms. It must also cover single sides, like the EDGE pattern of components/auth/authViews.test.tsx (Brief, \"Move\")."
+      ]
     }
   ],
   "deploys": []
