@@ -50,7 +50,7 @@
     "postinstall": "prisma generate",
     "prepare": "husky",
     "lint": "eslint .",
-    "lint:deps": "depcruise \"{app,components,hooks,lib,styles,testing}/**/*.{ts,tsx}\" --config .dependency-cruiser.cjs",
+    "lint:deps": "depcruise \"{app,components,hooks,lib,scripts,styles,testing}/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}\" \"*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}\" --config .dependency-cruiser.cjs",
     "lint:project": "node scripts/checkProject.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
