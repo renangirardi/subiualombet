@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T22:20:05Z",
+  "updatedAt": "2026-12-24T22:22:59Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -204,7 +204,7 @@
     {
       "slug": "friend-avatar",
       "brief": "docs/features/friend-avatar.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T21:26:07Z",
       "baseline": {
         "recordedAt": "2026-12-24T21:26:07Z",
@@ -226,12 +226,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        "components/art/FriendAvatar.test.tsx:61: the moved edge check matches only border, outline and their -color forms. It must also cover single sides, like the EDGE pattern of components/auth/authViews.test.tsx (Brief, \"Move\")."
-      ]
+      "note": "Clean re-review approved by the developer, 2026-12-24. Owed to Loremaster: docs/architecture.md, \"Access and privacy\", does not say that getSignedInFriend also returns listPosition."
     }
   ],
   "deploys": []

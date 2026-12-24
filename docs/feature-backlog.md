@@ -40,7 +40,7 @@ Each entry: one to two sentences, tagged with a status.
   a matching browser-tab icon.
 - **icon-set** (`done`): Buttons gain icons from one free set, shared by every screen. It
   should come before the first draft screen that needs icons.
-- **friend-avatar** (`in-progress`): A friend whose photo is missing or fails to load gets a drawn
+- **friend-avatar** (`done`): A friend whose photo is missing or fails to load gets a drawn
   substitute, such as colored initials. It should come before the first draft screen with photos.
 
 ### Later
