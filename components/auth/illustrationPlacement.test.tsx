@@ -86,7 +86,8 @@ describe("welcome-illustration: its place in the views", () => {
   });
 
   it("is pushed to the foot of the page, centered, in the flow", () => {
-    // Taking room in the column, it can lie neither under nor over content.
+    // Taking room in the column, it can lie neither under nor over content. The
+    // drawing's own rule, `.scene`, is pinned whole in CemeteryScene.test.tsx.
     expect(sheet.get(".view > svg")).toEqual({
       "align-self": "center",
       "margin-top": "auto",

@@ -32,7 +32,8 @@ describe("welcome-illustration: the drawing", () => {
     const face = part(draw(), "face").map((shape) => shape.tagName);
     // Two eyes and one mouth: a single face, so a single ghost.
     expect(face.sort()).toEqual(["ellipse", "ellipse", "path"]);
-    expect(part(document.body, "ghost").length).toBeGreaterThan(0);
+    // The body and its two hands.
+    expect(part(document.body, "ghost")).toHaveLength(3);
     expect(part(document.body, "stone")).toHaveLength(3);
   });
 
@@ -134,6 +135,20 @@ describe("welcome-illustration: the drawing", () => {
     });
     expect(sizing.scene).toBeGreaterThan(0);
     expect(sizing.scene).toBeLessThanOrEqual(sizing.column);
+  });
+
+  it("its own rule sizes it and resets paint, nothing else", () => {
+    // Whole, so nothing here can move it over content, hide it or squash it.
+    expect(rule("scene")).toEqual({
+      "flex-shrink": "0",
+      width: "var(--sizing-scene)",
+      "max-width": "100%",
+      height: "auto",
+      fill: "none",
+      stroke: "none",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    });
   });
 
   it("reads no CSS variable that nothing defines", () => {
