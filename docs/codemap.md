@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer (welcome-illustration).
+> of truth. Updated 2026-12-24 by Artificer (icon-set).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -17,7 +17,7 @@
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
 | `components/auth/` | Views of `/` | `components/art/`, `styles/` |
-| `components/art/` | Shared visual assets | `styles/` |
+| `components/art/` | Shared visual assets: illustration and icons | `styles/` |
 | `components/draft/` (planned) | Draft room UI | `components/art/`, `hooks/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |

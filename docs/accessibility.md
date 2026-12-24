@@ -69,3 +69,28 @@ stand-in for Google.
 For the developer to judge: whether the drawing is charming and friendly, and whether the icon reads
 as a ghost at 16 px (checked only on rendered mock-ups, not in a real browser's tab bar).
 Not checked: Safari, Firefox, a real phone, and text-only enlargement.
+
+## Icon set, by-hand checks (2026-12-24)
+
+Built app (`next start`) in headless Chromium, `docs/features/icon-set.md`. Signed-in and unavailable
+views used made-up credentials, a local database (stopped address for unavailable) and a stand-in for
+Google.
+
+| Check | Result |
+| --- | --- |
+| 360 and 1280 px: icon and "Sair" on one line, centered, 8 px apart, pill 48 px, no h-scroll | Pass |
+| Icon 20 x 20 px, drawn in the button's text color | Pass |
+| 180 px wide: one line, nothing cut off | Pass |
+| Text at twice the size (by style override): button grows, icon stays 20 px, centered | Pass |
+| Forced colors: icon takes the color of the button's text | Pass |
+| JavaScript off: the icon is in the page the server sends | Pass |
+| Keyboard: the button is the only stop; the icon takes no focus | Pass |
+| Accessible name exactly "Sair"; a click on the icon or on the text signs out | Pass |
+| Signed out: no icon from the set | Pass |
+| axe (WCAG 2 A and AA) on the signed-out, signed-in and unavailable views | No violations |
+| Test sign-in buttons (`next dev`): same boxes as before; a 3-line label stays centered | Pass |
+
+Compressed JavaScript loaded by `/` (gzip of each script, summed): 139,906 bytes before the feature,
+141,038 after, a growth of 1,132 bytes (limit 5 kB).
+
+Not checked: Safari, Firefox, a real phone, a screen reader and the browser's own text-only zoom.

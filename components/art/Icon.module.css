@@ -1,0 +1,4 @@
+/* A long label beside it wraps; the icon keeps its size. */
+.icon {
+  flex-shrink: 0;
+}

@@ -1,4 +1,5 @@
 import { CemeteryScene } from "@/components/art/CemeteryScene";
+import { Icon } from "@/components/art/Icon";
 import styles from "./authViews.module.css";
 
 type Props = {
@@ -18,6 +19,7 @@ export function UnavailableView(props: Props) {
       </p>
       <form action={props.signOutAction}>
         <button type="submit" className={styles.button}>
+          <Icon name="signOut" />
           {props.buttonLabel}
         </button>
       </form>
