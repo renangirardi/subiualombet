@@ -38,6 +38,12 @@
   clip-path: ellipse(80% 100% at 30% 100%);
 }
 
+/* The drawing ends the page, standing on the hill. */
+.view > svg {
+  align-self: center;
+  margin-top: auto;
+}
+
 .message {
   margin: 0;
   padding: var(--spacing-md);

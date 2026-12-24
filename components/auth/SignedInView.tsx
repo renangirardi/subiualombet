@@ -1,3 +1,4 @@
+import { CemeteryScene } from "@/components/art/CemeteryScene";
 import { FriendPhoto } from "./FriendPhoto";
 import styles from "./authViews.module.css";
 
@@ -22,6 +23,7 @@ export function SignedInView(props: Props) {
           {props.buttonLabel}
         </button>
       </form>
+      <CemeteryScene />
     </main>
   );
 }

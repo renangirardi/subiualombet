@@ -97,3 +97,17 @@ describe("edge cases of the test section", () => {
     await expectNoA11yViolations(container);
   });
 });
+
+describe("welcome-illustration", () => {
+  it("criterion 1: locally, the drawing comes after the test sign-in", async () => {
+    await renderPage();
+    const main = screen.getByRole("main");
+    const section = screen.getByRole("region", { name: heading });
+    const drawing = main.lastElementChild!;
+    expect(drawing.tagName).toBe("svg");
+    expect(main.querySelectorAll("svg")).toHaveLength(1);
+    expect(section.compareDocumentPosition(drawing)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+});

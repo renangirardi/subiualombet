@@ -43,3 +43,29 @@ unavailable views used made-up credentials, a local database and a stand-in for 
 
 axe could not judge color contrast over the scene, so contrast rests on `styles/tokens.test.ts`.
 Not checked: Safari, Firefox, a real phone, and text-only enlargement.
+
+## Welcome illustration, by-hand checks (2026-12-24)
+
+Built app (`next start`) in headless Chromium, `docs/features/welcome-illustration.md`. Signed-in and
+unavailable views used made-up credentials, a local database (stopped address for unavailable) and a
+stand-in for Google.
+
+| Check | Result |
+| --- | --- |
+| Three views: one illustration, last in `main`, one ghost and three blank tombstones | Pass |
+| 360 and 1280 px: ghost and tombstones on the hill, none cut off | Pass |
+| Also 320, 390, 768 and 1920 px: every foot at or below the hill's edge | Pass |
+| No overlap with text, photo, button or moon; no horizontal scroll | Pass |
+| With a message, a 60-character name and a photo | Pass |
+| Test sign-in section (`next dev`), 360 and 1280 px: the drawing comes after it, on the hill, no overlap, no horizontal scroll | Pass |
+| Short (360x200, 640x320) and tall (1280x1600) windows | Pass |
+| 180 px wide: the drawing shrinks in proportion, still on the hill | Pass |
+| Keyboard: the illustration takes no focus | Pass |
+| Forced colors: text, button and focus ring visible; the hill vanishes, the drawing stays | Pass |
+| Built `/`: one `<link rel="icon">`, answering 200 `image/svg+xml` | Pass |
+| Tab icon at 16 and 32 px on mock light and dark tab bars | Pass, see below |
+| axe (WCAG 2 A and AA) on the three views | No violations |
+
+For the developer to judge: whether the drawing is charming and friendly, and whether the icon reads
+as a ghost at 16 px (checked only on rendered mock-ups, not in a real browser's tab bar).
+Not checked: Safari, Firefox, a real phone, and text-only enlargement.

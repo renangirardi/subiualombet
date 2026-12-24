@@ -1,0 +1,68 @@
+/*
+ * The scene's paint, from the palette only. The root paints nothing, so a shape
+ * without a class of its own never falls back to the browser's black.
+ */
+.scene {
+  flex-shrink: 0;
+  width: var(--sizing-scene);
+  max-width: 100%;
+  height: auto;
+  fill: none;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ghost {
+  fill: var(--color-text);
+}
+
+/* Eyes and mouth. */
+.face {
+  fill: var(--color-background);
+}
+
+.glint {
+  fill: var(--color-text);
+}
+
+/* The ghost's blush and the shade along its side. */
+.blush {
+  fill: var(--color-text-muted);
+}
+
+.fold {
+  stroke: var(--color-text-muted);
+  stroke-width: 3;
+}
+
+.stone {
+  fill: var(--color-border-strong);
+}
+
+/* A lit edge along one side of a tombstone. */
+.shine {
+  stroke: var(--color-text-muted);
+  stroke-width: 2.5;
+}
+
+.crack {
+  stroke: var(--color-border);
+  stroke-width: 2;
+}
+
+/* Fresh earth at the foot of a tombstone, the ghost's shadow and pebbles. */
+.earth {
+  fill: var(--color-border);
+}
+
+.trail {
+  stroke: var(--color-border);
+  stroke-width: 6;
+  stroke-dasharray: 3 13;
+}
+
+.grass {
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+}

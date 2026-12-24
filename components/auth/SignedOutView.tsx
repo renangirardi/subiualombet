@@ -1,3 +1,4 @@
+import { CemeteryScene } from "@/components/art/CemeteryScene";
 import type { ReactNode } from "react";
 import styles from "./authViews.module.css";
 
@@ -26,6 +27,7 @@ export function SignedOutView(props: Props) {
         </button>
       </form>
       {props.children}
+      <CemeteryScene />
     </main>
   );
 }

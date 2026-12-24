@@ -176,5 +176,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # The built app must ignore the test sign-in's cookie.
+      # The built app must ignore the test sign-in's cookie and link one SVG tab icon.
       - run: npm run check:published

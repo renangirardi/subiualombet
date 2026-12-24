@@ -8,7 +8,9 @@ declares (color pairs used, outlines, undefined variables), plus a recorded by-h
 browser. Such a test is never reported as proof of the rendered result.
 **Evidence**: subiualombet, `/quest-forge visual-theme`, 2026-12-24. In review, a `font`
 shorthand, `outline-color` and `border-top` passed tests that read one property name: read every
-shorthand and longhand, in every rule.
+shorthand and longhand, in every rule. Again in `/quest-forge welcome-illustration`: a placement
+test read one of the two stylesheets styling one element, so `position` or `opacity` in the other
+passed: read every stylesheet that styles the element.
 **Generalization test**: Any Quest with a styled UI and a test DOM without a rendering engine meets
 this.
 **Status**: open
