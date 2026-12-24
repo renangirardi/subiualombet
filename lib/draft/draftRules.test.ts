@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDraftPosition, isSeasonYear, PLAYER_COUNT } from "./draftRules";
+import { isSeasonYear, PLAYER_COUNT } from "./draftRules";
 
 describe("draft-order: the ranges of a season", () => {
   it("has four players", () => {
@@ -16,12 +16,4 @@ describe("draft-order: the ranges of a season", () => {
       expect(isSeasonYear(year)).toBe(false);
     },
   );
-
-  it.each([1, 2, 3, 4])("accepts the position %i", (position) => {
-    expect(isDraftPosition(position)).toBe(true);
-  });
-
-  it.each([0, 5, -1, 1.5, NaN])("refuses the position %s", (position) => {
-    expect(isDraftPosition(position)).toBe(false);
-  });
 });

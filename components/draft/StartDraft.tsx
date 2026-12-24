@@ -32,7 +32,12 @@ export function StartDraft({ years, action }: Props) {
       </h2>
       <p>{text.ready}</p>
       {years.length > 1 && (
-        <YearChoice years={years} year={year} onChange={setChosen} />
+        <YearChoice
+          years={years}
+          year={year}
+          disabled={pending}
+          onChange={setChosen}
+        />
       )}
       {failed && confirming === null && (
         <p role="alert" className={styles.message}>
@@ -43,6 +48,8 @@ export function StartDraft({ years, action }: Props) {
         ref={startButton}
         type="button"
         className={styles.button}
+        // Not `disabled`: a closing confirmation returns focus here.
+        aria-disabled={pending}
         onClick={() => ask(year)}
       >
         <Icon name="draw" />

@@ -14,7 +14,7 @@
 | `lib/contracts/` (planned) | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | `lib/contracts/` |
 | `lib/friends/` | Friends' initials, from their names | — |
-| `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/draft/` |
+| `lib/db/` | Database queries | `prisma/`, `lib/config/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
 | `components/auth/` | Views of `/` | `components/art/`, `styles/` |
@@ -23,7 +23,7 @@
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
-| `testing/` | Test helpers and fakes | `app/`, `lib/auth/`, `lib/db/`, `lib/messages/`, `prisma/` |
+| `testing/` | Test helpers and fakes | `app/`, `lib/{auth,db,draft,messages}/`, `prisma/` |
 | `scripts/` | Project checks run by CI and the hooks | `lib/auth/`, `lib/messages/`, see ² |
 
 ¹ Also `lib/draft/`, `lib/contracts/`, `lib/messages/` and `styles/`; never `lib/db/`,

@@ -281,22 +281,33 @@ not yet: the draw needs their records.
 1. Open the database in Neon (**Storage** > your database > **Open in Neon**) and open the **SQL
    Editor**.
 2. Select the **`dev`** branch in the editor, and check that it is selected.
-3. List the seasons:
+3. List the seasons, each with the address of who started it:
 
    ```sql
-   SELECT year, created_at FROM seasons ORDER BY year;
+   SELECT s.year, s.created_at, u.email
+   FROM seasons s
+   JOIN users u ON u.id = s.started_by_user_id
+   ORDER BY s.year;
    ```
 
-4. Delete the one of the year you want to draw again, here 2027. Its four players go with it:
+   **Stop unless the address of the year you want to draw again ends in `@example.com`.** Any other
+   address is a real account: you may be on the production branch.
+
+4. Delete that year's season, here 2027. Its four players go with it:
 
    ```sql
-   DELETE FROM seasons WHERE year = 2027;
+   DELETE FROM seasons
+   WHERE year = 2027
+     AND started_by_user_id IN (SELECT id FROM users WHERE email LIKE '%@example.com');
    ```
+
+   It deletes only a season that a made-up friend started. If it reports no row deleted, check the
+   branch and the year.
 
 5. Reload <http://localhost:3000>.
 
-**The same command on the production branch erases the real draft, and it cannot be drawn again in
-the same order.** Check the branch before running it.
+**A deleted real draft cannot be drawn again in the same order.** Never remove the address
+condition, and check the branch before running anything.
 
 ## Check sign-in with real Google
 
