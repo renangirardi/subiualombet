@@ -30,6 +30,11 @@ function googleProvider(env: AuthEnv) {
     includeGrantedScopes: false,
     disableIdTokenSignIn: true,
     overrideUserInfoOnSignIn: true,
+    // Without this, a sign-in with no photo keeps the one this server instance
+    // saw last.
+    mapProfileToUser: (profile: { picture?: string }) => ({
+      image: profile.picture ?? "",
+    }),
   };
 }
 

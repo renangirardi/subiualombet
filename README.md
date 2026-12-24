@@ -27,7 +27,7 @@ Neon, Google sign-in and the uptime monitor.
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Unit and component tests |
+| `npm test` | Unit, component and database tests (the last need Docker) |
 | `npm run check:ci` | Every blocking CI check that runs locally |
 | `npm run format` | Formats the code |
 

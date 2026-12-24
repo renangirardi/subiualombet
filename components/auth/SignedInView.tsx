@@ -1,7 +1,9 @@
+import { FriendPhoto } from "./FriendPhoto";
 import styles from "./authViews.module.css";
 
 type Props = {
   greeting: string;
+  photoUrl?: string | null;
   buttonLabel: string;
   signOutAction: () => Promise<void>;
 };
@@ -9,7 +11,12 @@ type Props = {
 export function SignedInView(props: Props) {
   return (
     <main className={styles.view}>
-      <h1>{props.greeting}</h1>
+      <div className={styles.greeting}>
+        {props.photoUrl ? (
+          <FriendPhoto key={props.photoUrl} src={props.photoUrl} />
+        ) : null}
+        <h1>{props.greeting}</h1>
+      </div>
       <form action={props.signOutAction}>
         <button type="submit" className={styles.button}>
           {props.buttonLabel}

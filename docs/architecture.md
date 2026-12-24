@@ -1,7 +1,8 @@
 # Architecture: subiualombet
 
 Current design, written by Loremaster at `/quest-embark` on 2026-12-23 and updated on 2026-12-24
-for `google-sign-in`. Requirements are in `docs/quest-brief.md`; modules are in `docs/codemap.md`.
+for `google-sign-in` and `friend-records`. Requirements are in `docs/quest-brief.md`; modules are in
+`docs/codemap.md`.
 
 ## Language exception
 All text the app shows to its users is in **Brazilian Portuguese**. Code, identifiers, comments,
@@ -36,7 +37,7 @@ timestamps follow that Guild.
 
 ### Tables
 
-- **`users`**: `email` (unique), `name`, `image_url`.
+- **`users`**: `email` (unique), `name`, `image_url`, `signed_in_at`.
 - **`seasons`**: `year` (unique), `started_by_user_id`.
 - **`season_players`**: `season_id`, `user_id`, `position` (1-4), `captain_pick_id` (nullable).
   Unique (`season_id`, `user_id`) and unique (`season_id`, `position`).
@@ -76,8 +77,9 @@ double tap or a retry on a bad connection could be taken as the second turn. The
 
 Constraint violations are translated into error codes (`NAME_TAKEN`, `NOT_YOUR_TURN`, and so on),
 never returned raw. Each constraint has a test that sends the competing requests against a real
-Postgres database, because a fake client cannot prove these rules. In CI that database is
-a disposable Postgres container in the unit test step; it never uses Neon.
+Postgres database, because a fake client cannot prove these rules. That database is disposable:
+a container in CI's unit test step, Docker on the developer's computer (without it, only these
+tests are skipped there), and never Neon.
 
 ## Live updates
 Every open draft screen asks the server for the full season state every **2 seconds** (ADR 0001).
@@ -117,7 +119,8 @@ All routes except sign-in and health require one of the four friends.
   refused before a session exists.
 - Every protected page and route calls **`getSignedInFriend`** (`lib/auth/`). On each call it checks
   the session, the verified flag **and** the list again on the server, and returns the friend's
-  email, name and photo address, or null. Removing an address takes effect on the next request.
+  record id, email, name and photo address, or null. Removing an address takes effect on the next
+  request. A database failure is an error of its own, never null.
 - The session is **stateless**: a protected, HTTP-only cookie, with no Better Auth tables. One
   session cannot be cancelled alone; removing the address blocks a friend, and changing
   `BETTER_AUTH_SECRET` signs everyone out. Sign-out covers the current browser only.
@@ -125,11 +128,13 @@ All routes except sign-in and health require one of the four friends.
   2026-12-24). See "Better Auth settings to keep".
 - **`/` is the landing page after sign-in** until the season pages exist. It calls the check itself
   and shows the sign-in button to anyone who does not pass.
-- **`users` rows are created by `lib/auth/`, not by Better Auth.** This arrives with
-  `friend-records`, before `draft-order`; until then sign-in stores nothing in the database. After
-  the checks above, the first protected request of a friend creates the row by unique `email`, or
-  finds it, and later ones refresh a changed name or photo. The app never uses Better Auth's own
-  user id, which has no database behind it and may change between sign-ins.
+- **`users` rows are written only by `lib/auth/`**, not by Better Auth. After the checks above,
+  the first protected request of a friend creates the row by unique `email`, or finds it. The app
+  never uses Better Auth's own user id, which has no database behind it and may change.
+- **Name and photo follow the most recent sign-in** (`signed_in_at`). The update's own condition
+  enforces it, so an older session on another device never brings old values back.
+- **The photo is requested by the browser from its own host**, with no referrer, never through
+  Next.js image optimization. Only its `https` address is stored.
 - The draft can start only when all four listed addresses have a `users` row. Sign-in leads
   straight to a protected page, so this means each friend has signed in at least once.
 - Email addresses are never logged, never sent to the browser in season data, and never committed.
@@ -153,6 +158,10 @@ Checked against the installed 1.7.32. Check them again when upgrading it; `lib/a
 - **No renewal** needs both `session.disableSessionRefresh: true` and
   `cookieCache.refreshCache: false`. They cover different code paths, and a stateless session is
   renewed by default.
+- **`session.createdAt` is the original sign-in time**, because nothing renews a session.
+  `signed_in_at` comes from it.
+- **`mapProfileToUser`** sends an empty photo when Google sends none. Without it, a server
+  instance that saw an earlier sign-in keeps the old photo.
 - **`user.validateUserInfo`** refuses an address at every sign-in, before a session exists.
 - **Disabled**: `/update-user`, and sign-in with a Google ID token sent straight to the API.
   No other library endpoint has a public route.
@@ -204,26 +213,11 @@ Checked against the installed 1.7.32. Check them again when upgrading it; `lib/a
 - **Logs**: JSON lines through `lib/logging/`, with user ids and never emails or names.
 
 ## Setup guide
-Step-by-step instructions for GitHub, Vercel, the database and Google sign-in will be in
-**`docs/setup-guide.md`**, linked from the README's "Getting started". **Artificer writes it during
-the `/quest-embark` scaffold**, together with `.env.example`, after checking each screen and limit
-against the official pages. Later features update it when they add a variable or a service.
-
-The developer follows it after the scaffold is approved and before the first `/quest-forge`:
-1. GitHub: create the repository and push. Protect `main` if it is public; a private one cannot be
-   protected on the free plan (claim 13).
-2. Run the local Lighthouse audit, because connecting Vercel deploys `main` at once.
-3. Vercel: import the repository. The first build is expected to fail: it has no database yet. If
-   the repository is private, Vercel deploys only commits whose author owns the Hobby team
-   (https://vercel.com/docs/git), so the Git email must belong to that account.
-4. Neon: add it from the Vercel project, create the `dev` branch, point local development to it.
-   Explain how to delete the preview branches of closed PRs: they can outlive a PR by months and
-   count toward the limit of 10.
-5. Google Cloud: create the consent screen and the sign-in client, and register the production and
-   local redirect addresses.
-6. Vercel: enter the variables per environment, turn off automatic domain assignment, redeploy.
-7. Uptime monitor: create the 5-minute check, and confirm that a repeated request to `/api/health`
-   is answered from the cache.
+Step-by-step instructions for GitHub, Vercel, Neon, Google sign-in and the uptime monitor are in
+**`docs/setup-guide.md`**, linked from the README's "Getting started". Artificer wrote it at the
+scaffold, checking each screen and limit against the official pages; later features update it when
+they add a variable, a service or a manual check. The developer follows it after the scaffold is
+approved and before the first `/quest-forge`.
 
 ## Deviations from Guild defaults
 For the Checkpoint. The stack, database, ORM, modeling and folder defaults are followed.

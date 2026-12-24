@@ -30,3 +30,24 @@
   font-size: var(--font-size-2xl);
   line-height: var(--line-height-2xl);
 }
+
+.greeting {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.greeting h1 {
+  min-width: 0;
+  margin: 0;
+}
+
+/* One size for any file; `cover` crops instead of distorting. */
+.photo {
+  flex-shrink: 0;
+  width: var(--sizing-touch-target);
+  height: var(--sizing-touch-target);
+  object-fit: cover;
+}

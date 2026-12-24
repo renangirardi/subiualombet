@@ -9,6 +9,10 @@ vi.mock("next/headers", () => ({
   // The library's cookie plugin writes through this in server actions.
   cookies: async () => ({ set: () => {} }),
 }));
+vi.mock(
+  "@/lib/db/saveFriendSignIn",
+  () => import("@/testing/fakeSaveFriendSignIn"),
+);
 
 const LIST =
   "Ana@Example.com ,bia@example.com,caio@example.com,duda@example.com";
@@ -43,6 +47,7 @@ describe("getSignedInFriend", () => {
   it("returns the listed friend", async () => {
     await signIn("Ana");
     expect(await getSignedInFriend()).toEqual({
+      id: expect.any(String),
       email: "ana@example.com",
       name: "Ana",
       imageUrl: null,

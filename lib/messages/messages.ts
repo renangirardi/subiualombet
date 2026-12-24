@@ -14,5 +14,6 @@ export const messages = {
   signedIn: {
     greeting: (name: string) => (name ? `Olá, ${name}!` : "Olá!"),
     signOut: "Sair",
+    unavailable: "Não foi possível carregar o jogo. Tente novamente.",
   },
 } as const;

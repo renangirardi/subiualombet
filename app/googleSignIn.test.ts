@@ -30,6 +30,10 @@ import {
 
 vi.mock("next/headers", () => import("@/testing/fakeNextRequest"));
 vi.mock("next/headers.js", () => import("@/testing/fakeNextRequest"));
+vi.mock(
+  "@/lib/db/saveFriendSignIn",
+  () => import("@/testing/fakeSaveFriendSignIn"),
+);
 
 setUpSignInWorld();
 
