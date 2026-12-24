@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T23:28:36Z",
+  "updatedAt": "2026-12-24T23:32:30Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -247,18 +247,25 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "components/draft/ConfirmDraft.tsx:33-35, components/draft/useDraftStart.ts:19-29: a browser can force the confirmation closed while a start is pending (third Escape in Chromium). Focus then falls to the body when the order arrives, nothing says a draw is under way, and the start button works again. If the answer never comes, both buttons stay disabled. Keep focus, show or keep the pending state, never trap the friend, and test a forced close while pending.",
+        "docs/setup-guide.md, \"Repeat a test draft\", steps 2-4: the listing cannot tell dev from production. Also list the starter's address, and stop unless it ends in @example.com.",
+        "docs/codemap.md:17 and 26: testing/ depends on lib/draft/ and the row does not say so; lib/db/ does not depend on lib/draft/ and the row says it does.",
+        "app/draftPrivacy.db.test.ts:6: empty import left behind (for Sentinel).",
+        "lib/draft/draftRules.ts:16: isDraftPosition is used only by its own test. Use it before saving, or remove it with its test."
+      ]
     }
   ],
   "deploys": []
