@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T19:40:28Z",
+  "updatedAt": "2026-12-24T21:04:39Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -170,6 +170,36 @@
         }
       },
       "note": "Clean re-review approved by the developer, 2026-12-24. Owed to Loremaster: docs/architecture.md, \"Decisions that may need revisiting\", still says the illustration source is not chosen; Brief default 4 (inline SVG drawn for the project) settles it."
+    },
+    {
+      "slug": "icon-set",
+      "brief": "docs/features/icon-set.md",
+      "status": "done",
+      "forgedAt": "2026-12-24T19:46:30Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T19:46:30Z",
+        "passing": 370,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Clean re-review approved by the developer, 2026-12-24. Owed to Loremaster: docs/architecture.md, \"Decisions that may need revisiting\", still says the icon set is not chosen; it is Lucide (Brief default 1). Pre-existing, for a separate change: scripts/rules.test.mjs is never run, because the Vitest include leaves out .mjs."
     }
   ],
   "deploys": []

@@ -64,6 +64,8 @@ export const sizing = {
   hill: 160,
   // The drawing on the hill; it shrinks with a narrower column.
   scene: 328,
+  // Width and height of an icon beside a label.
+  icon: 20,
   photo: 64,
   photoBorder: 3,
   border: 1,

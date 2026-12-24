@@ -68,7 +68,7 @@ describe("welcome-illustration: its place in the views", () => {
     (_, view) => {
       render(view);
       const main = screen.getByRole("main");
-      const drawings = main.querySelectorAll("svg");
+      const drawings = main.querySelectorAll(":scope > svg");
       expect(drawings).toHaveLength(1);
       expect(main.lastElementChild).toBe(drawings[0]);
       expect(drawings[0].getAttribute("aria-hidden")).toBe("true");
@@ -78,7 +78,7 @@ describe("welcome-illustration: its place in the views", () => {
   it("stays the same, and last, when the photo fails to load", () => {
     const { container } = render(signedIn("https://example.com/a.png"));
     const main = screen.getByRole("main");
-    const before = main.querySelector("svg")!.outerHTML;
+    const before = main.lastElementChild!.outerHTML;
     fireEvent.error(container.querySelector("img")!);
     expect(container.querySelector("img")).toBeNull();
     expect(main.lastElementChild!.outerHTML).toBe(before);

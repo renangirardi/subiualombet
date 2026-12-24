@@ -35,10 +35,17 @@ module.exports = {
       from: { path: "^app/api/" },
       to: { path: "^lib/messages/" },
     },
+    {
+      name: "icons-only-through-the-wrapper",
+      comment: "components/art/Icon.tsx is the one entry point of the icon set",
+      severity: "error",
+      from: { pathNot: "^components/art/Icon\\.tsx$" },
+      to: { path: "(^|node_modules/)lucide-react(/|$)" },
+    },
   ],
   options: {
     doNotFollow: { path: "node_modules" },
-    exclude: { path: "^lib/db/generated/" },
+    exclude: { path: "^(lib/db/generated/|\\.next/|next-env\\.d\\.ts$)" },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },
   },

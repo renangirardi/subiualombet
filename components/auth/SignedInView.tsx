@@ -1,4 +1,5 @@
 import { CemeteryScene } from "@/components/art/CemeteryScene";
+import { Icon } from "@/components/art/Icon";
 import { FriendPhoto } from "./FriendPhoto";
 import styles from "./authViews.module.css";
 
@@ -20,6 +21,7 @@ export function SignedInView(props: Props) {
       </div>
       <form action={props.signOutAction}>
         <button type="submit" className={styles.button}>
+          <Icon name="signOut" />
           {props.buttonLabel}
         </button>
       </form>
