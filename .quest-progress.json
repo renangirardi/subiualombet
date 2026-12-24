@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T17:32:45Z",
+  "updatedAt": "2026-12-24T17:48:14Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -114,7 +114,7 @@
     {
       "slug": "visual-theme",
       "brief": "docs/features/visual-theme.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T16:23:11Z",
       "baseline": {
         "recordedAt": "2026-12-24T16:14:05Z",
@@ -136,18 +136,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        "1. components/auth/googleG.png comes from GoogleSignIn-iOS (Apache-2.0) and the repo carries no licence notice: add a third-party notice with source, commit, licence text, and that the G is Google's trademark.",
-        "2. docs/features/visual-theme.md still says to keep the G as an SVG: record that a PNG shipped, approved by the developer on 2026-12-24, and why.",
-        "3. components/auth/authViews.module.css: Google button side padding is 13 px from the outer edge; the rule is 12 px including the inside 1 px stroke. Update the matching assertion.",
-        "4. components/auth/authViews.test.tsx misses breakages: font shorthand on h1, outline-color, border-top and other longhands, the hill losing z-index -1, the moon being positioned.",
-        "5. app/layout.tsx: Google Sans is preloaded on every page; set preload: false.",
-        "6. docs/accessibility.md: add the by-hand checks already passed (photo shapes, missing letters, fonts blocked or loading).",
-        "7. docs/architecture.md: name visual-theme in the opening and say that next build downloads two fonts from Google, with the next/font/local fallback."
-      ]
+      "note": "Accepted as-is by the developer at the Warden Checkpoint, 2026-12-24: components/auth/authViews.test.tsx does not notice some later overrides (padding on .googleButton, a margin on the moon, border-style on .message); to add the next time that file changes. Also left as they are: styles/palette.test.ts restates the palette, and the 54 px Google \"G\" is slightly upscaled on 3x screens."
     }
   ],
   "deploys": []

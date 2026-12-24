@@ -33,7 +33,7 @@ Each entry: one to two sentences, tagged with a status.
   captain, which is worth double. The choice is confirmed first and cannot be changed.
 - **season-lists** (`planned`): A page shows all four lists side by side with captains marked,
   replacing the WhatsApp group description.
-- **visual-theme** (`in-progress`): The app gets its own colors and heading font, a cartoon
+- **visual-theme** (`done`): The app gets its own colors and heading font, a cartoon
   cemetery at night, and the entry page gets its final look. A rich look is a main reason for
   building the app.
 - **welcome-illustration** (`planned`): The entry page shows the app's first illustration, with a
