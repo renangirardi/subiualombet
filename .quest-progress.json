@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T17:13:17Z",
+  "updatedAt": "2026-12-24T17:14:42Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -82,12 +82,12 @@
       "note": "Accepted as-is by the developer at the Warden Checkpoint, 2026-12-24: the lib/db/getDb.ts comment does not say that `pipeline` matters only inside transactions, and docs/setup-guide.md does not mention TEST_DATABASE_URL as an alternative to Docker (wording only). The developer checked real Google sign-in and photo against the Neon dev branch by hand the same day."
     },
     {
-      "slug": "visual-theme",
-      "brief": "docs/features/visual-theme.md",
-      "status": "in-progress",
-      "forgedAt": "2026-12-24T16:23:11Z",
+      "slug": "test-sign-in",
+      "brief": "docs/features/test-sign-in.md",
+      "status": "done",
+      "forgedAt": "2026-12-24T16:16:07Z",
       "baseline": {
-        "recordedAt": "2026-12-24T16:14:05Z",
+        "recordedAt": "2026-12-24T16:13:33Z",
         "passing": 198,
         "failing": []
       },
@@ -106,9 +106,48 @@
         },
         "warden": {
           "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Accepted as-is by the developer at the Warden Checkpoint, 2026-12-24: docs/codemap.md plans a lib/contracts/ dependency for lib/messages/, while its note 2 says messages.ts must stay free of imports; docs/architecture.md is out of date on the test sign-in (still 'Not built yet', 'both actions', and the two differences listed in the Brief), owed to Loremaster; check:published sends the built app the cookie but never posts the action."
+    },
+    {
+      "slug": "visual-theme",
+      "brief": "docs/features/visual-theme.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-24T16:23:11Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T16:14:05Z",
+        "passing": 198,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "1. components/auth/googleG.png comes from GoogleSignIn-iOS (Apache-2.0) and the repo carries no licence notice: add a third-party notice with source, commit, licence text, and that the G is Google's trademark.",
+        "2. docs/features/visual-theme.md still says to keep the G as an SVG: record that a PNG shipped, approved by the developer on 2026-12-24, and why.",
+        "3. components/auth/authViews.module.css: Google button side padding is 13 px from the outer edge; the rule is 12 px including the inside 1 px stroke. Update the matching assertion.",
+        "4. components/auth/authViews.test.tsx misses breakages: font shorthand on h1, outline-color, border-top and other longhands, the hill losing z-index -1, the moon being positioned.",
+        "5. app/layout.tsx: Google Sans is preloaded on every page; set preload: false.",
+        "6. docs/accessibility.md: add the by-hand checks already passed (photo shapes, missing letters, fonts blocked or loading).",
+        "7. docs/architecture.md: name visual-theme in the opening and say that next build downloads two fonts from Google, with the next/font/local fallback."
+      ]
     }
   ],
   "deploys": []

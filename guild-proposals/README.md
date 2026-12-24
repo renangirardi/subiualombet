@@ -51,3 +51,7 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — subiualombet, 2026-12-24
 - [Type scale follows the browser font size](2026-12-24-type-scale-follows-browser-font-size.md)
   — UX/Frontend — subiualombet, 2026-12-24
+- [Prove a development-only gate on the built app](2026-12-24-prove-build-time-gates.md)
+  — Security, Testing/QA — subiualombet, 2026-12-24
+- [An assertion of absence has a positive control](2026-12-24-absence-needs-a-positive-control.md)
+  — Testing/QA — subiualombet, 2026-12-24

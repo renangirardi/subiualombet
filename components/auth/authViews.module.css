@@ -126,3 +126,27 @@
   background: var(--color-surface);
   object-fit: cover;
 }
+
+.testSection {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.testSection h2,
+.testSection p {
+  margin: 0;
+}
+
+.testSection h2 {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}

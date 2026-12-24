@@ -11,6 +11,17 @@ export const messages = {
       failed: "Não foi possível entrar. Tente novamente.",
     },
   },
+  testSignIn: {
+    heading: "Entrada de teste",
+    note: "Esta seção existe apenas no desenvolvimento local.",
+    button: (name: string) => `Entrar como ${name}`,
+    problems: {
+      invalid_list:
+        "Nenhum amigo de teste: ALLOWED_EMAILS precisa ter quatro endereços diferentes.",
+      none_made_up:
+        "Nenhum amigo de teste: aqui só podem ser usados endereços @example.com.",
+    },
+  },
   signedIn: {
     greeting: (name: string) => (name ? `Olá, ${name}!` : "Olá!"),
     signOut: "Sair",

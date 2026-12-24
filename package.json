@@ -56,6 +56,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --reporter=dot --silent",
     "test:coverage": "vitest run --reporter=dot --silent --coverage --coverage.reporter=text-summary",
+    "check:published": "node scripts/checkPublishedApp.mjs",
     "check:ci": "node scripts/checkCi.mjs"
   },
   "overrides": {

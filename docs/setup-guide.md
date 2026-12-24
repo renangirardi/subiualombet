@@ -191,8 +191,14 @@ Generate each secret with this command, running it again for each one:
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
-In `.env.local`, also set `ALLOWED_EMAILS`, a third secret, and
-`BETTER_AUTH_URL=http://localhost:3000`.
+In `.env.local`, also set a third secret, `BETTER_AUTH_URL=http://localhost:3000`, and
+`ALLOWED_EMAILS` with made-up friends (see "Play the four friends on your computer"):
+
+```bash
+ALLOWED_EMAILS=ana@example.com,bia@example.com,caio@example.com,duda@example.com
+```
+
+Never add a `NODE_ENV` variable on Vercel. Only `npm run dev` may run the app as `development`.
 
 ### Stop merges from going live by themselves
 
@@ -242,6 +248,26 @@ It warns you by email when the app or the database is down.
 **Not checked:** the exact labels in UptimeRobot's dashboard. A day after creating the monitor,
 also look at Neon's usage page: the monitor should account for a small part of the free hours.
 
+## Play the four friends on your computer
+
+With `npm run dev`, and only then, the sign-in page also has a button for each address in your
+local `ALLOWED_EMAILS` that ends in `@example.com`. Choosing one signs you in as that friend, with
+no password and no Google. Previews and production never offer it.
+
+It needs `ALLOWED_EMAILS`, with exactly four different addresses as above, and the database: apply
+pending migrations with `npx prisma migrate deploy`. The Google and Better Auth variables may be
+missing.
+
+One browser holds one friend at a time. To have all four at once, open <http://localhost:3000> in
+four separate browser profiles (in Chrome, the profile picture > **Add new profile**); tabs and
+windows of one profile share the friend. You can also choose **Sair** and then another friend.
+
+The friends' records go to the database in your `DATABASE_URL`, the Neon `dev` branch, and stay
+there. Check that it is not the production one.
+
+`npm run dev` can be reached from other devices on your network, and anyone there can enter as a
+made-up friend. **Do not expose it through a public tunnel** or on a network you do not trust.
+
 ## Check sign-in with real Google
 
 The automated tests use a fake Google, so check the real one by hand, with one Google account that
@@ -251,9 +277,11 @@ is in `ALLOWED_EMAILS` and one that is not:
 - in production, right after promoting it.
 
 In local development, `.env.local` needs all five sign-in variables, with exactly four different
-addresses in `ALLOWED_EMAILS`. Signing in needs the database tables, so first apply pending
-migrations to your `dev` branch with `npx prisma migrate deploy`. Then run `npm run dev` and open
-<http://localhost:3000>. In production, open the production address.
+addresses in `ALLOWED_EMAILS`: put your own Google address in place of one of the four
+`@example.com` ones. The other three stay available as made-up friends. Signing in needs the
+database tables, so first apply pending migrations to your `dev` branch with
+`npx prisma migrate deploy`. Then run `npm run dev` and open <http://localhost:3000>. In production,
+open the production address.
 
 1. Choose **Entrar com o Google** and the account that is **not** on the list. The page must say
    that the account is not on the list, and stay signed out.

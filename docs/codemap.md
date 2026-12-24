@@ -14,7 +14,7 @@
 | `lib/contracts/` (planned) | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | `lib/contracts/` |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/draft/` |
-| `lib/auth/` | Sign-in and the friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
+| `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
 | `components/auth/` | Views of `/`: signed out, signed in, unavailable; their scene | `styles/` |
 | `components/art/` (planned) | Shared visual assets | `styles/` |
@@ -23,10 +23,13 @@
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
 | `app/` | Pages | `components/*`, `styles/`, `lib/auth/`, `lib/db/`, `lib/messages/` |
 | `testing/` | Test helpers and fakes | `app/`, `lib/auth/`, `lib/db/`, `lib/messages/`, `prisma/` |
-| `scripts/` | Project checks run by CI and the hooks | — |
+| `scripts/` | Project checks run by CI and the hooks | `lib/auth/`, `lib/messages/`, see ² |
 
 ¹ Also `lib/draft/`, `lib/contracts/`, `lib/messages/` and `styles/`; never `lib/db/`,
 `lib/auth/` or `lib/config/`, which are server-only.
+
+² `checkPublishedApp.mjs` loads `lib/auth/testCookie.ts` and `lib/messages/messages.ts` with plain
+Node, so both must stay free of imports. It also starts the built app.
 
 ## Entry points
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
