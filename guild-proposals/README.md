@@ -61,3 +61,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — subiualombet, 2026-12-24
 - [Substitute for a person's missing photo](2026-12-24-substitute-for-a-missing-photo.md)
   — UX/Frontend — subiualombet, 2026-12-24
+- [Test a random draw by enumeration](2026-12-24-test-a-random-draw-by-enumeration.md)
+  — Testing/QA — subiualombet, 2026-12-24
