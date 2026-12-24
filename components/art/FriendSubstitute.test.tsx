@@ -158,3 +158,32 @@ describe("friend-avatar edge cases: enlargement and narrow screens", () => {
     });
   });
 });
+
+describe("draft-order: someone no longer on the list", () => {
+  function drawOff(name: string) {
+    const { container } = render(
+      <FriendSubstitute listPosition={null} name={name} />,
+    );
+    return container.firstElementChild!;
+  }
+
+  it("writes the initials in the neutral fill, no friend's color", () => {
+    const circle = drawOff("Bia Lima");
+    expect(circle.textContent).toBe("BL");
+    expect(circle.classList.contains(styles.neutral)).toBe(true);
+    for (const fill of FILLS) {
+      expect(circle.classList.contains(styles[fill]), fill).toBe(false);
+    }
+    expect(rule(".neutral")).toEqual({
+      background: "var(--color-surface)",
+      color: "var(--color-text)",
+    });
+  });
+
+  it("keeps the ghost as it is for an empty name", () => {
+    const circle = drawOff("");
+    expect(circle.classList.contains(styles.nameless)).toBe(true);
+    expect(circle.classList.contains(styles.neutral)).toBe(false);
+    expect(circle.querySelector("svg")).not.toBeNull();
+  });
+});
