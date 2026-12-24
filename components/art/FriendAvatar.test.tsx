@@ -1,0 +1,97 @@
+// The look of a friend's picture: its markup, and what its stylesheet declares.
+// Layout and rendering are checked by hand (docs/accessibility.md).
+import { render } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { cssVariables } from "@/styles/cssVariables";
+import { sizing } from "@/styles/tokens";
+import { cssRules } from "@/testing/cssRules";
+import { FriendAvatar } from "./FriendAvatar";
+import styles from "./FriendAvatar.module.css";
+
+const sheet = cssRules("components/art/FriendAvatar.module.css");
+const rules = [...sheet];
+const rule = (selector: string) => ({ ...sheet.get(selector) });
+const avatar = (photoUrl: string | null) => (
+  <FriendAvatar listPosition={0} name="Ana" photoUrl={photoUrl} />
+);
+
+describe("friend-avatar: the stylesheet", () => {
+  // The visual-theme tables, and the friends' fills.
+  const TEXT = [
+    "text/surface",
+    "on-primary/primary",
+    "on-primary/success",
+    "on-primary/text-muted",
+    "on-primary/moon",
+  ];
+  // Shapes that never hold text.
+  const SHAPES = [".photo"];
+  const token = (value = "") => /var\(--color-([a-z-]+)\)/.exec(value)?.[1];
+
+  it("text is only drawn in measured pairs", () => {
+    const used = rules.flatMap(([selector, declarations]) => {
+      const fill = token(
+        declarations.background ?? declarations["background-color"],
+      );
+      const ink = token(declarations.color);
+      if (fill && !SHAPES.includes(selector)) {
+        return [`${ink ?? "text"}/${fill}`];
+      }
+      // Without a fill of its own, text sits on the sky or on the hill.
+      if (!fill && ink) return [`${ink}/background`, `${ink}/surface`];
+      return [];
+    });
+    expect(used).toContain("on-primary/primary");
+    expect(used.filter((pair) => !TEXT.includes(pair))).toEqual([]);
+  });
+
+  it("every color is a token, and edges use measured ones", () => {
+    const painted = ["color", "background", "background-color", "fill"];
+    for (const [selector, declarations] of rules) {
+      for (const [property, value] of Object.entries(declarations)) {
+        if (painted.includes(property)) {
+          expect(value, `${selector} ${property}`).toMatch(
+            /^var\(--color-[a-z-]+\)$/,
+          );
+        }
+        if (/^(border|outline)(-color)?$/.test(property)) {
+          expect(token(value), `${selector} ${property}`).toBe("moon");
+        }
+      }
+    }
+  });
+
+  it("reads no CSS variable that nothing defines", () => {
+    const published = cssVariables();
+    const read = rules.flatMap(([, declarations]) =>
+      Object.values(declarations).flatMap((value) =>
+        [...value.matchAll(/var\((--[\w-]+)\)/g)].map((match) => match[1]),
+      ),
+    );
+    expect(read.length).toBeGreaterThan(0);
+    expect(read.filter((name) => !published.includes(`${name}:`))).toEqual([]);
+  });
+});
+
+describe("friend-avatar: the photo's look", () => {
+  it("criterion 5: a photo is a 64 px circle with a moon border, cropped", () => {
+    const { container } = render(avatar("https://example.com/a.png"));
+    const photo = container.querySelector("img")!;
+    expect(photo.classList.contains(styles.photo)).toBe(true);
+    expect(rule(".photo")).toMatchObject({
+      "flex-shrink": "0",
+      width: "var(--sizing-photo)",
+      height: "var(--sizing-photo)",
+      border: "var(--sizing-photo-border) solid var(--color-moon)",
+      "border-radius": "var(--radius-pill)",
+      background: "var(--color-surface)",
+      "object-fit": "cover",
+    });
+    expect(sizing).toMatchObject({ photo: 64, photoBorder: 3 });
+  });
+
+  it("criterion 5: without a photo, nothing carries the photo's class", () => {
+    const { container } = render(avatar(null));
+    expect(container.getElementsByClassName(styles.photo)).toHaveLength(0);
+  });
+});

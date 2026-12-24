@@ -42,6 +42,8 @@ const signedOut = (
 const signedIn = (photoUrl: string | null) => (
   <SignedInView
     greeting={messages.signedIn.greeting("Ana")}
+    name="Ana"
+    listPosition={0}
     photoUrl={photoUrl}
     buttonLabel={messages.signedIn.signOut}
     signOutAction={action}
@@ -90,7 +92,7 @@ describe("visual-theme: colors and fonts in the stylesheets", () => {
   ];
   const EDGES = ["border-strong", "moon"];
   // Shapes that never hold text.
-  const SHAPES = [".view::before", ".view::after", ".photo"];
+  const SHAPES = [".view::before", ".view::after"];
   const token = (value = "") => /var\(--color-([a-z-]+)\)/.exec(value)?.[1];
   // Every property that can color an edge: not radius, width, style or offset.
   const EDGE =
@@ -223,7 +225,7 @@ describe("visual-theme: the Google button", () => {
   });
 });
 
-describe("visual-theme: focus, photo and scene", () => {
+describe("visual-theme: focus and scene", () => {
   it.each(views)(
     "criterion 4: %s, each button has a moon ring with a gap",
     (_, view) => {
@@ -250,27 +252,6 @@ describe("visual-theme: focus, photo and scene", () => {
         property.startsWith("outline") && !rings.includes(selector),
     );
     expect(others).toEqual([]);
-  });
-
-  it("criterion 5: a photo is a 64 px circle with a moon border, cropped", () => {
-    const { container } = render(signedIn("https://example.com/a.png"));
-    const photo = container.querySelector("img")!;
-    expect(photo.classList.contains(styles.photo)).toBe(true);
-    expect(rule(".photo")).toMatchObject({
-      "flex-shrink": "0",
-      width: "var(--sizing-photo)",
-      height: "var(--sizing-photo)",
-      border: "var(--sizing-photo-border) solid var(--color-moon)",
-      "border-radius": "var(--radius-pill)",
-      background: "var(--color-surface)",
-      "object-fit": "cover",
-    });
-    expect(sizing).toMatchObject({ photo: 64, photoBorder: 3 });
-  });
-
-  it("criterion 5: without a photo, nothing carries its circle", () => {
-    const { container } = render(signedIn(null));
-    expect(container.getElementsByClassName(styles.photo)).toHaveLength(0);
   });
 
   it("criterion 6: the moon and the hill are empty CSS shapes", () => {

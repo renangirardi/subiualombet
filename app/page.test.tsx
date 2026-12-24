@@ -32,7 +32,11 @@ describe("HomePage", () => {
   });
 
   it("greets a signed-in friend and shows no message", async () => {
-    check.mockResolvedValue({ email: "a@example.com", name: "Ana" });
+    check.mockResolvedValue({
+      email: "a@example.com",
+      name: "Ana",
+      listPosition: 0,
+    });
     const { container } = await renderPage("not_on_list");
     expect(screen.getByRole("heading").textContent).toContain("Ana");
     expect(screen.queryByRole("alert")).toBeNull();
@@ -41,7 +45,11 @@ describe("HomePage", () => {
 
   it.each([
     ["signed out", null, "signInAction"],
-    ["signed in", { email: "a@example.com", name: "Ana" }, "signOutAction"],
+    [
+      "signed in",
+      { email: "a@example.com", name: "Ana", listPosition: 0 },
+      "signOutAction",
+    ],
   ] as const)(
     "%s: the button runs its own action",
     async (_, friend, action) => {
@@ -53,7 +61,7 @@ describe("HomePage", () => {
   );
 
   const PHOTO = "https://example.com/a.png";
-  const withPhoto = { name: "Ana", imageUrl: PHOTO };
+  const withPhoto = { name: "Ana", imageUrl: PHOTO, listPosition: 0 };
 
   it("criterion 7: one decorative photo beside the greeting, sent no referrer", async () => {
     check.mockResolvedValue(withPhoto);
@@ -70,31 +78,31 @@ describe("HomePage", () => {
     await expectNoA11yViolations(container);
   });
 
-  function expectNoPhotoNorPlaceholder(container: HTMLElement) {
+  function expectSubstituteForPhoto(container: HTMLElement) {
     expect(container.querySelector("img")).toBeNull();
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading.textContent).toBe(messages.signedIn.greeting("Ana"));
-    expect(heading.parentElement?.children).toHaveLength(1);
+    expect(heading.parentElement?.children).toHaveLength(2);
     expect(screen.getByRole("main").textContent).toBe(
-      `${messages.signedIn.greeting("Ana")}${messages.signedIn.signOut}`,
+      `A${messages.signedIn.greeting("Ana")}${messages.signedIn.signOut}`,
     );
     expect(screen.getByRole("button").textContent).toBe(
       messages.signedIn.signOut,
     );
   }
 
-  it("criterion 8: no image element when the record has no photo", async () => {
-    check.mockResolvedValue({ name: "Ana", imageUrl: null });
+  it("friend-avatar criterion 1: a substitute, and no image, without a photo", async () => {
+    check.mockResolvedValue({ name: "Ana", imageUrl: null, listPosition: 0 });
     const { container } = await renderPage();
-    expectNoPhotoNorPlaceholder(container);
+    expectSubstituteForPhoto(container);
     await expectNoA11yViolations(container);
   });
 
-  it("criterion 8: a photo that fails to load leaves only greeting and sign-out", async () => {
+  it("friend-avatar criterion 1: a photo that fails to load is substituted", async () => {
     check.mockResolvedValue(withPhoto);
     const { container } = await renderPage();
     fireEvent.error(container.querySelector("img")!);
-    expectNoPhotoNorPlaceholder(container);
+    expectSubstituteForPhoto(container);
   });
 
   it("criterion 6: the unavailable message has a sign-out that works", async () => {

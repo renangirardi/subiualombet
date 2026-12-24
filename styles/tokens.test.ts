@@ -10,6 +10,9 @@ const textPairs = [
   ["text", "surface"],
   ["textMuted", "surface"],
   ["onPrimary", "primary"],
+  ["onPrimary", "success"],
+  ["onPrimary", "textMuted"],
+  ["onPrimary", "moon"],
   ["googleText", "googleFill"],
 ] as const;
 

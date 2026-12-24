@@ -51,6 +51,7 @@ describe("getSignedInFriend", () => {
       email: "ana@example.com",
       name: "Ana",
       imageUrl: null,
+      listPosition: 0,
     });
   });
 

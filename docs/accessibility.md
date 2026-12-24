@@ -94,3 +94,29 @@ Compressed JavaScript loaded by `/` (gzip of each script, summed): 139,906 bytes
 141,038 after, a growth of 1,132 bytes (limit 5 kB).
 
 Not checked: Safari, Firefox, a real phone, a screen reader and the browser's own text-only zoom.
+
+## Friend avatar, by-hand checks (2026-12-24)
+
+Built app (`next start`) in headless Chromium, `docs/features/friend-avatar.md`. Signed in with
+made-up friends, a local database, a stand-in for Google and a made-up photo.
+
+| Check | Result |
+| --- | --- |
+| 360 and 1280 px: photo, `AS`, `MW`, `É`, `DL` and ghost are 64 px circles in one place | Pass |
+| The four fills differ; `MW` fits inside the circle | Pass |
+| A photo failing before or after scripts load: initials, greeting does not move | Pass |
+| A name of about 60 characters wraps beside the circle; no overlap or horizontal scroll | Pass |
+| 180 px wide: circle keeps its size, the greeting wraps | Pass |
+| Text at twice the size (by style override): `MW` is clipped by the circle, greeting whole | Pass |
+| JavaScript off: a missing photo shows the initials | Pass |
+| JavaScript off: a failed photo shows the broken-image mark inside the circle | As expected |
+| Forced colors, dark and light: border and initials visible, fill gone | Pass |
+| Forced colors, light: the ghost's body nearly vanishes; eyes and mouth stay | See note |
+| Keyboard: the first Tab stop is the button | Pass |
+| Accessibility tree of `main`: only the heading and the button | Pass |
+| Substitute views request nothing outside the app; no email in the page's HTML | Pass |
+| axe (WCAG 2 A and AA) with a photo, initials and the ghost | No violations |
+
+Note: the Brief allows the ghost to look different in high-contrast mode. For the developer to judge:
+whether the three forms are charming.
+Not checked: Safari, Firefox, a real phone, a screen reader and the browser's own text-only zoom.

@@ -58,6 +58,8 @@ export default async function HomePage({ searchParams }: Props) {
     return (
       <SignedInView
         greeting={messages.signedIn.greeting(friend.name)}
+        name={friend.name}
+        listPosition={friend.listPosition}
         photoUrl={friend.imageUrl}
         buttonLabel={messages.signedIn.signOut}
         signOutAction={signOutAction}

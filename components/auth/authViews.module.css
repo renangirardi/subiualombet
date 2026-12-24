@@ -127,18 +127,6 @@
   margin: 0;
 }
 
-/* One size for any file; `cover` crops instead of distorting. */
-.photo {
-  flex-shrink: 0;
-  width: var(--sizing-photo);
-  height: var(--sizing-photo);
-  border: var(--sizing-photo-border) solid var(--color-moon);
-  border-radius: var(--radius-pill);
-  /* Shows through a transparent photo. */
-  background: var(--color-surface);
-  object-fit: cover;
-}
-
 .testSection {
   display: flex;
   flex-direction: column;

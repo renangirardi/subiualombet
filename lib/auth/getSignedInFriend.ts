@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { logEvent } from "@/lib/logging/logEvent";
 import type { Auth } from "./createAuth";
+import { findListPosition } from "./findListPosition";
 import { getAuth } from "./getAuth";
 import { isAllowedFriend } from "./isAllowedFriend";
 import { recordFriend } from "./recordFriend";
@@ -13,6 +14,8 @@ export type SignedInFriend = {
   /** As Google reports it, empty when it sends none; made up in a test sign-in. */
   name: string;
   imageUrl: string | null;
+  /** Place in ALLOWED_EMAILS, from 0 to 3; not stored. */
+  listPosition: number;
 };
 
 async function readSession(auth: Auth, requestHeaders: Headers) {
@@ -48,5 +51,6 @@ export async function getSignedInFriend(): Promise<SignedInFriend | null> {
     (await readTestIdentity()) ?? (await readGoogleIdentity(requestHeaders));
   if (!identity || !isAllowedFriend(identity)) return null;
   const { id, email, name, imageUrl } = await recordFriend(identity);
-  return { id, email, name, imageUrl };
+  const listPosition = findListPosition(email);
+  return { id, email, name, imageUrl, listPosition };
 }
