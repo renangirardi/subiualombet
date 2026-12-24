@@ -45,3 +45,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — subiualombet, 2026-12-24
 - [Time limit on database queries](2026-12-24-time-limit-on-database-queries.md)
   — Data — subiualombet, 2026-12-24
+- [Provider sign-in button rules](2026-12-24-provider-sign-in-button-rules.md)
+  — UX/Frontend, Product/Ideation — subiualombet, 2026-12-24

@@ -49,8 +49,8 @@ access, but its record stays, so past drafts keep their player.
   listed at that moment only.
 - `test-sign-in`: the made-up friends and their cookie.
 - `live-draft-room` and `season-lists`: photos of the other friends, and photos on any other screen.
-- `visual-identity`: the final look of the photo (shape, frame, size) and any drawn substitute for
-  a missing one, such as initials or an illustration. This feature owns when a photo appears.
+- `visual-theme`: the final look of the photo (shape, frame, size). `friend-avatar`: any drawn
+  substitute for a missing one, such as initials. This feature owns when a photo appears.
 - Nicknames, or editing the name or photo in the app; they come from Google.
 - Moving a record to a new address. A new address is a new friend (ADR 0002).
 - Copying, resizing or serving photos from the app: only the address is stored.
@@ -140,7 +140,7 @@ New assumptions, which follow from decision 2 and which the developer has not se
    with Google. Set aside: passing photos through Vercel's image optimization, which would hide the
    browser but use up a free-plan quota and need a list of allowed hosts.
 7. **No substitute for a missing photo.** The greeting stands alone. Set aside: initials or a
-   generic icon, which belong to `visual-identity`.
+   generic icon, which belong to `friend-avatar`.
 8. **Decorative, not labelled.** The greeting already names the friend, so a label would only make a
    screen reader say the name twice.
 9. **Size of the feature.** Eight criteria pass the Guild's signal of six. Assumption: keep it

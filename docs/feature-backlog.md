@@ -33,8 +33,15 @@ Each entry: one to two sentences, tagged with a status.
   captain, which is worth double. The choice is confirmed first and cannot be changed.
 - **season-lists** (`planned`): A page shows all four lists side by side with captains marked,
   replacing the WhatsApp group description.
-- **visual-identity** (`planned`): A playful, polished look with colors, icons and illustrations
-  shared by every screen. It is a main reason for building the app.
+- **visual-theme** (`in-progress`): The app gets its own colors and heading font, a cartoon
+  cemetery at night, and the entry page gets its final look. A rich look is a main reason for
+  building the app.
+- **welcome-illustration** (`planned`): The entry page shows the app's first illustration, with a
+  matching browser-tab icon.
+- **icon-set** (`planned`): Buttons gain icons from one free set, shared by every screen. It should
+  come before the first draft screen that needs icons.
+- **friend-avatar** (`planned`): A friend whose photo is missing or fails to load gets a drawn
+  substitute, such as colored initials. It should come before the first draft screen with photos.
 
 ### Later
 

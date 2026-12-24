@@ -242,8 +242,8 @@ For the Checkpoint. The stack, database, ORM, modeling and folder defaults are f
 | Polling, and its pause after 30 idle minutes | `live-draft-room`, `notifications` |
 | Only spelling is normalized; punctuation counts as a difference | `draft-picks` |
 | A friend is identified by email, so a new address becomes a new user | `google-sign-in` |
-| Name and photo come from the Google account; there are no nicknames | `visual-identity` |
-| The icon set and illustration source are not chosen | `visual-identity` |
+| Name and photo come from the Google account; there are no nicknames | `visual-theme` |
+| The icon set and illustration source are not chosen | `icon-set`, `welcome-illustration` |
 | Signed-in pages cannot be reviewed on previews | `google-sign-in` |
 
 ### Room left for later features
