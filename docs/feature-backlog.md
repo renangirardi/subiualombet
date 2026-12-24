@@ -38,7 +38,7 @@ Each entry: one to two sentences, tagged with a status.
   building the app.
 - **welcome-illustration** (`done`): The entry page shows the app's first illustration, with
   a matching browser-tab icon.
-- **icon-set** (`in-progress`): Buttons gain icons from one free set, shared by every screen. It
+- **icon-set** (`done`): Buttons gain icons from one free set, shared by every screen. It
   should come before the first draft screen that needs icons.
 - **friend-avatar** (`planned`): A friend whose photo is missing or fails to load gets a drawn
   substitute, such as colored initials. It should come before the first draft screen with photos.

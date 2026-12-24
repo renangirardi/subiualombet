@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T21:02:45Z",
+  "updatedAt": "2026-12-24T21:04:39Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -174,7 +174,7 @@
     {
       "slug": "icon-set",
       "brief": "docs/features/icon-set.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T19:46:30Z",
       "baseline": {
         "recordedAt": "2026-12-24T19:46:30Z",
@@ -196,41 +196,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        {
-          "file": "components/art/iconEntryPoint.test.tsx",
-          "rule": "No dead code",
-          "guild": "Code Style",
-          "summary": "For Sentinel. `afterAll` is imported and never used; remove it."
-        },
-        {
-          "file": "package.json",
-          "rule": "File size, function size and module boundaries",
-          "guild": "Code Style",
-          "summary": "For Artificer. lint:deps does not see scripts/, root files, or .mjs, .js and .jsx files, so criterion 4 does not hold for them. Widen its globs. For Sentinel: add a .mjs and a root-file case to the strays list in iconEntryPoint.test.tsx."
-        },
-        {
-          "file": "components/art/iconEntryPoint.test.tsx",
-          "rule": "What makes a test good enough",
-          "guild": "Testing/QA",
-          "summary": "For Sentinel. spawnSync has no time limit, so a hung run blocks the suite. Add a timeout below the test's own, and show run.error in the output."
-        },
-        {
-          "file": "docs/codemap.md",
-          "rule": "Codemap: one line with no 'and'",
-          "guild": "Architecture",
-          "summary": "For Artificer. The components/art/ row reads 'illustration and icons'; use 'Shared visual assets (illustration, icons)'."
-        },
-        {
-          "file": "components/art/Icon.test.tsx",
-          "rule": "Codemap dependencies",
-          "guild": "Architecture",
-          "summary": "For Sentinel. The findStyleLiterals import from scripts/rules.mjs adds an unlisted dependency and repeats lint:project. Remove it, its assertion and what becomes unused."
-        }
-      ]
+      "note": "Clean re-review approved by the developer, 2026-12-24. Owed to Loremaster: docs/architecture.md, \"Decisions that may need revisiting\", still says the icon set is not chosen; it is Lucide (Brief default 1). Pre-existing, for a separate change: scripts/rules.test.mjs is never run, because the Vitest include leaves out .mjs."
     }
   ],
   "deploys": []
