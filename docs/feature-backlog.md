@@ -19,7 +19,7 @@ Each entry: one to two sentences, tagged with a status.
 
 - **google-sign-in** (`done`): Each of the four friends enters with their own Google account.
   Anyone else is kept out, so the game stays private.
-- **friend-records** (`in-progress`): The app remembers each friend who has signed in, with their
+- **friend-records** (`done`): The app remembers each friend who has signed in, with their
   current Google name and photo. The draft needs all four before it can start.
 - **test-sign-in** (`planned`): In local development only, the developer can enter as any of four
   made-up friends, to try a whole draft alone. The published app never offers or accepts it.
