@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T17:48:14Z",
+  "updatedAt": "2026-12-24T17:56:53Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -140,6 +140,35 @@
         }
       },
       "note": "Accepted as-is by the developer at the Warden Checkpoint, 2026-12-24: components/auth/authViews.test.tsx does not notice some later overrides (padding on .googleButton, a margin on the moon, border-style on .message); to add the next time that file changes. Also left as they are: styles/palette.test.ts restates the palette, and the 54 px Google \"G\" is slightly upscaled on 3x screens."
+    },
+    {
+      "slug": "welcome-illustration",
+      "brief": "docs/features/welcome-illustration.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-24T17:54:28Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T17:54:28Z",
+        "passing": 343,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      }
     }
   ],
   "deploys": []

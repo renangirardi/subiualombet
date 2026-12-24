@@ -57,3 +57,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — subiualombet, 2026-12-24
 - [A committed third-party asset records its origin](2026-12-24-third-party-asset-origin.md)
   — Security, Documentation — subiualombet, 2026-12-24
+- [Default for illustrations and the tab icon](2026-12-24-default-for-illustrations-and-tab-icon.md)
+  — UX/Frontend — subiualombet, 2026-12-24
