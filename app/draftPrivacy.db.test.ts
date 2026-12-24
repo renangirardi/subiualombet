@@ -3,7 +3,6 @@
 import { describe, expect, it, vi } from "vitest";
 import avatar from "@/components/art/FriendAvatar.module.css";
 import { getDb } from "@/lib/db/getDb";
-import {} from "@/testing/draft.harness";
 import {
   DONE,
   FAILED,
