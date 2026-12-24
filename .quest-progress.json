@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T14:13:47Z",
+  "updatedAt": "2026-12-24T16:06:17Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -54,7 +54,7 @@
     {
       "slug": "friend-records",
       "brief": "docs/features/friend-records.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T14:01:59Z",
       "baseline": {
         "recordedAt": "2026-12-24T14:01:59Z",
@@ -68,17 +68,18 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "Accepted as-is by the developer at the Warden Checkpoint, 2026-12-24: the lib/db/getDb.ts comment does not say that `pipeline` matters only inside transactions, and docs/setup-guide.md does not mention TEST_DATABASE_URL as an alternative to Docker (wording only). The developer checked real Google sign-in and photo against the Neon dev branch by hand the same day."
     }
   ],
   "deploys": []

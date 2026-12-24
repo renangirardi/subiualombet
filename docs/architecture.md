@@ -203,6 +203,9 @@ Checked against the installed 1.7.32. Check them again when upgrading it; `lib/a
 
 ## Operations
 - **Migrations** run in the Vercel build, before `next build` (ADR 0003).
+- **Database time limits**: connecting, and each query of the app, fail after 5 seconds
+  (`lib/db/getDb.ts`). The server may still finish a statement it received. Migrations have no
+  limit.
 - **Uptime check**: an external monitor polls `/api/health` every 5 minutes, but the app and the
   database are really checked about every **60 minutes**. A healthy answer is kept in Vercel's CDN
   cache for 60 minutes (`s-maxage=3600`); a failure is never cached, so every poll retries until

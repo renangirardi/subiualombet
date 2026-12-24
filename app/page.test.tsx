@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { FriendRecordUnavailableError } from "@/lib/auth/FriendRecordUnavailableError";
+import { messages } from "@/lib/messages/messages";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import HomePage from "./page";
 
@@ -49,4 +51,69 @@ describe("HomePage", () => {
       await waitFor(() => expect(actions[action]).toHaveBeenCalledOnce());
     },
   );
+
+  const PHOTO = "https://example.com/a.png";
+  const withPhoto = { name: "Ana", imageUrl: PHOTO };
+
+  it("criterion 7: one decorative photo beside the greeting, sent no referrer", async () => {
+    check.mockResolvedValue(withPhoto);
+    const { container } = await renderPage();
+    const images = container.querySelectorAll("img");
+    expect(images).toHaveLength(1);
+    expect(images[0].getAttribute("src")).toBe(PHOTO);
+    expect(images[0].getAttribute("alt")).toBe("");
+    expect(images[0].getAttribute("referrerpolicy")).toBe("no-referrer");
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading.textContent).toBe(messages.signedIn.greeting("Ana"));
+    expect(images[0].parentElement).toBe(heading.parentElement);
+    expect(screen.queryByRole("img")).toBeNull();
+    await expectNoA11yViolations(container);
+  });
+
+  function expectNoPhotoNorPlaceholder(container: HTMLElement) {
+    expect(container.querySelector("img")).toBeNull();
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading.textContent).toBe(messages.signedIn.greeting("Ana"));
+    expect(heading.parentElement?.children).toHaveLength(1);
+    expect(screen.getByRole("main").textContent).toBe(
+      `${messages.signedIn.greeting("Ana")}${messages.signedIn.signOut}`,
+    );
+    expect(screen.getByRole("button").textContent).toBe(
+      messages.signedIn.signOut,
+    );
+  }
+
+  it("criterion 8: no image element when the record has no photo", async () => {
+    check.mockResolvedValue({ name: "Ana", imageUrl: null });
+    const { container } = await renderPage();
+    expectNoPhotoNorPlaceholder(container);
+    await expectNoA11yViolations(container);
+  });
+
+  it("criterion 8: a photo that fails to load leaves only greeting and sign-out", async () => {
+    check.mockResolvedValue(withPhoto);
+    const { container } = await renderPage();
+    fireEvent.error(container.querySelector("img")!);
+    expectNoPhotoNorPlaceholder(container);
+  });
+
+  it("criterion 6: the unavailable message has a sign-out that works", async () => {
+    check.mockRejectedValue(new FriendRecordUnavailableError());
+    const { container } = await renderPage("not_on_list");
+    expect(screen.getByRole("alert").textContent).toBe(
+      messages.signedIn.unavailable,
+    );
+    expect(container.querySelector("img")).toBeNull();
+    await expectNoA11yViolations(container);
+    fireEvent.click(
+      screen.getByRole("button", { name: messages.signedIn.signOut }),
+    );
+    await waitFor(() => expect(actions.signOutAction).toHaveBeenCalledOnce());
+    expect(actions.signInAction).not.toHaveBeenCalled();
+  });
+
+  it("does not pass an unexpected failure off as unavailable", async () => {
+    check.mockRejectedValue(new Error("boom"));
+    await expect(renderPage()).rejects.toThrow("boom");
+  });
 });

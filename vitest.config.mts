@@ -27,6 +27,8 @@ export default defineConfig({
           environment: "node",
           include: ["{app,lib,testing}/**/*.db.test.ts"],
           globalSetup: ["./testing/testDatabaseSetup.ts"],
+          // As in `node`: the end-to-end suites drive the cookie plugin.
+          server: { deps: { inline: ["better-auth"] } },
           fileParallelism: false,
           sequence: { groupOrder: 1 },
         },

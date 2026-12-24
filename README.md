@@ -27,9 +27,13 @@ Neon, Google sign-in and the uptime monitor.
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Unit, component and database tests (the last need Docker) |
+| `npm test` | Unit, component and database tests (the last need Docker or `TEST_DATABASE_URL`) |
 | `npm run check:ci` | Every blocking CI check that runs locally |
 | `npm run format` | Formats the code |
+
+`check:ci` also needs Docker running, or `TEST_DATABASE_URL` naming a disposable Postgres on
+`localhost` or `127.0.0.1`, with no query string (the tests delete records). Without either, the
+database tests are skipped and the coverage threshold fails.
 
 `gitleaks` runs only in CI.
 
