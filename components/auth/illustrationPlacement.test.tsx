@@ -22,6 +22,8 @@ const signedOut = (message: string | null) => (
 const signedIn = (photoUrl: string | null) => (
   <SignedInView
     greeting={messages.signedIn.greeting("Ana")}
+    name="Ana"
+    listPosition={0}
     photoUrl={photoUrl}
     buttonLabel={messages.signedIn.signOut}
     signOutAction={action}
@@ -82,7 +84,7 @@ describe("welcome-illustration: its place in the views", () => {
     fireEvent.error(container.querySelector("img")!);
     expect(container.querySelector("img")).toBeNull();
     expect(main.lastElementChild!.outerHTML).toBe(before);
-    expect(screen.getByRole("heading").parentElement!.children).toHaveLength(1);
+    expect(screen.getByRole("heading").parentElement!.children).toHaveLength(2);
   });
 
   it("is pushed to the foot of the page, centered, in the flow", () => {

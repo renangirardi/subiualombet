@@ -5,6 +5,10 @@ import { resolve } from "node:path";
 
 export type Declarations = Record<string, string>;
 
+// Every property that can color an edge: not radius, width, style or offset.
+export const EDGE =
+  /^(border|outline)(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?$/;
+
 /** Selector to declarations, with later rules winning, as in one stylesheet. */
 export function cssRules(path: string): Map<string, Declarations> {
   const css = readFileSync(resolve(process.cwd(), path), "utf8").replace(

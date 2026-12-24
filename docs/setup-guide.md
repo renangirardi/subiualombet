@@ -198,6 +198,8 @@ In `.env.local`, also set a third secret, `BETTER_AUTH_URL=http://localhost:3000
 ALLOWED_EMAILS=ana@example.com,bia@example.com,caio@example.com,duda@example.com
 ```
 
+The order of the list sets each friend's color, so reordering it changes their colors.
+
 Never add a `NODE_ENV` variable on Vercel. Only `npm run dev` may run the app as `development`.
 
 ### Stop merges from going live by themselves

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T21:04:39Z",
+  "updatedAt": "2026-12-24T22:22:59Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -200,6 +200,36 @@
         }
       },
       "note": "Clean re-review approved by the developer, 2026-12-24. Owed to Loremaster: docs/architecture.md, \"Decisions that may need revisiting\", still says the icon set is not chosen; it is Lucide (Brief default 1). Pre-existing, for a separate change: scripts/rules.test.mjs is never run, because the Vitest include leaves out .mjs."
+    },
+    {
+      "slug": "friend-avatar",
+      "brief": "docs/features/friend-avatar.md",
+      "status": "done",
+      "forgedAt": "2026-12-24T21:26:07Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T21:26:07Z",
+        "passing": 419,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Clean re-review approved by the developer, 2026-12-24. Owed to Loremaster: docs/architecture.md, \"Access and privacy\", does not say that getSignedInFriend also returns listPosition."
     }
   ],
   "deploys": []

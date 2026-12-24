@@ -19,6 +19,8 @@ const action = async () => {};
 const signedIn = (photoUrl: string | null, signOutAction = action) => (
   <SignedInView
     greeting={messages.signedIn.greeting("Ana")}
+    name="Ana"
+    listPosition={0}
     photoUrl={photoUrl}
     buttonLabel={messages.signedIn.signOut}
     signOutAction={signOutAction}

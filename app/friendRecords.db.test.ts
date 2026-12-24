@@ -59,6 +59,7 @@ describe.skipIf(!testDatabaseUrl)("friend records", () => {
         id: stored.id,
         email: ana.email,
         ...day1Values,
+        listPosition: 0,
       });
     });
   });

@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer (icon-set).
+> of truth. Updated 2026-12-24 by Artificer (friend-avatar).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -13,11 +13,12 @@
 | `lib/draft/` (planned) | Draft rules as pure functions | — |
 | `lib/contracts/` (planned) | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | `lib/contracts/` |
+| `lib/friends/` | Friends' initials, from their names | — |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/draft/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
 | `components/auth/` | Views of `/` | `components/art/`, `styles/` |
-| `components/art/` | Shared visual assets (illustration, icons) | `styles/` |
+| `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
 | `components/draft/` (planned) | Draft room UI | `components/art/`, `hooks/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |

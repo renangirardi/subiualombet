@@ -59,3 +59,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Security, Documentation — subiualombet, 2026-12-24
 - [Default for illustrations and the tab icon](2026-12-24-default-for-illustrations-and-tab-icon.md)
   — UX/Frontend — subiualombet, 2026-12-24
+- [Substitute for a person's missing photo](2026-12-24-substitute-for-a-missing-photo.md)
+  — UX/Frontend — subiualombet, 2026-12-24

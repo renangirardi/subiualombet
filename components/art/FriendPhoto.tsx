@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import styles from "./authViews.module.css";
+import { type ReactNode, useState } from "react";
+import styles from "./FriendAvatar.module.css";
+
+type Props = { src: string; fallback?: ReactNode };
 
 /**
  * The friend's own photo, asked of its host directly and with no referrer.
- * Decorative: the greeting beside it names the friend. Removed when it fails to
- * load.
+ * Decorative: the name beside it says who it is. When it fails to load, the
+ * fallback takes its place.
  */
-export function FriendPhoto({ src }: { src: string }) {
+export function FriendPhoto({ src, fallback = null }: Props) {
   const [failed, setFailed] = useState(false);
-  if (failed) return null;
+  if (failed) return fallback;
 
   // A failure before hydration fires no event React can hear.
   const checkLoaded = (image: HTMLImageElement | null) => {

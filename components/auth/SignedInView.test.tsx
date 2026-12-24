@@ -8,6 +8,8 @@ describe("SignedInView", () => {
     render(
       <SignedInView
         greeting="Olá, Ana!"
+        name="Ana"
+        listPosition={0}
         buttonLabel="Sair"
         signOutAction={signOutAction}
       />,
@@ -21,6 +23,8 @@ describe("SignedInView", () => {
     const view = (photoUrl: string) => (
       <SignedInView
         greeting="Olá, Ana!"
+        name="Ana"
+        listPosition={0}
         photoUrl={photoUrl}
         buttonLabel="Sair"
         signOutAction={async () => {}}

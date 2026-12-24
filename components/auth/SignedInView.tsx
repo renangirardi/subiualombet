@@ -1,10 +1,12 @@
 import { CemeteryScene } from "@/components/art/CemeteryScene";
+import { FriendAvatar } from "@/components/art/FriendAvatar";
 import { Icon } from "@/components/art/Icon";
-import { FriendPhoto } from "./FriendPhoto";
 import styles from "./authViews.module.css";
 
 type Props = {
   greeting: string;
+  name: string;
+  listPosition: number;
   photoUrl?: string | null;
   buttonLabel: string;
   signOutAction: () => Promise<void>;
@@ -14,9 +16,11 @@ export function SignedInView(props: Props) {
   return (
     <main className={styles.view}>
       <div className={styles.greeting}>
-        {props.photoUrl ? (
-          <FriendPhoto key={props.photoUrl} src={props.photoUrl} />
-        ) : null}
+        <FriendAvatar
+          listPosition={props.listPosition}
+          name={props.name}
+          photoUrl={props.photoUrl ?? null}
+        />
         <h1>{props.greeting}</h1>
       </div>
       <form action={props.signOutAction}>
