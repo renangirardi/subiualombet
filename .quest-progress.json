@@ -1,16 +1,56 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T02:04:13Z",
+  "updatedAt": "2026-12-24T13:53:06Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
     "steps": {
-      "herald": { "status": "done", "checkpoint": "approved" },
-      "loremaster": { "status": "done", "checkpoint": "approved" },
-      "artificer": { "status": "done", "checkpoint": "approved" }
+      "herald": {
+        "status": "done",
+        "checkpoint": "approved"
+      },
+      "loremaster": {
+        "status": "done",
+        "checkpoint": "approved"
+      },
+      "artificer": {
+        "status": "done",
+        "checkpoint": "approved"
+      }
     }
   },
-  "features": [],
+  "features": [
+    {
+      "slug": "google-sign-in",
+      "brief": "docs/features/google-sign-in.md",
+      "status": "done",
+      "forgedAt": "2026-12-24T10:18:43Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T10:18:43Z",
+        "passing": 15,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Accepted as-is by the developer at the Warden Checkpoint, 2026-12-24: docs/setup-guide.md quotes the Portuguese button labels (Code Style, Language)."
+    }
+  ],
   "deploys": []
 }

@@ -2,5 +2,17 @@
 export const messages = {
   appName: "subiualombet",
   description: "O bolão anual dos quatro amigos.",
-  underConstruction: "Em construção.",
+  signIn: {
+    button: "Entrar com o Google",
+    notices: {
+      refused:
+        "Esta conta do Google não está na lista do jogo. Tente com outra conta.",
+      cancelled: "A entrada não foi concluída. Tente novamente.",
+      failed: "Não foi possível entrar. Tente novamente.",
+    },
+  },
+  signedIn: {
+    greeting: (name: string) => (name ? `Olá, ${name}!` : "Olá!"),
+    signOut: "Sair",
+  },
 } as const;

@@ -1,7 +1,7 @@
 # Architecture: subiualombet
 
-Current design, written by Loremaster at `/quest-embark` on 2026-12-23, before any Feature Brief
-exists. Requirements are in `docs/quest-brief.md`; the module list is in `docs/codemap.md`.
+Current design, written by Loremaster at `/quest-embark` on 2026-12-23 and updated on 2026-12-24
+for `google-sign-in`. Requirements are in `docs/quest-brief.md`; modules are in `docs/codemap.md`.
 
 ## Language exception
 All text the app shows to its users is in **Brazilian Portuguese**. Code, identifiers, comments,
@@ -105,7 +105,7 @@ All routes except sign-in and health require one of the four friends.
 | `POST /api/seasons/[year]/picks` | Save a pick: `number` and `name` |
 | `PATCH /api/picks/[id]` | Correct the spelling of an own pick |
 | `PUT /api/seasons/[year]/captain` | Set the final captain |
-| `/api/auth/[...all]` | Google sign-in and sign-out, handled by Better Auth |
+| `/api/auth/callback/google` | Return from Google, handled by Better Auth |
 | `GET /api/health` | Public health check, with a database query; see "Operations" |
 
 ## Access and privacy
@@ -115,21 +115,29 @@ All routes except sign-in and health require one of the four friends.
   refuses every sign-in unless it holds exactly four valid addresses.
 - Sign-in requires an address Google reports as verified and present in the list. Anyone else is
   refused before a session exists.
-- Every page and route that reads or changes data checks the session, the verified flag **and** the
-  list again on the server. Removing an address takes effect on the next request.
+- Every protected page and route calls **`getSignedInFriend`** (`lib/auth/`). On each call it checks
+  the session, the verified flag **and** the list again on the server, and returns the friend's
+  email, name and photo address, or null. Removing an address takes effect on the next request.
 - The session is **stateless**: a protected, HTTP-only cookie, with no Better Auth tables. One
   session cannot be cancelled alone; removing the address blocks a friend, and changing
-  `BETTER_AUTH_SECRET` signs everyone out.
-- **`users` rows are created by `lib/auth/`, not by Better Auth.** After the checks above, the first
-  protected request of a friend creates the row by unique `email`, or finds it, and later ones
-  refresh a changed name or photo. The app never uses Better Auth's own user id, which has no
-  database behind it and may change between sign-ins.
+  `BETTER_AUTH_SECRET` signs everyone out. Sign-out covers the current browser only.
+- **A session lasts 30 days from sign-in, and use does not renew it** (developer's decision,
+  2026-12-24). See "Better Auth settings to keep".
+- **`/` is the landing page after sign-in** until the season pages exist. It calls the check itself
+  and shows the sign-in button to anyone who does not pass.
+- **`users` rows are created by `lib/auth/`, not by Better Auth.** This arrives with
+  `friend-records`, before `draft-order`; until then sign-in stores nothing in the database. After
+  the checks above, the first protected request of a friend creates the row by unique `email`, or
+  finds it, and later ones refresh a changed name or photo. The app never uses Better Auth's own
+  user id, which has no database behind it and may change between sign-ins.
 - The draft can start only when all four listed addresses have a `users` row. Sign-in leads
   straight to a protected page, so this means each friend has signed in at least once.
 - Email addresses are never logged, never sent to the browser in season data, and never committed.
 - Pages tell search engines not to index them.
 
 ### Test sign-in for development
+Not built yet: it arrives with `test-sign-in`, before `draft-order`.
+
 One developer cannot test a four-person draft with one Google account. In local development only
 (`NODE_ENV` is `development`), the sign-in page also offers the four addresses of the local
 `ALLOWED_EMAILS`, which are made up. Better Auth is not involved: choosing one sets a separate
@@ -140,16 +148,21 @@ Every built version runs with `NODE_ENV` set to `production`, previews included.
 that sets the cookie refuses and the cookie is ignored. Tests prove both, and one sends the cookie
 to the built app and expects a refusal.
 
-### To confirm at the scaffold
-Better Auth's documentation confirms Google, Next.js 16 and stateless sessions. These details of
-its API were not checked. Artificer confirms each on the official docs before writing `lib/auth/`:
-- which hook refuses an address at **every** sign-in, not only when a user is first created, and
-  leaves no session behind. If none does, the design returns to Loremaster;
-- that the session carries Google's verified flag and the email, and that no enabled endpoint lets
-  a user change that email;
-- that the sign-in flow and the session work when requests reach different server instances;
-- that Google's access tokens are not kept, since the app never calls Google again;
-- the session's duration and renewal, and the exact names of the route and variables.
+### Better Auth settings to keep
+Checked against the installed 1.7.32. Check them again when upgrading it; `lib/auth/` has the tests.
+- **No renewal** needs both `session.disableSessionRefresh: true` and
+  `cookieCache.refreshCache: false`. They cover different code paths, and a stateless session is
+  renewed by default.
+- **`user.validateUserInfo`** refuses an address at every sign-in, before a session exists.
+- **Disabled**: `/update-user`, and sign-in with a Google ID token sent straight to the API.
+  No other library endpoint has a public route.
+  Changing the email is off by default and must stay off, because the list check relies on it.
+- **Google's tokens are not kept**: no account cookie, and the tokens are dropped before storage.
+- The sign-in state and the session live only in cookies, so any server instance can handle them.
+- The sign-in and sign-out buttons are server actions: Next.js's origin check, not Better Auth's,
+  stops other sites from calling them, so `experimental.serverActions.allowedOrigins` must stay
+  unset. No automated test covers this. Warden checked the built app on 2026-12-24: both actions
+  refused foreign and `null` origins; sign-in with no `Origin` header was accepted, with a warning.
 
 ## Environments
 
@@ -166,6 +179,10 @@ its API were not checked. Artificer confirms each on the official docs before wr
   credentials and a different `BETTER_AUTH_SECRET`, so a production session does not work there.
 - `BETTER_AUTH_URL` is the fixed address of each environment that has Google sign-in: local and
   production.
+- **Missing or invalid sign-in variables disable sign-in; they do not crash the app**, so previews
+  and CI keep working. Everyone is signed out, the button leads to a general error, and
+  `/api/auth/callback/google` answers 503. An invalid `ALLOWED_EMAILS` refuses everyone and is
+  logged.
 - The local `DATABASE_URL` must point to the `dev` branch, never to production.
 - **Staged production**: merging to `main` does not change the live app. The developer turns off
   "Auto-assign Custom Production Domains" on Vercel, and `/quest-ship` promotes the staged
@@ -278,5 +295,5 @@ Checked on official pages on 2026-12-23, except where marked **to confirm**.
 
 ## Architecture decision records
 - `docs/adr/0001-poll-for-live-draft-updates.md` — Accepted
-- `docs/adr/0002-google-sign-in-with-allowlist.md` — Accepted
+- `docs/adr/0002-google-sign-in-with-allowlist.md` — Accepted, with a note of 2026-12-24
 - `docs/adr/0003-run-migrations-in-the-vercel-build.md` — Accepted
