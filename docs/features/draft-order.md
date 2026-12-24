@@ -195,6 +195,10 @@ Every other assertion holds unedited, including:
   when only the draft state cannot be read.
 - **The database fails while starting**: the failure message, by the start button. The draft may
   have been saved; a new attempt then shows it instead of drawing again.
+- **A start still on its way** (added with the developer's approval at Artificer's fix Checkpoint,
+  2026-12-24): nothing else can be started, even if the browser closes the confirmation. When the
+  answer arrives, focus goes to the result only if it was lost. After 10 seconds without an answer,
+  "Voltar" and Escape work again. If none ever comes, the friend reloads the page.
 - **Signed out, or removed from the list, before confirming**: refused; `/` shows the sign-in page.
 - **JavaScript off**: the names and the order appear. Starting needs JavaScript.
 - **Logs**: a start and a failure are logged with ids and the year, never a name or email.
