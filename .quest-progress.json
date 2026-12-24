@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T18:23:47Z",
+  "updatedAt": "2026-12-24T18:25:45Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -157,18 +157,50 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        {
+          "file": "components/auth/illustrationPlacement.test.tsx",
+          "rule": "What makes a test good enough",
+          "guild": "Testing/QA",
+          "summary": "For Sentinel. The in-the-flow test never reads .scene, which styles the same element: position, opacity or a missing flex-shrink there goes unnoticed. Assert the .scene rule too."
+        },
+        {
+          "file": "components/art/CemeteryScene.test.tsx",
+          "rule": "What makes a test good enough",
+          "guild": "Testing/QA",
+          "summary": "For Sentinel. The one-ghost test passes without the ghost's body; expect exactly its three shapes (body and two hands)."
+        },
+        {
+          "file": ".github/workflows/ci.yml",
+          "rule": "Comments and dead code",
+          "guild": "Code Style",
+          "summary": "For Artificer. The comment on the check:published step, and the word scripts/checkPublishedApp.mjs prints on success, name only the refused cookie; the tab icon is checked too."
+        },
+        {
+          "file": "docs/accessibility.md",
+          "rule": "Feature Brief, criterion 4; Accessibility documentation",
+          "guild": "UX/Frontend",
+          "summary": "For Artificer. The test sign-in row records only the order. Record placement, overlap and scrolling at 360 and 1280 px, which Warden measured and passed."
+        },
+        {
+          "file": "docs/codemap.md",
+          "rule": "Responsibility is one line with no 'and'",
+          "guild": "Architecture",
+          "summary": "For Artificer. Reword the components/auth/ row; 'scene' is ambiguous now that components/art/ holds CemeteryScene."
+        }
+      ]
     }
   ],
   "deploys": []
