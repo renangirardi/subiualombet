@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T17:05:09Z",
+  "updatedAt": "2026-12-24T17:07:04Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -84,7 +84,7 @@
     {
       "slug": "test-sign-in",
       "brief": "docs/features/test-sign-in.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T16:16:07Z",
       "baseline": {
         "recordedAt": "2026-12-24T16:13:33Z",
@@ -106,9 +106,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "Accepted as-is by the developer at the Warden Checkpoint, 2026-12-24: docs/codemap.md plans a lib/contracts/ dependency for lib/messages/, while its note 2 says messages.ts must stay free of imports; docs/architecture.md is out of date on the test sign-in (still 'Not built yet', 'both actions', and the two differences listed in the Brief), owed to Loremaster; check:published sends the built app the cookie but never posts the action."
     }
   ],
   "deploys": []
