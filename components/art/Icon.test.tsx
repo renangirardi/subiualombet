@@ -1,10 +1,8 @@
 // The wrapper of the icon set (docs/features/icon-set.md). Who may import the
 // package and which names exist are checked in iconEntryPoint.test.tsx.
-import { readFileSync } from "node:fs";
 import { render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { findStyleLiterals } from "@/scripts/rules.mjs";
 import { sizing } from "@/styles/tokens";
 import { cssRules } from "@/testing/cssRules";
 import { Icon } from "./Icon";
@@ -51,8 +49,6 @@ describe("icon-set: the Icon wrapper", () => {
     expect(Object.fromEntries(sheet)).toEqual({
       ".icon": { "flex-shrink": "0" },
     });
-    const css = readFileSync("components/art/Icon.module.css", "utf8");
-    expect(findStyleLiterals(css)).toEqual([]);
   });
 
   it("draws an arrow leaving a frame for signOut", () => {

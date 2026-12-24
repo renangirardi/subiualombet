@@ -15,10 +15,13 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import ts from "typescript";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 // Each run of the dependency rule or of the type checker takes seconds.
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
+// A hung run is stopped before the test or hook around it times out, so that
+// the failure says why. Each of them makes one run.
+const RUN_LIMIT = 45_000;
 
 const WRAPPER = "components/art/Icon.tsx";
 const parse = (path: string) =>
@@ -57,9 +60,12 @@ function lintDeps(files: Record<string, string>) {
       cwd: root,
       encoding: "utf8",
       shell: true,
+      timeout: RUN_LIMIT,
       env: { ...process.env, FORCE_COLOR: "0" },
     });
-    const output = run.stdout + run.stderr;
+    const output = [run.error, run.stdout, run.stderr]
+      .filter(Boolean)
+      .join("\n");
     const refused = [
       ...output.matchAll(/icons-only-through-the-wrapper: (\S+) /g),
     ].map((match) => match[1]);
@@ -98,6 +104,9 @@ describe("icon-set criterion 4: lint:deps allows only the wrapper to import the 
       "testing/stray.ts",
       `export { default } from "lucide-react/icons/crown";\n`,
     ],
+    ["a script", "scripts/stray.mjs", USE],
+    ["a .jsx file", "components/auth/Stray.jsx", USE],
+    ["a file at the root", "instrumentation.ts", USE],
   ] as const;
   let run: ReturnType<typeof lintDeps>;
   beforeAll(() => {
