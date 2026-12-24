@@ -36,7 +36,7 @@ Each entry: one to two sentences, tagged with a status.
 - **visual-theme** (`done`): The app gets its own colors and heading font, a cartoon
   cemetery at night, and the entry page gets its final look. A rich look is a main reason for
   building the app.
-- **welcome-illustration** (`in-progress`): The entry page shows the app's first illustration, with
+- **welcome-illustration** (`done`): The entry page shows the app's first illustration, with
   a matching browser-tab icon.
 - **icon-set** (`planned`): Buttons gain icons from one free set, shared by every screen. It should
   come before the first draft screen that needs icons.

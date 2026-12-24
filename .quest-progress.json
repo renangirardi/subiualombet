@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T19:32:03Z",
+  "updatedAt": "2026-12-24T19:40:28Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -144,7 +144,7 @@
     {
       "slug": "welcome-illustration",
       "brief": "docs/features/welcome-illustration.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T17:54:28Z",
       "baseline": {
         "recordedAt": "2026-12-24T17:54:28Z",
@@ -166,41 +166,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        {
-          "file": "components/auth/illustrationPlacement.test.tsx",
-          "rule": "What makes a test good enough",
-          "guild": "Testing/QA",
-          "summary": "For Sentinel. The in-the-flow test never reads .scene, which styles the same element: position, opacity or a missing flex-shrink there goes unnoticed. Assert the .scene rule too."
-        },
-        {
-          "file": "components/art/CemeteryScene.test.tsx",
-          "rule": "What makes a test good enough",
-          "guild": "Testing/QA",
-          "summary": "For Sentinel. The one-ghost test passes without the ghost's body; expect exactly its three shapes (body and two hands)."
-        },
-        {
-          "file": ".github/workflows/ci.yml",
-          "rule": "Comments and dead code",
-          "guild": "Code Style",
-          "summary": "For Artificer. The comment on the check:published step, and the word scripts/checkPublishedApp.mjs prints on success, name only the refused cookie; the tab icon is checked too."
-        },
-        {
-          "file": "docs/accessibility.md",
-          "rule": "Feature Brief, criterion 4; Accessibility documentation",
-          "guild": "UX/Frontend",
-          "summary": "For Artificer. The test sign-in row records only the order. Record placement, overlap and scrolling at 360 and 1280 px, which Warden measured and passed."
-        },
-        {
-          "file": "docs/codemap.md",
-          "rule": "Responsibility is one line with no 'and'",
-          "guild": "Architecture",
-          "summary": "For Artificer. Reword the components/auth/ row; 'scene' is ambiguous now that components/art/ holds CemeteryScene."
-        }
-      ]
+      "note": "Clean re-review approved by the developer, 2026-12-24. Owed to Loremaster: docs/architecture.md, \"Decisions that may need revisiting\", still says the illustration source is not chosen; Brief default 4 (inline SVG drawn for the project) settles it."
     }
   ],
   "deploys": []
