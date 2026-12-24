@@ -10,3 +10,18 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+/// One record per friend, written only by lib/auth/. Never deleted.
+model User {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Trimmed and in lower case.
+  email      String   @unique
+  name       String
+  imageUrl   String?  @map("image_url")
+  /// When the sign-in that supplied the name and photo took place.
+  signedInAt DateTime @map("signed_in_at") @db.Timestamptz(3)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("users")
+}

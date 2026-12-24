@@ -1,5 +1,7 @@
 import { SignedInView } from "@/components/auth/SignedInView";
 import { SignedOutView } from "@/components/auth/SignedOutView";
+import { UnavailableView } from "@/components/auth/UnavailableView";
+import { FriendRecordUnavailableError } from "@/lib/auth/FriendRecordUnavailableError";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
 import { readSignInNotice } from "@/lib/auth/signInNotice";
 import { messages } from "@/lib/messages/messages";
@@ -9,12 +11,33 @@ type Props = {
   searchParams: Promise<{ error?: string | string[] }>;
 };
 
+/** The friend, null when not signed in, or "unavailable" without a database. */
+async function readFriend() {
+  try {
+    return await getSignedInFriend();
+  } catch (error) {
+    if (error instanceof FriendRecordUnavailableError) return "unavailable";
+    throw error;
+  }
+}
+
 export default async function HomePage({ searchParams }: Props) {
-  const friend = await getSignedInFriend();
+  const friend = await readFriend();
+  if (friend === "unavailable") {
+    return (
+      <UnavailableView
+        heading={messages.appName}
+        message={messages.signedIn.unavailable}
+        buttonLabel={messages.signedIn.signOut}
+        signOutAction={signOutAction}
+      />
+    );
+  }
   if (friend) {
     return (
       <SignedInView
         greeting={messages.signedIn.greeting(friend.name)}
+        photoUrl={friend.imageUrl}
         buttonLabel={messages.signedIn.signOut}
         signOutAction={signOutAction}
       />

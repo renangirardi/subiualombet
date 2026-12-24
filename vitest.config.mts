@@ -14,8 +14,21 @@ export default defineConfig({
           name: "node",
           environment: "node",
           include: ["{app,lib,styles,testing,scripts}/**/*.test.{ts,mts}"],
+          exclude: ["**/*.db.test.ts"],
           // Lets a test fake Next's request scope for the library's cookie plugin.
           server: { deps: { inline: ["better-auth"] } },
+        },
+      },
+      {
+        // Real Postgres, shared by these files, so they run one at a time.
+        extends: true,
+        test: {
+          name: "database",
+          environment: "node",
+          include: ["{app,lib,testing}/**/*.db.test.ts"],
+          globalSetup: ["./testing/testDatabaseSetup.ts"],
+          fileParallelism: false,
+          sequence: { groupOrder: 1 },
         },
       },
       {
@@ -34,7 +47,7 @@ export default defineConfig({
       thresholds: {
         // Never lower by hand: the run rewrites it upward (Ops/Infra Guild,
         // "Regression gates"). The Testing/QA floor is 80.
-        lines: 98,
+        lines: 99,
         autoUpdate: (value: number) => Math.floor(value),
       },
     },

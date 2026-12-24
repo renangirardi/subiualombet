@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer (google-sign-in).
+> of truth. Updated 2026-12-24 by Artificer (friend-records).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -14,15 +14,15 @@
 | `lib/contracts/` (planned) | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | `lib/contracts/` |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/draft/` |
-| `lib/auth/` | Sign-in and the signed-in friend's identity | `lib/config/`, `lib/logging/` |
+| `lib/auth/` | Sign-in and the friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
-| `components/auth/` | Signed-out and signed-in views of `/` | `styles/` |
+| `components/auth/` | Views of `/`: signed out, signed in, unavailable | `styles/` |
 | `components/art/` (planned) | Shared visual assets | `styles/` |
 | `components/draft/` (planned) | Draft room UI | `components/art/`, `hooks/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
 | `app/` | Pages | `components/*`, `styles/`, `lib/auth/`, `lib/db/`, `lib/messages/` |
-| `testing/` | Test helpers, fake Google, sign-in | `app/`, `lib/auth/`, `lib/messages/` |
+| `testing/` | Test helpers and fakes | `app/`, `lib/auth/`, `lib/db/`, `lib/messages/`, `prisma/` |
 | `scripts/` | Project checks run by CI and the hooks | — |
 
 ¹ Also `lib/draft/`, `lib/contracts/`, `lib/messages/` and `styles/`; never `lib/db/`,

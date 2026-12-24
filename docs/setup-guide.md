@@ -14,6 +14,8 @@ git tracks, an issue or a chat. The repository is public.
 - Node.js 26 and git installed (`node -v` prints `v26...`).
 - In the project folder: `npm install`, then `npm test`.
 - A GitHub account and a Google account.
+- Optional: Docker, running. The database tests start a disposable Postgres with it. Without it they
+  are skipped on your computer, with a warning, and run only in CI. They never use Neon.
 
 ## 1. GitHub
 
@@ -244,12 +246,14 @@ is in `ALLOWED_EMAILS` and one that is not:
 - in production, right after promoting it.
 
 In local development, `.env.local` needs all five sign-in variables, with exactly four different
-addresses in `ALLOWED_EMAILS`. Run `npm run dev` and open <http://localhost:3000>. In production,
-open the production address.
+addresses in `ALLOWED_EMAILS`. Signing in needs the database tables, so first apply pending
+migrations to your `dev` branch with `npx prisma migrate deploy`. Then run `npm run dev` and open
+<http://localhost:3000>. In production, open the production address.
 
 1. Choose **Entrar com o Google** and the account that is **not** on the list. The page must say
    that the account is not on the list, and stay signed out.
-2. Choose the button again and the listed account. The page must greet you by name.
+2. Choose the button again and the listed account. The page must greet you by name, with your
+   Google photo beside the greeting (the automated tests never load a real one).
 3. Reload. You must still be signed in.
 4. Choose **Sair**, then reload. The page must show the sign-in button.
 5. Choose the button, then cancel on Google's page (**Cancel**, or the link back to the app). The
@@ -264,6 +268,7 @@ A local restart does not sign you out: the session lives in the cookie, for 30 d
 | Build fails with `Connection url is empty` or a connection error | Step 4 not done, or redeploy |
 | `redirect_uri_mismatch` on sign-in | Redirect URI in step 5 differs from the address |
 | `/api/health` answers 503 | The database is unreachable; check Neon |
+| Signed in, but the game could not be loaded | Database unreachable, or migrations not applied |
 | A change merged but the site did not change | Expected: promote the deployment |
 
 To go back to an earlier version: Vercel **Deployments** > a previous production deployment >

@@ -39,3 +39,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA, Security — subiualombet, 2026-12-24
 - [Route only used library endpoints](2026-12-24-route-only-used-library-endpoints.md)
   — Security — subiualombet, 2026-12-24
+- [Disposable database for tests](2026-12-24-disposable-database-for-tests.md)
+  — Testing/QA, Data — subiualombet, 2026-12-24
