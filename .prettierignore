@@ -1,0 +1,17 @@
+# Prettier checks code and configuration; documents are checked by `guildhall check`.
+node_modules/
+.next/
+coverage/
+next-env.d.ts
+package-lock.json
+lib/db/generated/
+prisma/migrations/
+
+# installed by guildhall or written by the Quest agents
+.claude/
+.guildhall-lock.json
+.quest-progress.json
+guilds/
+guild-proposals/
+process-gaps/
+*.md

@@ -1,0 +1,248 @@
+# Setup guide
+
+How to put subiualombet online for the first time. You need a browser, a terminal and about an
+hour. Do the steps in order.
+
+Official pages were read on 2026-12-23, but no account or dashboard was opened. Button and menu
+names change often. A line starting with **Not checked:** is something no official page confirmed.
+
+Never write a password, a connection string, a secret or a friend's email address into a file that
+git tracks, an issue or a chat. The repository is public.
+
+## Before you start
+
+- Node.js 26 and git installed (`node -v` prints `v26...`).
+- In the project folder: `npm install`, then `npm test`.
+- A GitHub account and a Google account.
+
+## 1. GitHub
+
+The repository is public, so **the email in every commit is public too**. Before the first commit:
+
+1. On GitHub, open **Settings** > **Emails**, turn on **Keep my email addresses private** and copy
+   the `...@users.noreply.github.com` address shown there.
+2. In the project folder: `git config user.email "<that address>"`.
+
+Then:
+
+3. Create a new **public** repository on GitHub, empty (no README, no `.gitignore`, no license).
+4. In the project folder:
+
+   ```bash
+   git add -A
+   git commit -m "chore: scaffold the project"
+   git remote add origin https://github.com/<your-user>/subiualombet.git
+   git push -u origin main
+   ```
+
+5. Open the **Actions** tab and wait for the `CI` run to pass.
+
+### Protect `main`
+
+Open the repository's **Settings** > **Branches** > **Add classic branch protection rule**:
+
+- **Branch name pattern**: `main`.
+- Turn on **Require a pull request before merging**. Leave required approvals off: you cannot
+  approve your own pull request.
+- Turn on **Require status checks to pass before merging** and add `lint`, `format`, `types`,
+  `test`, `audit`, `secrets` and `build`. They appear in the search box after step 5.
+  Do not add `branch-name`, `commit-messages` or `lighthouse`: they are skipped on some runs.
+- Turn on **Do not allow bypassing the above settings**.
+
+From now on every change goes through a branch named like `feat/short-description`.
+
+## 2. Accessibility check before connecting Vercel
+
+Connecting Vercel publishes `main` at once, so audit it first (Chrome must be installed):
+
+```bash
+npm run build
+npx --yes @lhci/cli@0.18.0 autorun --collect.url=http://localhost:3000/ \
+  --collect.startServerCommand="npm start" --collect.startServerReadyPattern="Ready"
+```
+
+It must end without an assertion failure (accessibility score of 0.9 or more). The scaffold's page
+scored 1.0 on 2026-12-23. Delete the `lighthouse-report/` and `.lighthouseci/` folders after.
+
+## 3. Vercel: import the project
+
+Vercel is the host that builds and serves the app. The free plan is **Hobby**, for personal,
+non-commercial use.
+
+1. Sign up at <https://vercel.com/signup> with **Continue with GitHub**, and choose Hobby.
+2. Choose **Add New** > **Project**, give Vercel access to the `subiualombet` repository, and
+   click **Import**.
+3. Keep the detected settings (framework **Next.js**) and click **Deploy**.
+
+**The first build fails.** That is expected: there is no database yet.
+
+Note the project's address, such as `https://subiualombet.vercel.app`, on the project's
+**Settings** > **Domains**. It is called `<production address>` below. It may differ if the name
+was taken.
+
+In **Settings** > **Build and Deployment**, check that **Node.js Version** is 26.x.
+
+## 4. Neon: the database
+
+Neon is the Postgres database. You add it from inside Vercel.
+
+### Create it
+
+1. Open <https://vercel.com/marketplace/neon> and click **Install**.
+2. Choose **Create New Neon Account** and your team.
+3. In the configuration screen:
+   - **Region**: São Paulo (`aws-sa-east-1`) if offered, otherwise US East (`aws-us-east-1`).
+   - **Auth**: turn it **off**. It is on by default, and this app has its own sign-in.
+   - **Realtime**: leave it off.
+   - **Plan**: the free one.
+4. When asked to connect a project (or later, in **Storage** > your database >
+   **Connect to Project**), choose `subiualombet` and:
+   - **Environments**: Production and Preview.
+   - **Create database branch for deployment**: tick **Preview** only.
+   - **Sensitive**: leave it on.
+
+This puts `DATABASE_URL` and `DATABASE_URL_UNPOOLED` into the Vercel project. You type neither.
+
+**Not checked:** whether the free plan offers São Paulo inside Vercel. Neon lists the region.
+
+### Put the app in the same region
+
+In the Vercel project: **Settings** > **Functions** > **Function Regions**. Choose `gru1`
+(São Paulo) if the database is in São Paulo, otherwise `iad1` (Washington, D.C.). One region only.
+
+### Create the `dev` branch
+
+A Neon "branch" is a separate copy of the database. Your computer uses `dev`, never production.
+
+1. In Vercel, **Storage** > your database > **Open in Neon**.
+2. Open **Branches**, create a branch named `dev` from the default branch.
+3. Open **Connect** for `dev` and copy two connection strings: with **Connection pooling** on, and
+   with it off.
+4. In the project folder, copy `.env.example` to `.env.local` and fill in:
+   - `DATABASE_URL`: the pooled string (its host contains `-pooler`).
+   - `DATABASE_URL_UNPOOLED`: the other one.
+5. Run `npx prisma migrate deploy`, then `npm run dev`, and open
+   <http://localhost:3000/api/health>. It must answer `{"status":"ok","db":"ok"}`.
+
+### Delete old preview branches
+
+Each pull request's preview gets its own Neon branch. Neon removes it only when Vercel removes the
+preview deployment, which by default is **six months** later. The free plan allows 10 branches per
+project, and production and `dev` use two.
+
+After closing pull requests, open **Branches** in Neon and delete the `preview/...` branches that
+are no longer needed.
+
+## 5. Google Cloud: sign-in
+
+The app reads these values only from the sign-in feature on. You can create them now.
+
+1. Open <https://console.cloud.google.com/>, create a project named `subiualombet`. Do not turn on
+   billing.
+2. Open **Google Auth Platform** and click **Get started**:
+   - **App name**: `subiualombet`.
+   - **User support email**: yours.
+   - **Audience**: **External**. (Not "Personal": that would let in only your own account, and it
+     cannot be changed later.)
+   - **Contact information**: yours.
+3. Open **Clients** > **Create client**, type **Web application**:
+   - **Name**: `production`.
+   - **Authorized JavaScript origins**: `<production address>`.
+   - **Authorized redirect URIs**: `<production address>/api/auth/callback/google`.
+4. Copy the client ID and the **client secret now**: the secret is shown only once.
+5. Create a second client named `local`, with origin `http://localhost:3000` and redirect URI
+   `http://localhost:3000/api/auth/callback/google`.
+6. Put the `local` values in `.env.local`, as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+The addresses must match exactly. A change can take from 5 minutes to a few hours to apply.
+
+The app asks only for name, email and photo. With only these, Google's test-user list and its
+seven-day expiry do not apply. Google deletes a client unused for six months (it emails 30 days
+before), so check the clients page before the next year's draft.
+
+**Not checked:** that all of this is free. No page read states a price; it is expected to be. If
+Google asks for a payment method, stop: the sign-in decision (ADR 0002) has to be reviewed.
+
+## 6. Vercel: variables, staged releases, redeploy
+
+### Variables
+
+In the project: **Settings** > **Environment Variables**. Mark each as sensitive, and tick only
+the environment shown.
+
+| Name | Production | Preview |
+| --- | --- | --- |
+| `ALLOWED_EMAILS` | The four Google addresses, separated by commas | Do not add |
+| `BETTER_AUTH_SECRET` | A new random value | A **different** random value |
+| `BETTER_AUTH_URL` | `<production address>` | Do not add |
+| `GOOGLE_CLIENT_ID` | From the `production` client | Do not add |
+| `GOOGLE_CLIENT_SECRET` | From the `production` client | Do not add |
+
+Generate each secret with this command, running it again for each one:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+In `.env.local`, also set `ALLOWED_EMAILS`, a third secret, and
+`BETTER_AUTH_URL=http://localhost:3000`.
+
+### Stop merges from going live by themselves
+
+**Settings** > **Environments** > **Production** > **Branch Tracking**: turn off
+**Auto-assign Custom Production Domains**. A merge to `main` then builds a "staged" deployment, and
+it goes live only when you promote it (`/quest-ship` does this).
+
+**Not checked:** that Hobby allows this and promoting. Vercel's pages name no plan restriction. If
+the option is unavailable, every merge goes live: tell the agent before the next `/quest-ship`.
+
+### Redeploy
+
+**Deployments** > the failed deployment > **...** > **Redeploy**. It now passes.
+
+With automatic assignment off, open that deployment's menu and choose **Promote to Production**.
+Open `<production address>/api/health`: it must answer `ok`.
+
+### Let the accessibility workflow reach previews
+
+Previews ask for a Vercel login, so the workflow needs a bypass secret:
+
+1. Vercel project: **Settings** > **Deployment Protection** > **Protection Bypass for
+   Automation**, add a secret and copy it.
+2. GitHub repository: **Settings** > **Secrets and variables** > **Actions** >
+   **New repository secret**, name `VERCEL_AUTOMATION_BYPASS_SECRET`.
+
+On your first pull request after this, open the **Actions** tab: `Accessibility` must run and pass,
+not show as skipped.
+
+## 7. UptimeRobot: the uptime monitor
+
+It warns you by email when the app or the database is down.
+
+1. Create a free account at <https://uptimerobot.com/>.
+2. Add a monitor: type **HTTP(s)**, address `<production address>/api/health`, interval
+   **5 minutes**, alert to your email.
+3. Confirm the cache works. Run this twice:
+
+   ```bash
+   curl -sD - -o /dev/null <production address>/api/health
+   ```
+
+   The second answer must show `x-vercel-cache: HIT`. This matters: without the cache, the checks
+   would keep the database awake and use up its free monthly hours. If it never shows `HIT`, pause
+   the monitor and report it.
+
+**Not checked:** the exact labels in UptimeRobot's dashboard. A day after creating the monitor,
+also look at Neon's usage page: the monitor should account for a small part of the free hours.
+
+## When something goes wrong
+
+| Symptom | Likely cause |
+| --- | --- |
+| Build fails with `Connection url is empty` or a connection error | Step 4 not done, or redeploy |
+| `redirect_uri_mismatch` on sign-in | Redirect URI in step 5 differs from the address |
+| `/api/health` answers 503 | The database is unreachable; check Neon |
+| A change merged but the site did not change | Expected: promote the deployment |
+
+To go back to an earlier version: Vercel **Deployments** > a previous production deployment >
+**...** > **Instant Rollback**.

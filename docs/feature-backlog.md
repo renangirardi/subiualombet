@@ -1,0 +1,47 @@
+# Feature backlog
+
+Candidate features for this Quest, in loose one-to-two-sentence
+form — not full specifications. Written by Herald in Vision Mode
+during `/quest-embark`, and added to by Herald in Feature Brief
+Mode whenever `/quest-forge <feature>` forges a feature that
+wasn't already listed here. See the Product/Ideation Guild,
+"Feature backlog format," for the full rule this file follows.
+
+Each entry: one to two sentences, tagged with a status.
+
+- **Status values**: `planned` (not yet forged) | `in-progress`
+  (a `/quest-forge` invocation is under way) | `done`
+  (implemented, tested, and reviewed).
+
+## Entries
+
+### First version (v1)
+
+- **google-sign-in** (`planned`): Each of the four friends enters with their own Google account.
+  Anyone else is kept out, so the game stays private.
+- **draft-order** (`planned`): Starting the yearly draft generates a random picking order for the
+  four friends, reversed each round (snake draft). Everyone sees the same order.
+- **draft-picks** (`planned`): Friends take turns typing and confirming one famous name each until
+  everyone has five, with no person picked twice. The author can fix a misspelled name afterwards.
+- **live-draft-room** (`planned`): Everyone follows the draft at the same time, with picks and
+  turns showing up on all screens without a reload. This is the event the friends join on Discord.
+- **captain-choice** (`planned`): After the draft, each friend names one of their five picks as
+  captain, which is worth double. The choice is confirmed first and cannot be changed.
+- **season-lists** (`planned`): A page shows all four lists side by side with captains marked,
+  replacing the WhatsApp group description.
+- **visual-identity** (`planned`): A playful, polished look with colors, icons and illustrations
+  shared by every screen. It is a main reason for building the app.
+
+### Later
+
+- **death-record** (`planned`): Any friend can confirm the death of a listed person. The date is
+  pre-filled with today and can be changed.
+- **unlisted-death** (`planned`): Friends can also record the death of someone who was not on the
+  initial lists.
+- **scoreboard** (`planned`): Points per friend, with 1 for a correct pick and 2 for a correct
+  captain. Friends tied for first place all win.
+- **season-history** (`planned`): Past years stay available, with their lists and results.
+- **notifications** (`planned`): Friends are told when something happens in the game, such as a
+  confirmed death.
+- **scoreboard-image** (`planned`): The scoreboard can be turned into an image to share on
+  WhatsApp.

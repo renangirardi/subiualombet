@@ -1,0 +1,37 @@
+# Guild proposals
+
+Candidate Guild rules found while building this Quest: a decision
+that would apply the same way to five unrelated Quests. Rules:
+`guilds/ai-agents/proposals-and-gaps.md`, "How the two logs are
+stored" and "Logging a `guild-proposals/` entry".
+
+- One file per entry, `YYYY-MM-DD-short-title.md`, at most 80 lines.
+- Add its line under "Open entries" in the same step.
+- Resolved entries move to `archive/` and leave the index.
+
+Entry format:
+
+    ## Proposal: <title>
+
+    **Guild**: <affected Guild>
+    **Context**: <what prompted it>
+    **Proposed rule**: <the rule itself>
+    **Evidence**: <Quest and date>
+    **Generalization test**: <why it applies to other Quests>
+    **Status**: open
+
+## Open entries
+
+Format: `- [Title](file.md) — <Guild> — <Quest, date>`
+
+- [Ask interface language at intake](2026-12-23-ask-interface-language-at-intake.md)
+  — Product/Ideation, Code Style — subiualombet, 2026-12-23
+- [Uptime interval for sleeping databases](2026-12-23-uptime-interval-for-sleeping-databases.md)
+  — Monitoring, Data — subiualombet, 2026-12-23
+- [Location for platform setup guide](2026-12-23-location-for-platform-setup-guide.md)
+  — AI/Agents, Documentation — subiualombet, 2026-12-23
+- [Replace Vercel Postgres with Neon](2026-12-23-replace-vercel-postgres-with-neon.md)
+  — Data — subiualombet, 2026-12-23
+
+- [Newest major the toolchain supports](2026-12-23-newest-major-the-toolchain-supports.md)
+  — Code Style, Ops/Infra — subiualombet, 2026-12-23
