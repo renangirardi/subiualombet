@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { FriendRecordUnavailableError } from "@/lib/auth/FriendRecordUnavailableError";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
 import { messages } from "@/lib/messages/messages";
+import { PHOTO } from "@/testing/friendRecords.harness";
 import {
   ana,
   expectSignedOut,
@@ -18,7 +19,6 @@ import { signOutAction } from "./authActions";
 vi.mock("next/headers", () => import("@/testing/fakeNextRequest"));
 vi.mock("next/headers.js", () => import("@/testing/fakeNextRequest"));
 
-const PHOTO = "https://example.com/a.png";
 const UNREACHABLE = "postgresql://app:hidden-password@127.0.0.1:1/app";
 
 setUpSignInWorld();
@@ -26,7 +26,7 @@ setUpSignInWorld();
 describe("criterion 6: database unavailable", () => {
   async function signInWithoutDatabase(): Promise<void> {
     vi.stubEnv("DATABASE_URL", UNREACHABLE);
-    await signIn({ ...ana, picture: PHOTO } as typeof ana);
+    await signIn({ ...ana, picture: PHOTO });
   }
 
   it("fails the check distinctly from being signed out", async () => {

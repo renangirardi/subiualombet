@@ -3,6 +3,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FriendRecordUnavailableError } from "@/lib/auth/FriendRecordUnavailableError";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
+import type { Prisma } from "@/lib/db/generated/client";
 import { getDb } from "@/lib/db/getDb";
 import { messages } from "@/lib/messages/messages";
 import {
@@ -15,6 +16,7 @@ import {
 } from "@/testing/friendRecords.harness";
 import {
   logged,
+  NAME,
   setUpSignInWorld,
   signIn,
   visit,
@@ -121,7 +123,16 @@ describe.skipIf(!testDatabaseUrl)("friend records: edge cases", () => {
     ]);
   });
 
+  function expectUnavailablePage(html: string): void {
+    expect(html).toContain(messages.signedIn.unavailable);
+    expect(html).toContain(`>${messages.signedIn.signOut}</button>`);
+    expect(html).not.toContain(messages.signIn.button);
+    expect(html).not.toContain("<img");
+  }
+
   describe("a database that refuses", () => {
+    // Unsafe is needed because `ALTER TABLE` takes no bound parameters, and every
+    // statement passed here is a constant of this file.
     const run = (sql: string) => getDb().$executeRawUnsafe(sql);
     let undo: string | null = null;
 
@@ -141,11 +152,7 @@ describe.skipIf(!testDatabaseUrl)("friend records: edge cases", () => {
       await expect(getSignedInFriend()).rejects.toThrow(
         FriendRecordUnavailableError,
       );
-      const html = await visit();
-      expect(html).toContain(messages.signedIn.unavailable);
-      expect(html).toContain(`>${messages.signedIn.signOut}</button>`);
-      expect(html).not.toContain(messages.signIn.button);
-      expect(html).not.toContain("<img");
+      expectUnavailablePage(await visit());
     }
 
     it("treats a missing table as unavailable and recovers with the session", async () => {
@@ -176,5 +183,50 @@ describe.skipIf(!testDatabaseUrl)("friend records: edge cases", () => {
         expect(lines).not.toContain(personal);
       }
     });
+  });
+
+  // A lock held by another transaction leaves the app's query unanswered. Each
+  // case waits out the 5 s query limit, hence the longer timeouts.
+  describe("a database that does not answer", () => {
+    type Lock = (tx: Prisma.TransactionClient) => Promise<unknown>;
+
+    it.each<[string, Lock]>([
+      ["reading the record", (tx) => tx.$executeRaw`LOCK TABLE users`],
+      ["only writing it", (tx) => tx.$queryRaw`SELECT 1 FROM users FOR UPDATE`],
+    ])(
+      "shows the message when %s gets no answer, then recovers",
+      async (_, lock) => {
+        await newBrowser(1, { ...ana, name: NAME });
+        await getSignedInFriend();
+        // A newer sign-in, so the next request has something to write.
+        await newBrowser(5, { ...ana, name: NAME, picture: NEW_PHOTO });
+
+        await getDb().$transaction(
+          async (tx) => {
+            await lock(tx);
+            const [, html] = await Promise.all([
+              expect(getSignedInFriend()).rejects.toThrow(
+                FriendRecordUnavailableError,
+              ),
+              visit(),
+            ]);
+            expectUnavailablePage(html);
+          },
+          { timeout: 20_000 },
+        );
+        const lines = logged.join("\n");
+        expect(lines).toContain("friend_record_failed");
+        // The address, name and cookies are checked after every test.
+        for (const personal of [PHOTO, NEW_PHOTO, "postgres"]) {
+          expect(lines).not.toContain(personal);
+        }
+
+        expect(await getSignedInFriend()).toMatchObject({
+          imageUrl: NEW_PHOTO,
+        });
+        expect(await onlyRecord()).toMatchObject({ imageUrl: NEW_PHOTO });
+      },
+      20_000,
+    );
   });
 });

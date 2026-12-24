@@ -41,18 +41,19 @@ describe.skipIf(!testDatabaseUrl)("saveFriendSignIn", () => {
     expect(await getDb().user.findFirstOrThrow()).toEqual(before);
   });
 
-  // The other write is held uncommitted until the older call has read past it
-  // and waits on its lock, so the older one is sure to finish last.
+  // The other write is held uncommitted until this call has read past it and
+  // waits on its lock, so this call is sure to finish last.
   async function finishAfter(
-    newer: (users: Prisma.TransactionClient["user"]) => Promise<unknown>,
+    other: (users: Prisma.TransactionClient["user"]) => Promise<unknown>,
+    signIn: typeof day1 | typeof day5 = day3,
   ) {
-    const { older } = await getDb().$transaction(async (tx) => {
-      await newer(tx.user);
-      const call = saveFriendSignIn(day3);
+    const { last } = await getDb().$transaction(async (tx) => {
+      await other(tx.user);
+      const call = saveFriendSignIn(signIn);
       await expect.poll(waitingOnALock).toBe(true);
-      return { older: call };
+      return { last: call };
     });
-    return older;
+    return last;
   }
 
   async function waitingOnALock() {
@@ -74,6 +75,16 @@ describe.skipIf(!testDatabaseUrl)("saveFriendSignIn", () => {
   it("changes nothing when a newer sign-in creates the record during an older call", async () => {
     const older = await finishAfter((users) => users.create({ data: day5 }));
     expect(older).toMatchObject(day5);
+    expect(await getDb().user.count()).toBe(1);
+  });
+
+  it("keeps a newer first call's values when an older sign-in creates the record first", async () => {
+    const newer = await finishAfter(
+      (users) => users.create({ data: day1 }),
+      day5,
+    );
+    expect(newer).toMatchObject(day5);
+    expect(await getDb().user.findFirstOrThrow()).toMatchObject(day5);
     expect(await getDb().user.count()).toBe(1);
   });
 });
