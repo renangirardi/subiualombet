@@ -23,5 +23,40 @@ model User {
   createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
+  startedSeasons Season[]
+  seasonPlayers  SeasonPlayer[]
+
   @@map("users")
+}
+
+/// The draft of one year, saved together with its four players. The year's
+/// range is also a check constraint, written by hand in its migration.
+model Season {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  year            Int      @unique
+  startedByUserId String   @map("started_by_user_id") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  startedBy User           @relation(fields: [startedByUserId], references: [id], onDelete: Restrict)
+  players   SeasonPlayer[]
+
+  @@map("seasons")
+}
+
+/// A friend's place in the draft order of a season, from 1 to 4. It never changes.
+model SeasonPlayer {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  seasonId  String   @map("season_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  position  Int
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  season Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([seasonId, userId])
+  @@unique([seasonId, position])
+  @@map("season_players")
 }

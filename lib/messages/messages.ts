@@ -27,4 +27,22 @@ export const messages = {
     signOut: "Sair",
     unavailable: "Não foi possível carregar o jogo. Tente novamente.",
   },
+  draft: {
+    heading: "Sorteio da ordem",
+    waiting:
+      "O sorteio pode ser feito quando os quatro amigos tiverem entrado.",
+    joined: "Já entraram:",
+    missing: (count: number) =>
+      count === 1 ? "Falta 1 amigo." : `Faltam ${count} amigos.`,
+    ready: "Os quatro amigos já entraram. Qualquer um pode fazer o sorteio.",
+    yearLabel: "Ano do draft",
+    start: (year: number) => `Sortear a ordem de ${year}`,
+    confirmQuestion: (year: number) => `Sortear a ordem do draft de ${year}?`,
+    confirmWarning: "A ordem vale para os quatro e não será sorteada de novo.",
+    confirm: "Confirmar sorteio",
+    back: "Voltar",
+    failed: "Não foi possível fazer o sorteio. Tente novamente.",
+    orderHeading: (year: number) => `Ordem do draft de ${year}`,
+    nameless: "Amigo sem nome",
+  },
 } as const;

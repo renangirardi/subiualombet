@@ -270,6 +270,34 @@ there. Check that it is not the production one.
 `npm run dev` can be reached from other devices on your network, and anyone there can enter as a
 made-up friend. **Do not expose it through a public tunnel** or on a network you do not trust.
 
+### Repeat a test draft
+
+A year is drawn only once, and the app has no way to undo it. To try the draw again, delete that
+year's season from the `dev` database by hand. Sign in as all four made-up friends once, if you have
+not yet: the draw needs their records.
+
+**Not checked:** the names of Neon's buttons and menus below. Neon's pages could not be opened.
+
+1. Open the database in Neon (**Storage** > your database > **Open in Neon**) and open the **SQL
+   Editor**.
+2. Select the **`dev`** branch in the editor, and check that it is selected.
+3. List the seasons:
+
+   ```sql
+   SELECT year, created_at FROM seasons ORDER BY year;
+   ```
+
+4. Delete the one of the year you want to draw again, here 2027. Its four players go with it:
+
+   ```sql
+   DELETE FROM seasons WHERE year = 2027;
+   ```
+
+5. Reload <http://localhost:3000>.
+
+**The same command on the production branch erases the real draft, and it cannot be drawn again in
+the same order.** Check the branch before running it.
+
 ## Check sign-in with real Google
 
 The automated tests use a fake Google, so check the real one by hand, with one Google account that

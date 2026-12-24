@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer (friend-avatar).
+> of truth. Updated 2026-12-24 by Artificer (draft-order).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -10,7 +10,7 @@
 | `prisma/` | Database schema history | — |
 | `lib/logging/` | JSON log lines | — |
 | `lib/config/` | Validated environment variables | — |
-| `lib/draft/` (planned) | Draft rules as pure functions | — |
+| `lib/draft/` | Draft rules as pure functions, and the draft state's types | — |
 | `lib/contracts/` (planned) | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | `lib/contracts/` |
 | `lib/friends/` | Friends' initials, from their names | — |
@@ -19,10 +19,10 @@
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
 | `components/auth/` | Views of `/` | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
-| `components/draft/` (planned) | Draft room UI | `components/art/`, `hooks/`, see ¹ |
+| `components/draft/` | Draft UI: the order and its start on `/` | `components/art/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
-| `app/` | Pages | `components/*`, `styles/`, `lib/auth/`, `lib/db/`, `lib/messages/` |
+| `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
 | `testing/` | Test helpers and fakes | `app/`, `lib/auth/`, `lib/db/`, `lib/messages/`, `prisma/` |
 | `scripts/` | Project checks run by CI and the hooks | `lib/auth/`, `lib/messages/`, see ² |
 
@@ -36,10 +36,12 @@ Node, so both must stay free of imports. It also starts the built app.
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
 - `app/page.tsx` — sign-in page, and the landing page of signed-in friends
 - `app/authActions.ts` — server actions of sign-in and sign-out
+- `app/draftActions.ts` — server action that starts a draft (`app/startDraft.ts`)
+- `app/readDraftState.ts` — the draft as `/` shows it
 - `app/icon.svg` — browser-tab icon, linked by Next.js on every page
 - `app/seasons/[year]/draft/page.tsx` (planned) — live draft room
 - `app/seasons/[year]/page.tsx` (planned) — the four lists, with captain choice
-- `app/api/seasons/` (planned) — start a draft, read its state, pick, set a captain
+- `app/api/seasons/` (planned) — read a draft's state, pick, set a captain
 - `app/api/picks/[id]/route.ts` (planned) — correct a pick's spelling
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
 - `app/api/health/route.ts` — health check

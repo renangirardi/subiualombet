@@ -34,6 +34,7 @@ vi.mock(
   "@/lib/db/saveFriendSignIn",
   () => import("@/testing/fakeSaveFriendSignIn"),
 );
+vi.mock("./readDraftState", () => import("@/testing/fakeReadDraftState"));
 
 setUpSignInWorld();
 

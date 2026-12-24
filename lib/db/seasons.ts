@@ -1,0 +1,62 @@
+import { getDb } from "./getDb";
+import { Prisma } from "./generated/client";
+
+const UNIQUE_VIOLATION = "P2002";
+
+/** The drafts of these years, each with its players in draft order. */
+export function findSeasons(years: number[]) {
+  return getDb().season.findMany({
+    where: { year: { in: years } },
+    select: {
+      year: true,
+      players: {
+        orderBy: { position: "asc" },
+        select: {
+          position: true,
+          user: { select: { email: true, name: true, imageUrl: true } },
+        },
+      },
+    },
+  });
+}
+
+/** The records of these addresses, of the friends who ever signed in. */
+export function findFriends(emails: readonly string[]) {
+  return getDb().user.findMany({
+    where: { email: { in: [...emails] } },
+    select: { id: true, email: true, name: true },
+  });
+}
+
+export type NewSeason = {
+  year: number;
+  startedByUserId: string;
+  /** The players' records in draft order. */
+  playerIds: string[];
+};
+
+/**
+ * Saves the season and its players in one transaction, and returns its id. Null
+ * when the year already has a draft, also when another request has just won.
+ */
+export async function createSeason(season: NewSeason): Promise<string | null> {
+  const { year, startedByUserId, playerIds } = season;
+  const players = playerIds.map((userId, index) => ({
+    userId,
+    position: index + 1,
+  }));
+  try {
+    const created = await getDb().season.create({
+      data: { year, startedByUserId, players: { create: players } },
+      select: { id: true },
+    });
+    return created.id;
+  } catch (error) {
+    const taken =
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === UNIQUE_VIOLATION;
+    // Any other duplicate is a fault: only a stored year means another won.
+    if (taken && (await getDb().season.count({ where: { year } }))) return null;
+    throw error;
+  }
+}
