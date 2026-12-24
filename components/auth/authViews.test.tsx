@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { messages } from "@/lib/messages/messages";
 import { cssVariables } from "@/styles/cssVariables";
 import { sizing } from "@/styles/tokens";
-import { cssRules } from "@/testing/cssRules";
+import { cssRules, EDGE } from "@/testing/cssRules";
 import styles from "./authViews.module.css";
 import { SignedInView } from "./SignedInView";
 import { SignedOutView } from "./SignedOutView";
@@ -94,9 +94,6 @@ describe("visual-theme: colors and fonts in the stylesheets", () => {
   // Shapes that never hold text.
   const SHAPES = [".view::before", ".view::after"];
   const token = (value = "") => /var\(--color-([a-z-]+)\)/.exec(value)?.[1];
-  // Every property that can color an edge: not radius, width, style or offset.
-  const EDGE =
-    /^(border|outline)(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?$/;
 
   it("criterion 1: text is only drawn in measured pairs", () => {
     const used = rules.flatMap(([selector, declarations]) => {
