@@ -1,7 +1,7 @@
 // Criterion 3 of docs/features/draft-order.md: the question before a draw.
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { StrictMode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { showModal, useFakeDialog } from "@/testing/fakeDialog";
 import { ConfirmDraft } from "./ConfirmDraft";
 
@@ -99,5 +99,64 @@ describe("draft-order: the confirmation", () => {
       // Not `disabled`, which would drop focus.
       expect(button.hasAttribute("disabled")).toBe(false);
     }
+  });
+});
+
+describe("draft-order: a start that gets no answer", () => {
+  useFakeDialog();
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+  it("still holds the friend just before 10 seconds", async () => {
+    const { dialog, back, onBack } = open(true);
+    await wait(9_999);
+    fireEvent.click(back);
+    escape(dialog);
+    expect(onBack).not.toHaveBeenCalled();
+    expect(back.getAttribute("aria-disabled")).toBe("true");
+  });
+
+  it.each([
+    ["Voltar", ({ back }: ReturnType<typeof open>) => fireEvent.click(back)],
+    ["Escape", ({ dialog }: ReturnType<typeof open>) => escape(dialog)],
+  ])("goes back on %s from 10 seconds on", async (_, goBack) => {
+    const view = open(true);
+    await wait(10_000);
+    expect(view.back.getAttribute("aria-disabled")).toBe("false");
+    goBack(view);
+    expect(view.onBack).toHaveBeenCalledOnce();
+  });
+
+  it("never confirms again, however long it has been", async () => {
+    const { confirm, onConfirm } = open(true);
+    await wait(60_000);
+    fireEvent.click(confirm);
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(confirm.getAttribute("aria-disabled")).toBe("true");
+  });
+
+  it("leaves no timer behind when the answer arrives in time", async () => {
+    const dialog = (pending: boolean) => (
+      <ConfirmDraft
+        year={2027}
+        pending={pending}
+        onConfirm={() => {}}
+        onBack={() => {}}
+      />
+    );
+    const { rerender } = render(dialog(true));
+    await wait(9_000);
+    rerender(dialog(false));
+    // A timer left from the first start would release this one a second in.
+    rerender(dialog(true));
+    await wait(1_000);
+    const back = screen.getByRole("button", { name: "Voltar" });
+    expect(back.getAttribute("aria-disabled")).toBe("true");
   });
 });

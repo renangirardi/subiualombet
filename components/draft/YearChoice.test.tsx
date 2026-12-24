@@ -41,4 +41,23 @@ describe("draft-order: the year choice", () => {
     fireEvent.click(screen.getByRole("radio", { name: "2027" }));
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it("offers no year while disabled", () => {
+    const onChange = vi.fn();
+    render(
+      <YearChoice
+        years={[2027, 2026]}
+        year={2027}
+        disabled
+        onChange={onChange}
+      />,
+    );
+    expect(radios().map((radio) => radio.matches(":disabled"))).toEqual([
+      true,
+      true,
+    ]);
+    // `click()` is what a disabled control ignores; `fireEvent` goes round it.
+    radios()[0].click();
+    expect(onChange).not.toHaveBeenCalled();
+  });
 });

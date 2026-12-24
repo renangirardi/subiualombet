@@ -1,5 +1,6 @@
 // The stored records of docs/features/draft-order.md: their ranges, their
 // uniqueness, the deletion policy and the one-transaction save.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   addFriends,
@@ -13,6 +14,13 @@ import { createSeason, findFriends, findSeasons } from "./seasons";
 
 const UNKNOWN = "00000000-0000-4000-8000-000000000000";
 const NOTHING = { seasons: 0, players: 0 };
+
+/** The statement a developer copies from "Repeat a test draft". */
+function guideDelete(): string {
+  const guide = readFileSync("docs/setup-guide.md", "utf8");
+  const statement = /DELETE FROM seasons\b[^;]*;/.exec(guide);
+  return statement![0];
+}
 
 describe.skipIf(!testDatabaseUrl)("draft-order: stored seasons", () => {
   useTestDatabase();
@@ -201,5 +209,19 @@ describe.skipIf(!testDatabaseUrl)("draft-order: stored seasons", () => {
       getDb().user.delete({ where: { id: ids[4] } }),
     ).rejects.toThrow();
     expect(await getDb().user.count()).toBe(5);
+  });
+
+  it.each([
+    ["deletes a made-up friend's season", "ana@example.com", 0],
+    ["spares a season a real address started", "ana@gmail.com", 1],
+  ])("the setup guide's DELETE %s", async (_, email, left) => {
+    const playerIds = await addFriends();
+    await getDb().user.update({
+      where: { id: playerIds[0] },
+      data: { email },
+    });
+    await addSeason(2027, playerIds);
+    await getDb().$executeRawUnsafe(guideDelete());
+    expect(await stored()).toEqual({ seasons: left, players: left * 4 });
   });
 });
