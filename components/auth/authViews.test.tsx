@@ -154,7 +154,9 @@ describe("visual-theme: the Google button", () => {
       "font-size": "var(--font-size-sm)",
       "font-weight": "500",
       "line-height": "var(--line-height-sm)",
-      padding: "var(--spacing-sm) var(--sizing-google-padding)",
+      "padding-block": "var(--spacing-sm)",
+      "padding-inline":
+        "calc(var(--sizing-google-padding) - var(--sizing-border))",
       gap: "var(--sizing-google-gap)",
       "min-height": "var(--sizing-touch-target)",
     });

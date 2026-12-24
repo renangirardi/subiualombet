@@ -20,6 +20,8 @@ const googleButtonFont = Google_Sans({
   weight: "500",
   variable: "--font-google-sans",
   adjustFontFallback: false,
+  // Only the signed-out view uses it, so no other page should fetch it early.
+  preload: false,
 });
 
 export const metadata: Metadata = {

@@ -146,9 +146,8 @@ Defaults to confirm at this Brief's Checkpoint:
 8. **Google button, light theme.** It stands out most on the dark sky. Set aside: Google's dark
    (`#131314`) and neutral (`#F2F2F2`) themes, and a text-only button in `primary`, as today, which
    does not follow the rules.
-9. **Google button, 48 px high.** Google's published rules, as relayed for this Brief, give fixed
-   logo size and padding; the extra height is this app's touch target. Whether they also fix the
-   height is unconfirmed.
+9. **Google button, 48 px high**, for this app's touch target. Resolved on 2026-12-24: Google's
+   branding page asks for the gradient "super G" and states no fixed height or logo size.
 10. **Google button text stays "Entrar com o Google".** Localizing is allowed; whether Google
     prefers another Portuguese wording was not checked.
 11. **Google Sans for that button only**, served by the app, at the cost of one more font file. Set
@@ -156,7 +155,10 @@ Defaults to confirm at this Brief's Checkpoint:
 
 For Artificer to confirm before relying on it:
 - The rules were read on 2026-12-24 at https://developers.google.com/identity/branding-guidelines.
-  Take the "G" and its size from there. Keep it as an SVG file, not as hex values in a component,
+  Take the "G" and its size from there. **Shipped as a PNG, not SVG**, approved by the developer on
+  2026-12-24: the SVG Google publishes draws its colors with `foreignObject`, which not every
+  engine renders inside an image. The file is `components/auth/googleG.png`, unmodified from
+  Google's sign-in SDK (`THIRD_PARTY_NOTICES.md`). It is a file, not hex values in a component,
   which the style scan refuses. Do not change the scan.
 - Grandstander and Google Sans are in the installed `next/font/google` list; Grandstander has the
   `latin` and `latin-ext` subsets. Their open licenses are from memory: check both at the source.

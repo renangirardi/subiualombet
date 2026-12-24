@@ -32,6 +32,10 @@ unavailable views used made-up credentials, a local database and a stand-in for 
 | Short (360x200, 640x320) and tall (1280x1600) windows | Pass |
 | 180 px wide, a stand-in for 200% zoom at 360 px: nothing cut off | Pass |
 | "Olá, João Conceição!" drawn entirely in Grandstander | Pass |
+| Cyrillic and emoji in a name use the system font | Pass |
+| Heading fonts blocked or still loading: headings show in the system font | Pass |
+| Square, wide, tall and transparent photos drawn as 64 px circles | Pass |
+| Missing or failed photo: no circle, border or gap remains | Pass |
 | Keyboard focus ring on each button: 3 px `moon`, 3 px gap | Pass |
 | Signed out, no request to a Google host | Pass |
 | Forced colors: button, text and focus ring stay visible | Pass |

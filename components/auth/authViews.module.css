@@ -73,7 +73,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sizing-google-gap);
-  padding: var(--spacing-sm) var(--sizing-google-padding);
+  /* Google measures from the outer edge, so the 1 px stroke counts. */
+  padding-block: var(--spacing-sm);
+  padding-inline: calc(var(--sizing-google-padding) - var(--sizing-border));
   border: var(--sizing-border) solid var(--color-google-stroke);
   background: var(--color-google-fill);
   color: var(--color-google-text);

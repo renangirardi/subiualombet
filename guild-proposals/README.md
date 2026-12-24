@@ -55,3 +55,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Security, Testing/QA — subiualombet, 2026-12-24
 - [An assertion of absence has a positive control](2026-12-24-absence-needs-a-positive-control.md)
   — Testing/QA — subiualombet, 2026-12-24
+- [A committed third-party asset records its origin](2026-12-24-third-party-asset-origin.md)
+  — Security, Documentation — subiualombet, 2026-12-24

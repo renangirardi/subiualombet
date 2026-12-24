@@ -1,8 +1,8 @@
 # Architecture: subiualombet
 
 Current design, written by Loremaster at `/quest-embark` on 2026-12-23 and updated on 2026-12-24
-for `google-sign-in` and `friend-records`. Requirements are in `docs/quest-brief.md`; modules are in
-`docs/codemap.md`.
+for `google-sign-in`, `friend-records` and `visual-theme`. Requirements are in
+`docs/quest-brief.md`; modules are in `docs/codemap.md`.
 
 ## Language exception
 All text the app shows to its users is in **Brazilian Portuguese**. Code, identifiers, comments,
@@ -203,6 +203,8 @@ Checked against the installed 1.7.32. Check them again when upgrading it; `lib/a
 
 ## Operations
 - **Migrations** run in the Vercel build, before `next build` (ADR 0003).
+- **Fonts**: `next build` downloads Grandstander and Google Sans from Google, and the app serves
+  them itself. If that download proves unreliable, commit the files and use `next/font/local`.
 - **Database time limits**: connecting, and each query of the app, fail after 5 seconds
   (`lib/db/getDb.ts`). The server may still finish a statement it received. Migrations have no
   limit.
