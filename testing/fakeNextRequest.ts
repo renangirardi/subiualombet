@@ -9,6 +9,11 @@ export async function headers(): Promise<Headers> {
 
 export async function cookies() {
   return {
+    get(name: string) {
+      const value = jar.get(name);
+      if (value === undefined) return undefined;
+      return { name, value: decodeURIComponent(value) };
+    },
     set(name: string, value: string, options?: { maxAge?: number }) {
       if (options?.maxAge === 0) jar.delete(name);
       else jar.set(name, encodeURIComponent(value));

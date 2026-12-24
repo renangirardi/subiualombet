@@ -18,6 +18,7 @@ const commands = [
   "npm run test:coverage",
   "npm audit --audit-level=high",
   "npm run build",
+  "npm run check:published",
 ];
 
 // Constant commands only; a shell is needed to find npm on Windows.

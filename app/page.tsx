@@ -1,11 +1,13 @@
 import { SignedInView } from "@/components/auth/SignedInView";
 import { SignedOutView } from "@/components/auth/SignedOutView";
+import { TestSignInSection } from "@/components/auth/TestSignInSection";
 import { UnavailableView } from "@/components/auth/UnavailableView";
 import { FriendRecordUnavailableError } from "@/lib/auth/FriendRecordUnavailableError";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
 import { readSignInNotice } from "@/lib/auth/signInNotice";
+import { readTestSignInOffer } from "@/lib/auth/testFriends";
 import { messages } from "@/lib/messages/messages";
-import { signInAction, signOutAction } from "./authActions";
+import { signInAction, signOutAction, testSignInAction } from "./authActions";
 
 type Props = {
   searchParams: Promise<{ error?: string | string[] }>;
@@ -19,6 +21,25 @@ async function readFriend() {
     if (error instanceof FriendRecordUnavailableError) return "unavailable";
     throw error;
   }
+}
+
+/** The made-up friends' buttons, in local development only. */
+function testSignInSection() {
+  const offer = readTestSignInOffer();
+  if (!offer) return null;
+  const { heading, note, button, problems } = messages.testSignIn;
+  return (
+    <TestSignInSection
+      heading={heading}
+      note={note}
+      problem={offer.problem ? problems[offer.problem] : null}
+      choices={offer.friends.map(({ name }) => ({
+        value: name,
+        label: button(name),
+      }))}
+      signInAction={testSignInAction}
+    />
+  );
 }
 
 export default async function HomePage({ searchParams }: Props) {
@@ -50,6 +71,8 @@ export default async function HomePage({ searchParams }: Props) {
       buttonLabel={messages.signIn.button}
       message={notice ? messages.signIn.notices[notice] : null}
       signInAction={signInAction}
-    />
+    >
+      {testSignInSection()}
+    </SignedOutView>
   );
 }
