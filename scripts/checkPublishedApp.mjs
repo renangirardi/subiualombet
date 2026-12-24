@@ -1,7 +1,8 @@
 // Starts the built app and sends it the test sign-in's cookie, which it must
 // ignore (docs/features/test-sign-in.md, criterion 4). Run it after
 // `npm run build`. CI runs it in the `build` job. It needs no database: an
-// accepted cookie would show the "unavailable" page.
+// accepted cookie would show the "unavailable" page. The same page must link
+// one tab icon that answers as SVG (welcome-illustration, criterion 5).
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 // Plain TypeScript without imports, which Node runs as it is.
@@ -72,12 +73,35 @@ function findProblems(status, html) {
   return problems;
 }
 
+async function findIconProblems(html, port) {
+  const links = (html.match(/<link\b[^>]*>/g) ?? []).filter((tag) =>
+    /\srel="icon"/.test(tag),
+  );
+  if (links.length !== 1) return [`${links.length} icon links`];
+  const href = /\shref="([^"]+)"/.exec(links[0])?.[1];
+  if (!href) return ["icon link without an address"];
+  const response = await fetch(new URL(href, `http://localhost:${port}/`), {
+    signal: AbortSignal.timeout(10_000),
+  });
+  const type = response.headers.get("content-type") ?? "";
+  const body = await response.text();
+  const problems = [];
+  if (response.status !== 200) problems.push(`icon status ${response.status}`);
+  if (!type.startsWith("image/svg+xml")) problems.push(`icon type ${type}`);
+  if (!body.startsWith("<svg")) problems.push("icon is not an SVG");
+  return problems;
+}
+
 async function check(nodeEnv) {
   const port = await freePort();
   const app = startApp(port, nodeEnv);
   try {
     const response = await fetchHome(app, port);
-    return findProblems(response.status, await response.text());
+    const html = await response.text();
+    return [
+      ...findProblems(response.status, html),
+      ...(await findIconProblems(html, port)),
+    ];
   } finally {
     app.kill();
   }
