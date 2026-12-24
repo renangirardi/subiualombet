@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import styles from "./authViews.module.css";
 
 type Props = {
@@ -5,6 +6,8 @@ type Props = {
   buttonLabel: string;
   message: string | null;
   signInAction: () => Promise<void>;
+  /** Shown below the sign-in button. */
+  children?: ReactNode;
 };
 
 export function SignedOutView(props: Props) {
@@ -21,6 +24,7 @@ export function SignedOutView(props: Props) {
           {props.buttonLabel}
         </button>
       </form>
+      {props.children}
     </main>
   );
 }
