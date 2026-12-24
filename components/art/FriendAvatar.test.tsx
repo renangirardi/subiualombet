@@ -6,7 +6,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cssVariables } from "@/styles/cssVariables";
 import { sizing } from "@/styles/tokens";
-import { cssRules } from "@/testing/cssRules";
+import { cssRules, EDGE } from "@/testing/cssRules";
 import { FriendAvatar } from "./FriendAvatar";
 import styles from "./FriendAvatar.module.css";
 
@@ -58,8 +58,11 @@ describe("friend-avatar: the stylesheet", () => {
             /^var\(--color-[a-z-]+\)$/,
           );
         }
-        if (/^(border|outline)(-color)?$/.test(property)) {
-          expect(token(value), `${selector} ${property}`).toBe("moon");
+        if (EDGE.test(property)) {
+          const colors = value.match(/var\(--color-[a-z-]+\)/g) ?? [value];
+          for (const color of colors) {
+            expect(token(color), `${selector} ${property}`).toBe("moon");
+          }
         }
       }
     }
