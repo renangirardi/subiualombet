@@ -59,7 +59,7 @@ reader.
 - `draft-order`: starting a draft, and the check that all four listed addresses have a record. Also
   clearing a finished test draft from `dev` to try again (see open question 5).
 - `live-draft-room`: showing several friends on one screen, or playing turns automatically.
-- `visual-identity`: this section is a developer tool and gets no final look.
+- `visual-theme`: this section is a developer tool and gets no final look.
 - A switcher that changes friend without signing out, or tabs of one browser as different friends.
 - Test sign-in on previews, for reviewing signed-in pages there.
 - Detecting or blocking a local `DATABASE_URL` that points to production.

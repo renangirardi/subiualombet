@@ -1,12 +1,12 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer (test-sign-in).
+> of truth. Updated 2026-12-24 by Artificer (visual-theme).
 
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
-| `styles/` | Design tokens | — |
+| `styles/` | Design tokens: the visual theme | — |
 | `prisma/` | Database schema history | — |
 | `lib/logging/` | JSON log lines | — |
 | `lib/config/` | Validated environment variables | — |
@@ -16,7 +16,7 @@
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/draft/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
-| `components/auth/` | Views of `/`: signed out, signed in, unavailable | `styles/` |
+| `components/auth/` | Views of `/`: signed out, signed in, unavailable; their scene | `styles/` |
 | `components/art/` (planned) | Shared visual assets | `styles/` |
 | `components/draft/` (planned) | Draft room UI | `components/art/`, `hooks/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
@@ -32,6 +32,7 @@
 Node, so both must stay free of imports. It also starts the built app.
 
 ## Entry points
+- `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
 - `app/page.tsx` — sign-in page, and the landing page of signed-in friends
 - `app/authActions.ts` — server actions of sign-in and sign-out
 - `app/seasons/[year]/draft/page.tsx` (planned) — live draft room

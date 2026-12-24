@@ -16,3 +16,8 @@ body {
 main {
   padding: var(--spacing-md);
 }
+
+h1 {
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+}

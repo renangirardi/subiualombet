@@ -45,7 +45,15 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — subiualombet, 2026-12-24
 - [Time limit on database queries](2026-12-24-time-limit-on-database-queries.md)
   — Data — subiualombet, 2026-12-24
+- [Provider sign-in button rules](2026-12-24-provider-sign-in-button-rules.md)
+  — UX/Frontend, Product/Ideation — subiualombet, 2026-12-24
+- [Test declared styles](2026-12-24-test-declared-styles.md)
+  — Testing/QA — subiualombet, 2026-12-24
+- [Type scale follows the browser font size](2026-12-24-type-scale-follows-browser-font-size.md)
+  — UX/Frontend — subiualombet, 2026-12-24
 - [Prove a development-only gate on the built app](2026-12-24-prove-build-time-gates.md)
   — Security, Testing/QA — subiualombet, 2026-12-24
 - [An assertion of absence has a positive control](2026-12-24-absence-needs-a-positive-control.md)
   — Testing/QA — subiualombet, 2026-12-24
+- [A committed third-party asset records its origin](2026-12-24-third-party-asset-origin.md)
+  — Security, Documentation — subiualombet, 2026-12-24

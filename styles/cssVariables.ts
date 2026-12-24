@@ -20,6 +20,8 @@ export function cssVariables(): string {
     ...pixels("radius", radius),
     ...pixels("sizing", sizing),
     `--font-family: ${typography.fontFamily};`,
+    `--font-family-heading: ${typography.headingFontFamily};`,
+    `--font-family-google: ${typography.googleFontFamily};`,
     ...Object.entries(typography.scale).flatMap(([name, step]) => [
       `--font-size-${name}: ${step.fontSize}px;`,
       `--line-height-${name}: ${step.lineHeight}px;`,

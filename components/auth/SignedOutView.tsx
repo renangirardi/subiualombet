@@ -20,7 +20,8 @@ export function SignedOutView(props: Props) {
         </p>
       )}
       <form action={props.signInAction}>
-        <button type="submit" className={styles.button}>
+        <button type="submit" className={styles.googleButton}>
+          <span className={styles.googleLogo} aria-hidden="true" />
           {props.buttonLabel}
         </button>
       </form>

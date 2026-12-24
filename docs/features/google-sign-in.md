@@ -31,7 +31,7 @@ reader. No illustrations, animation or custom art.
 - `test-sign-in`: choosing a made-up friend in local development, and its cookie.
 - `draft-order`, `live-draft-room` and `season-lists`: the pages friends will land on later, and
   the routes that read or change game data. Each calls the check that this feature owns.
-- `visual-identity`: the final look of both states of `/`. This feature owns their behavior.
+- `visual-theme`: the final look of both states of `/`. This feature owns their behavior.
 - Ending a session on another device, and a screen to manage the list of addresses.
 - Google sign-in on preview addresses (`docs/architecture.md`, "Environments").
 
@@ -89,7 +89,7 @@ Assumptions, to confirm at the Checkpoint of this Brief:
 3. **Sign-out covers the current browser only.** A stateless session cannot be ended remotely. A
    stolen cookie works until its 30 days end, unless the address is removed or
    `BETTER_AUTH_SECRET` is changed, which signs everyone out.
-4. **Simple visuals** until `visual-identity`.
+4. **Simple visuals** until `visual-theme`.
 5. **Real Google is checked by hand.** The developer signs in locally before merge and in
    production right after promotion, each time with one listed and one unlisted account.
 6. **`/update-user` and the ID-token path are disabled.** Artificer recommended both, and

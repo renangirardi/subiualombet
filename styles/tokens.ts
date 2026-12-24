@@ -1,16 +1,25 @@
-// The UX/Frontend Guild's default values. The visual identity is a backlog
-// feature and replaces values here, keeping the five exports.
+// The visual theme: a cartoon cemetery at night
+// (docs/features/visual-theme.md). Every color pair in use has a contrast row in
+// tokens.test.ts.
 export const colors = {
-  background: "#18181b",
-  surface: "#27272a",
-  text: "#f4f4f5",
-  textMuted: "#a1a1aa",
-  border: "#3f3f46",
-  borderStrong: "#71717a",
-  primary: "#2563eb",
-  danger: "#991b1b",
-  success: "#16a34a",
-  warning: "#ca8a04",
+  background: "#14122b",
+  surface: "#25214a",
+  text: "#f3f0ff",
+  textMuted: "#b4aedb",
+  // Decorative lines only: too faint to mark an edge.
+  border: "#3d3768",
+  borderStrong: "#8a82bd",
+  primary: "#ff8a3d",
+  onPrimary: "#14122b",
+  moon: "#ffe08a",
+  // A fill under `text`, never a text color.
+  danger: "#a3243b",
+  success: "#5fd38d",
+  warning: "#ffd23f",
+  // Google's own values for its sign-in button, and for nothing else.
+  googleFill: "#ffffff",
+  googleStroke: "#747775",
+  googleText: "#1f1f1f",
 } as const;
 
 export const spacing = {
@@ -22,9 +31,15 @@ export const spacing = {
   "2xl": 48,
 } as const;
 
+const SYSTEM_FONTS =
+  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+// The two `--font-*` variables are set by `next/font` in app/layout.tsx.
 export const typography = {
-  fontFamily:
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+  fontFamily: SYSTEM_FONTS,
+  headingFontFamily: `var(--font-grandstander), ${SYSTEM_FONTS}`,
+  // Google's sign-in button only.
+  googleFontFamily: `var(--font-google-sans), ${SYSTEM_FONTS}`,
   scale: {
     xs: { fontSize: 12, lineHeight: 16 },
     sm: { fontSize: 14, lineHeight: 20 },
@@ -44,4 +59,15 @@ export const radius = {
 
 export const sizing = {
   touchTarget: 48,
+  column: 480,
+  moon: 80,
+  hill: 160,
+  photo: 64,
+  photoBorder: 3,
+  border: 1,
+  focusRing: 3,
+  focusGap: 3,
+  googleLogo: 20,
+  googlePadding: 12,
+  googleGap: 10,
 } as const;
