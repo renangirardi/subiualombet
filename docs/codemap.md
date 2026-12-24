@@ -16,7 +16,7 @@
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/draft/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
-| `components/auth/` | Views of `/` and their scene | `components/art/`, `styles/` |
+| `components/auth/` | Views of `/` | `components/art/`, `styles/` |
 | `components/art/` | Shared visual assets | `styles/` |
 | `components/draft/` (planned) | Draft room UI | `components/art/`, `hooks/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |

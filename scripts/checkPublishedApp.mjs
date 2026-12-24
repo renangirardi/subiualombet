@@ -113,6 +113,8 @@ for (const nodeEnv of [undefined, "development"]) {
   const label = `NODE_ENV ${nodeEnv ?? "unset"} at start`;
   const problems = await check(nodeEnv);
   failed ||= problems.length > 0;
-  console.log(`check:published, ${label}: ${problems.join(", ") || "refused"}`);
+  console.log(
+    `check:published, ${label}: ${problems.join(", ") || "cookie refused, icon served"}`,
+  );
 }
 process.exit(failed ? 1 : 0);

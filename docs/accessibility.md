@@ -57,7 +57,7 @@ stand-in for Google.
 | Also 320, 390, 768 and 1920 px: every foot at or below the hill's edge | Pass |
 | No overlap with text, photo, button or moon; no horizontal scroll | Pass |
 | With a message, a 60-character name and a photo | Pass |
-| Test sign-in section (`next dev`): the drawing comes after it | Pass |
+| Test sign-in section (`next dev`), 360 and 1280 px: the drawing comes after it, on the hill, no overlap, no horizontal scroll | Pass |
 | Short (360x200, 640x320) and tall (1280x1600) windows | Pass |
 | 180 px wide: the drawing shrinks in proportion, still on the hill | Pass |
 | Keyboard: the illustration takes no focus | Pass |
