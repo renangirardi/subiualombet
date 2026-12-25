@@ -272,9 +272,12 @@ made-up friend. **Do not expose it through a public tunnel** or on a network you
 
 ### Repeat a test draft
 
-A year is drawn only once, and the app has no way to undo it. To try the draw again, delete that
-year's season from the `dev` database by hand. Sign in as all four made-up friends once, if you have
-not yet: the draw needs their records.
+A year has one draft at a time. To try the draw again, press **Desfazer o sorteio de** and the year
+below the order on <http://localhost:3000>, then **Sim, desfazer**. Sign in as all four made-up
+friends once, if you have not yet: a new draw needs their records.
+
+`/` shows one order at a time, so it cannot undo a draft that it does not show, such as one of an
+earlier year. Delete that year's season from the `dev` database by hand, with the steps below.
 
 **Not checked:** the names of Neon's buttons and menus below. Neon's pages could not be opened.
 

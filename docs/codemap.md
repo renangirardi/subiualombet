@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer (draft-order).
+> of truth. Updated 2026-12-25 by Artificer (draft-undo).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -19,7 +19,7 @@
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
 | `components/auth/` | Views of `/` | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
-| `components/draft/` | Draft UI: the order and its start on `/` | `components/art/`, see ¹ |
+| `components/draft/` | Draft UI: the order, its start and undo on `/` | `components/art/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
@@ -36,7 +36,8 @@ Node, so both must stay free of imports. It also starts the built app.
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
 - `app/page.tsx` — sign-in page, and the landing page of signed-in friends
 - `app/authActions.ts` — server actions of sign-in and sign-out
-- `app/draftActions.ts` — server action that starts a draft (`app/startDraft.ts`)
+- `app/draftActions.ts` — server actions that start a draft (`app/startDraft.ts`) and undo one
+  (`app/undoDraft.ts`)
 - `app/readDraftState.ts` — the draft as `/` shows it
 - `app/icon.svg` — browser-tab icon, linked by Next.js on every page
 - `app/seasons/[year]/draft/page.tsx` (planned) — live draft room
