@@ -200,14 +200,14 @@ The closest that must hold unedited, and what each asks of the code:
 - **Rollback to the previous version**: corrected names stay; the button is gone.
 
 ## Open questions / assumptions
-**For the developer to decide:**
+**Decided by the developer on 2026-12-25**, at this Brief's Checkpoint:
 1. **Nobody is told that a name was corrected.** With no deadline and no mark, a friend could change
-   a pick to someone who has just died, and the app would show nothing. Default: no mark, as in the
+   a pick to someone who has just died, and the app would show nothing. Decided: no mark, as in the
    approved split (no new data) and Quest assumption 4. Set aside: keep the first name and show it
    beside the corrected one. That adds a column to `picks`, and corrections made before it would
    have no first name to show.
 
-**Herald's defaults, to confirm at this Brief's Checkpoint:**
+**Herald's defaults, all confirmed by the developer on 2026-12-25:**
 
 2. **"Corrigir" sits below each of one's own names**, always visible, and says the name to screen
    readers. Set aside: one button for the page, then choosing which name.
