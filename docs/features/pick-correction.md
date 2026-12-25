@@ -97,7 +97,9 @@ never changes whose turn it is. The two fields have different labels and ids.
 
 ## Out of scope
 - `live-draft-room`: other open screens showing a correction without a reload. When it refreshes the
-  board by itself, an open dialog and its text must survive: that is its part.
+  board by itself, an open dialog and its text must survive: that is its part. So is a saved name
+  that changes under an open dialog: an untouched field must follow it, or the dialog must say
+  `changed`. As built, saving that field would put the old spelling back.
 - `captain-choice`: it marks a pick, not a name, so a correction never moves the captain. The
   captain's name can be corrected like any other.
 - `death-record`: it decides whether a pick with a recorded death can still be corrected, and

@@ -23,7 +23,7 @@
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
-| `testing/` | Test helpers and fakes | `app/`, `lib/{auth,db,draft,messages}/`, `prisma/` |
+| `testing/` | Test helpers and fakes | `app/`, see ³ |
 | `scripts/` | Project checks run by CI and the hooks | `lib/auth/`, `lib/messages/`, see ² |
 
 ¹ Also `lib/draft/`, `lib/contracts/`, `lib/messages/` and `styles/`; never `lib/db/`,
@@ -31,6 +31,8 @@
 
 ² `checkPublishedApp.mjs` loads `lib/auth/testCookie.ts` and `lib/messages/messages.ts` with plain
 Node, so both must stay free of imports. It also starts the built app.
+
+³ Also `components/draft/`, `lib/{auth,db,draft,messages}/` and `prisma/`.
 
 ## Features
 In `components/draft/`, the files to open first.
