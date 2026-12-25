@@ -6,7 +6,8 @@ import { focusTurnLine } from "./focusHeading";
  * the focused element. Call `remember` before the change is drawn and
  * `restore` after it. `move` picks the target; pass the same function on every
  * render, so that `restore` stays the same too. An open dialog needs none of
- * this: no change removes the field or button focused inside it.
+ * this: no change removes the field or button focused inside it while it stays
+ * open, and one that a change closes moves the focus itself.
  */
 export function useUpdateFocus(move = focusTurnLine) {
   const focused = useRef<Element | null>(null);
