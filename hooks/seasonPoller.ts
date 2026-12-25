@@ -95,7 +95,6 @@ export class SeasonPoller {
   }
 
   private finish() {
-    this.wantOne = false;
     this.returning = false;
     this.lost = false;
     this.paused = false;
@@ -103,6 +102,8 @@ export class SeasonPoller {
     clearTimeout(this.pauseTimer);
     clearTimeout(this.lostTimer);
     this.report();
+    // Only if a page has just asked for one update, which is still owed.
+    this.send();
   }
 
   private mayAsk() {

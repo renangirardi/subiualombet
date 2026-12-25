@@ -95,14 +95,16 @@ export function useLiveSeason({ year, page, beforeChange }: Options) {
   useLayoutEffect(() => {
     latest.current.beforeChange = beforeChange;
   });
+  // Before the board's: a page makes stale what left before it, never the
+  // request that its change sends.
+  useLayoutEffect(() => {
+    if (state.applied) poller.current?.pageApplied(state.applied.askAgain);
+  }, [state.applied]);
   useLayoutEffect(() => {
     if (latest.current.board === state.board) return;
     latest.current.board = state.board;
     poller.current?.changed(state.board);
   }, [state.board]);
-  useLayoutEffect(() => {
-    if (state.applied) poller.current?.pageApplied(state.applied.askAgain);
-  }, [state.applied]);
 
   useEffect(() => {
     if (year === null) return;
