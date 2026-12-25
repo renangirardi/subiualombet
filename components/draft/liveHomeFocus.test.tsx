@@ -1,6 +1,6 @@
 // docs/features/live-home.md, criterion 3, "Focus": where it goes when an update
 // or "Voltar" finds the element gone, with no scroll.
-import { screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DraftState } from "@/lib/draft/draftState";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
@@ -211,5 +211,86 @@ describe("live-home criterion 3: Voltar and Escape", () => {
     await homeUpdate(home(orderOf({ names: ["Caio", "Ana", "Duda", "Bi"] })));
     await press("Voltar");
     expect(focused()).toBe(button(UNDO_2027));
+  });
+});
+
+const escape = () =>
+  act(async () => {
+    fireEvent(dialog()!, new Event("cancel", { cancelable: true }));
+  });
+const WAYS_BACK: [string, () => Promise<unknown>][] = [
+  ["Voltar", () => press("Voltar")],
+  ["Escape", escape],
+];
+const START_2028 = "Sortear a ordem de 2028";
+/** The suggested year, the first offered, changes on 1 December. */
+const DECEMBER = home(null, ready(2028, 2027));
+const choose = (year: number) =>
+  act(async () => {
+    fireEvent.click(screen.getByRole("radio", { name: String(year) }));
+  });
+
+describe("live-home criterion 3: a start button renamed by an update", () => {
+  describe.each(WAYS_BACK)("with %s", (_, goBack) => {
+    it.each<[number, number, DraftState]>([
+      [2027, 2028, home(orderOf(), ready(2028))],
+      [2028, 2027, home(orderOf({ year: 2028 }), ready(2027))],
+    ])(
+      "goes to the order's heading when another friend drew %i, the year asked about",
+      async (asked, left, update) => {
+        drawHome(READY);
+        await choose(asked);
+        await press(`Sortear a ordem de ${asked}`);
+        await homeUpdate(update);
+        await goBack();
+        expect(button(`Sortear a ordem de ${left}`)).toBeDefined();
+        expect(focused()).toBe(title(`Ordem do draft de ${asked}`));
+      },
+    );
+  });
+
+  it("goes to the start's heading when the suggested year changes while the question is open", async () => {
+    drawHome(READY);
+    await press(START_2027);
+    await homeUpdate(DECEMBER);
+    await press("Voltar");
+    expect(button(START_2028)).toBeDefined();
+    expect(focused()).toBe(startTitle());
+  });
+
+  it("returns to the start button when the year moves away and back under the question", async () => {
+    drawHome(READY);
+    await press(START_2027);
+    await homeUpdate(DECEMBER);
+    await homeUpdate(READY);
+    await press("Voltar");
+    expect(focused()).toBe(button(START_2027));
+  });
+
+  it("returns to the start button when it still names the year asked about", async () => {
+    drawHome(READY);
+    await press(START_2027);
+    await homeUpdate(home(orderOf({ year: 2028 }), ready(2027)));
+    await press("Voltar");
+    expect(focused()).toBe(button(START_2027));
+  });
+
+  it("keeps the focus on a start button renamed with no question open", async () => {
+    drawHome(READY);
+    button(START_2027).focus();
+    const start = focused();
+    await homeUpdate(DECEMBER);
+    expect(focused()).toBe(start);
+    expect(start).toBe(button(START_2028));
+  });
+
+  it("returns to the renamed button when it is asked again and left", async () => {
+    drawHome(READY);
+    await press(START_2027);
+    await homeUpdate(DECEMBER);
+    await press("Voltar");
+    await press(START_2028);
+    await press("Voltar");
+    expect(focused()).toBe(button(START_2028));
   });
 });

@@ -285,6 +285,7 @@ the built app.
 | A scrolled page keeps its position when an update removes the order | Pass |
 | A lost session (cookies cleared): the sign-in page, which makes no request | Pass |
 | Someone missing, a start, an order and both notices: nothing scrolls sideways | Pass |
+| Another friend draws the year asked about, renaming the start button: "Voltar" and Escape go to that order's heading; with nothing changed, back to the button | Pass |
 
 Not checked: a screen reader (only the text of the status element was read), axe on the notices in
 a browser, the built app, Safari, Firefox, a real phone, a real background tab, forced colors,
