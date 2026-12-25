@@ -34,7 +34,7 @@ Each entry: one to two sentences, tagged with a status.
   draw can no longer be undone.
 - **pick-correction** (`done`): The author of a pick can fix its spelling after it is saved, but
   nobody else can. A correction that matches another pick is refused.
-- **live-draft-room** (`in-progress`): On the draft page, picks, turns, corrections, undos and new
+- **live-draft-room** (`done`): On the draft page, picks, turns, corrections, undos and new
   draws show up on all screens without a reload, disturbing nothing a friend has in hand. This is
   the event the friends join on Discord.
 - **live-home** (`planned`): `/` shows friends signing in, the order appearing or going, and the end
