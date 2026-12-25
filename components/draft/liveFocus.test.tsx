@@ -8,6 +8,7 @@ import {
   boardOf,
   button,
   choose,
+  dialog,
   drawLive,
   focused,
   heading,
@@ -136,5 +137,18 @@ describe("live-draft-room criterion 3: focus and scroll on an update", () => {
     await tick(6000);
     await update(boardOf());
     expect(focused()).toBe(field);
+  });
+
+  // "An update moves it only if the focused element left the page": picks may
+  // be deleted by hand, and a turn saved again.
+  it("opens no dialog by itself when a turn whose correction was open is saved again", async () => {
+    drawLive(boardOf({ picks: ["a"] }));
+    await openCorrection("a");
+    await update(boardOf());
+    expect(focused()).toBe(turnLine());
+    link().focus();
+    await update(boardOf({ picks: ["c"] }));
+    expect(focused()).toBe(link());
+    expect(dialog()).toBeNull();
   });
 });
