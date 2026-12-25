@@ -427,18 +427,27 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "F1 (Sentinel): no test of the tab title, app/seasons/[year]/page.tsx:12",
+        "F2 (Artificer): docs/codemap.md, the components/draft/ row leaves out the captains' page",
+        "F3 (Sentinel): no test that a refusal by the rules (steps 4 to 6) does not revalidate, app/captainActions.ts:59",
+        "F4 (Sentinel): no test of key={year}, app/seasons/[year]/page.tsx:29",
+        "F5 (Artificer): redundant `call.confirming === null`, components/draft/useCaptainChoice.ts:63",
+        "F6 (Artificer): stale comments in components/draft/draft.module.css:1-4, components/auth/authViews.module.css:2, components/draft/BackLink.tsx:6 and lib/db/picks.db.test.ts:11, 235",
+        "F7 (Artificer): the empty .part div leaves an extra gap, components/draft/CaptainRoom.tsx:47-50"
+      ]
     }
   ],
   "deploys": []
