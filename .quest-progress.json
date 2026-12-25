@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T02:25:42Z",
+  "updatedAt": "2026-12-25T02:29:11Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -277,18 +277,24 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "components/draft/useDraftUndo.ts:21-29: after a refused undo of a draft no longer shown, focus lands on another year's undo button; focus the shown order's heading instead (UX/Frontend, interaction-patterns.md, Modals).",
+        "components/draft/useDraftUndo.ts:46: the year comparison repeats line 45; return outcome?.problem ?? null (Code Style, Comments and dead code).",
+        "components/draft/ConfirmDialog.tsx:54: two components in one file; move ConfirmButtons to ConfirmButtons.tsx (stack/build.md, Naming).",
+        "docs/features/draft-order.md: does not say that draft-undo amends it; add one line at the top pointing to the table in draft-undo.md."
+      ]
     }
   ],
   "deploys": []

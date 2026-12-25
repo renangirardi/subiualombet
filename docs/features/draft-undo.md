@@ -174,6 +174,8 @@ Every other assertion holds unedited, including these, which are the closest to 
   start of next year. Each acts on its own year.
 - **1 December, both years started**: `/` moves to next year's order. An undo of the current year
   still open on a page is refused. As its order is no longer shown, there is no message.
+  Focus goes to the heading of the order that is shown, never to its undo button (added with the
+  developer's approval at the Warden Checkpoint, 2026-12-25).
 - **1 January**: last year's order leaves `/`, so it can no longer be undone. A confirmation left
   open across midnight in São Paulo is refused the same way. Next year's draft, now the current
   year's, keeps its undo button.
