@@ -3,6 +3,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   STARTED,
+  TWENTY,
   boardOf,
   last,
   networkBack,
@@ -20,6 +21,9 @@ import {
 } from "@/testing/seasonPoller.harness";
 
 setUpPollers();
+
+/** One pick short of the end. */
+const NINETEEN = boardOf({ picks: TWENTY.slice(0, 19) });
 
 describe("live-draft-room criterion 4: the disconnected notice", () => {
   it("comes at 6 seconds without an update, not before, and goes with the next one", async () => {
@@ -95,6 +99,44 @@ describe("live-draft-room criterion 4: the disconnected notice", () => {
     await answer(OVER);
     await tick(MINUTE);
     expect(notice()).toBeNull();
+  });
+
+  it("does not come when the follow-up to one's own pick 20 is lost", async () => {
+    const { poller, notice } = start(NINETEEN);
+    poller.changed(OVER);
+    poller.pageApplied(true);
+    poller.pageApplied(false);
+    await answer(OVER);
+    expect(onTheWay()).toHaveLength(1);
+    last().lose();
+    await tick(6000);
+    expect(notice()).toBeNull();
+  });
+
+  it("does not come after pick 20 when two answers in a row are dropped", async () => {
+    const { poller, notice } = start(NINETEEN);
+    await tick(2000);
+    poller.changed(OVER);
+    poller.pageApplied(false);
+    await answer(OVER);
+    poller.pageApplied(false);
+    await answer(OVER);
+    expect(onTheWay()).toHaveLength(1);
+    last().lose();
+    await tick(6000);
+    expect(notice()).toBeNull();
+  });
+
+  it("comes on a return to a finished draft whose first answer is dropped", async () => {
+    const { poller, notice } = start(OVER);
+    await turnTab("hidden");
+    await turnTab("visible");
+    poller.pageApplied(false);
+    await answer(OVER);
+    expect(onTheWay()).toHaveLength(1);
+    last().lose();
+    await tick(6000);
+    expect(notice()).toBe("disconnected");
   });
 });
 
