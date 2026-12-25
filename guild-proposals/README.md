@@ -67,3 +67,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Data, Product/Ideation — subiualombet, 2026-12-25
 - [Clean typed text before storing it](2026-12-25-clean-typed-text-before-storing.md)
   — Data, Security — subiualombet, 2026-12-25
+- [Test a second call](2026-12-25-second-call-on-a-surface-that-stays.md)
+  — Testing/QA — subiualombet, 2026-12-25
