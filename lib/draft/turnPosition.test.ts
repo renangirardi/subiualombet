@@ -1,6 +1,6 @@
 // Criterion 1 of docs/features/draft-board.md: the snake.
 import { describe, expect, it } from "vitest";
-import { draftRounds, turnPosition } from "./turnPosition";
+import { draftRounds, nextTurn, turnPosition } from "./turnPosition";
 
 /** Every order the four can be drawn in. */
 function orders(names: string[]): string[][] {
@@ -89,4 +89,19 @@ describe("draft-board criterion 1: the snake", () => {
       expect(() => turnPosition(turn)).toThrow(RangeError);
     },
   );
+});
+
+describe("draft-picks criterion 1: the next turn", () => {
+  it.each([
+    [0, 1, 1],
+    [3, 4, 4],
+    [4, 5, 4],
+    [19, 20, 4],
+  ])("after %i picks is turn %i, of place %i", (picked, number, position) => {
+    expect(nextTurn(picked)).toEqual({ number, position });
+  });
+
+  it("is none once twenty picks are saved", () => {
+    expect(nextTurn(20)).toBeNull();
+  });
 });
