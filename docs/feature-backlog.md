@@ -25,7 +25,7 @@ Each entry: one to two sentences, tagged with a status.
   four made-up friends, to try a whole draft alone. The published app never offers or accepts it.
 - **draft-order** (`done`): Once all four friends have signed in, any of them can start the
   year's draft from `/`. The app draws one random order, saves it and shows it to all four.
-- **draft-board** (`in-progress`): A page for the year's draft shows the five rounds, reversed each
+- **draft-board** (`done`): A page for the year's draft shows the five rounds, reversed each
   time (snake draft), and whose turn is first. It is linked from `/`.
 - **draft-undo** (`done`): A draft started by mistake can be undone, after a confirmation,
   only while it has no picks. It should be ready before the first real draft.

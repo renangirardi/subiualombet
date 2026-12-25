@@ -1,4 +1,7 @@
-/* The draft on `/`: the order, the start and its confirmation. */
+/*
+ * The draft on `/` (the order, its start and its undo) and on its own page (the
+ * board and "no draft"). Shared rules such as `.part` and `.order` change both.
+ */
 .draft,
 .part {
   display: flex;

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T10:29:11Z",
+  "updatedAt": "2026-12-25T10:35:00Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -294,7 +294,7 @@
     {
       "slug": "draft-board",
       "brief": "docs/features/draft-board.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-25T09:13:16Z",
       "baseline": {
         "recordedAt": "2026-12-25T09:09:32Z",
@@ -316,9 +316,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "Approved by the developer at the Warden Checkpoint, 2026-12-25: two outdated stylesheet comments were fixed without another review pass, by the developer's choice. Accepted as-is: a malformed percent escape in the address (`/seasons/%zz/draft`) answers 500 on the built app, in Next.js before the page's code runs, instead of showing \"no draft\". Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief."
     }
   ],
   "deploys": []
