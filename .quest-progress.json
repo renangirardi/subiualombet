@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T23:08:46Z",
+  "updatedAt": "2026-12-25T23:13:51Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -414,7 +414,7 @@
     {
       "slug": "live-home",
       "brief": "docs/features/live-home.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-25T20:08:03Z",
       "baseline": {
         "recordedAt": "2026-12-25T20:00:58Z",
@@ -436,15 +436,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        "F1 (Artificer, tests by Sentinel): components/draft/createWayBack.ts:21, \"Voltar\" or Escape returns focus to the start button after an update made it another year's (Brief, \"Focus\"): it must go to the first of the three headings. Two cases: the asked year drawn by another friend, and the suggested year changing on 1 December. A focused start button whose year changes by an update, with no question open, keeps its focus.",
-        "F2 (Sentinel): components/draft/useAnnouncement.ts:62, no test fails without the `answered && held` branch: one's own start answered while the undo's confirmation is open, then a redraw, then \"Voltar\".",
-        "F4 (Artificer): components/draft/useUpdateFocus.ts:5-8, badly wrapped and unclear comment."
-      ],
-      "note": "Accepted as-is by the developer at the first Warden Checkpoint, 2026-12-25: one's own start is announced when its call stalls, its question is left and an update shows the order first; \"Falta 1 amigo.\" is also said when there was no start before, which the Brief's table does not list."
+      "note": "Second review clean of blocking findings and approved by the developer, 2026-12-25; its one wording finding was fixed without another review pass, by the developer's choice. Accepted as-is by the developer at the first Warden Checkpoint, 2026-12-25: one's own start is announced when its call stalls, its question is left and an update shows the order first; \"Falta 1 amigo.\" is also said when there was no start before, which the Brief's table does not list. Owed to Loremaster: docs/architecture.md, the points at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": []

@@ -37,7 +37,7 @@ Each entry: one to two sentences, tagged with a status.
 - **live-draft-room** (`done`): On the draft page, picks, turns, corrections, undos and new
   draws show up on all screens without a reload, disturbing nothing a friend has in hand. This is
   the event the friends join on Discord.
-- **live-home** (`in-progress`): `/` shows friends signing in, the order appearing or going, and the
+- **live-home** (`done`): `/` shows friends signing in, the order appearing or going, and the
   end of the undo, without a reload. It reuses the polling of `live-draft-room`; see "Out of scope"
   in `docs/features/live-draft-room.md`.
 - **captain-choice** (`planned`): After the draft, each friend names one of their five picks as
