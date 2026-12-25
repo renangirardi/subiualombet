@@ -60,8 +60,7 @@ export function useCaptainChoice(action: Action, startedAt: string | null) {
   const untold =
     outcome?.problem === "undone" &&
     (startedAt === null || startedAt === outcome.startedAt);
-  const answered = call.confirming === null && !untold;
-  const problem = (answered && outcome?.problem) || null;
+  const problem = (!untold && outcome?.problem) || null;
 
   return { ...call, choose, problem };
 }
