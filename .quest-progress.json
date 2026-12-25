@@ -402,7 +402,7 @@
         },
         "sentinel": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "warden": {
           "status": "pending",
@@ -414,7 +414,8 @@
         "F2 (Artificer, test by Sentinel): components/draft/useCorrection.ts never clears gone.current, so a draft that leaves the page and comes back ignores the answers of later corrections until a reload.",
         "F3 (Artificer, test by Sentinel): hooks/useLiveSeason.ts marks as stale the request that one's own save sends when it ends a pause; run the applied effect before the board effect.",
         "F4 (Artificer, text): the Brief gets one line saying that a return to a finished draft asks until one update, with no pause (developer, 2026-12-25).",
-        "F5 (Sentinel): no test fails without the dialog[open] check of components/draft/useUpdateFocus.ts, or without known.notice = null in the cleanup of hooks/useLiveSeason.ts; test them, or remove what cannot be reached."
+        "F5 (Sentinel): no test fails without the dialog[open] check of components/draft/useUpdateFocus.ts, or without known.notice = null in the cleanup of hooks/useLiveSeason.ts; test them, or remove what cannot be reached.",
+        "F7 (Artificer, tests by Sentinel; developer, 2026-12-25): a correction dialog whose pick was deleted by hand opened again, and took focus, when that turn was picked again."
       ]
     }
   ],
