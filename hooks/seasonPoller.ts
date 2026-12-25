@@ -40,6 +40,8 @@ export class SeasonPoller {
   private over: boolean;
   /** Asks even with the draft over, until one update arrives. */
   private wantOne = false;
+  /** A return to a finished draft still waits: only then may the notice come. */
+  private returning = false;
 
   constructor(
     private readonly url: string,
@@ -94,6 +96,7 @@ export class SeasonPoller {
 
   private finish() {
     this.wantOne = false;
+    this.returning = false;
     this.lost = false;
     this.paused = false;
     clearTimeout(this.next);
@@ -119,7 +122,7 @@ export class SeasonPoller {
 
   private restartLost() {
     clearTimeout(this.lostTimer);
-    if (!this.mayAsk()) return;
+    if (!this.mayAsk() || (this.over && !this.returning)) return;
     this.lostTimer = setTimeout(() => {
       this.lost = true;
       this.report();
@@ -203,6 +206,7 @@ export class SeasonPoller {
       return this.send();
     }
     this.wantOne = false;
+    this.returning = false;
     const wasOver = this.over;
     this.over = isOver(board);
     this.restartLost();
@@ -219,7 +223,7 @@ export class SeasonPoller {
       clearTimeout(this.lostTimer);
       return;
     }
-    if (this.over) this.wantOne = true;
+    if (this.over) this.wantOne = this.returning = true;
     if (this.paused) this.lost = false;
     this.paused = false;
     this.restartPause();
