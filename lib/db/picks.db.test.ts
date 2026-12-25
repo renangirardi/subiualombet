@@ -232,7 +232,7 @@ describe.skipIf(!testDatabaseUrl)("draft-picks: stored picks", () => {
     });
   });
 
-  describe("criterion 5: the setup guide's two statements", () => {
+  describe("criterion 5: the setup guide's two DELETE statements", () => {
     it("are the picks' first, then the season's", () => {
       expect(guideDeletes().map((each) => each.split(/\s+/)[2])).toEqual([
         "picks",
