@@ -8,13 +8,19 @@ import { focusTurnLine } from "./focusHeading";
 import own from "./live.module.css";
 import { noticeText } from "./useAnnouncement";
 
-type Props = { notice: Notice; onResume: () => void };
+type Props = {
+  notice: Notice;
+  onResume: () => void;
+  /** Where focus goes from the resume button. */
+  focusAfterResume?: () => void;
+};
 
 /**
- * Above the heading: that the page may be behind. It has no live role, since
+ * That the page may be behind. It has no live role, since
  * the announcer reads it out.
  */
-export function LiveNotice({ notice, onResume }: Props) {
+export function LiveNotice(props: Props) {
+  const { notice, onResume, focusAfterResume = focusTurnLine } = props;
   if (!notice) return null;
   return (
     <div className={`${styles.message} ${own.notice}`}>
@@ -27,7 +33,7 @@ export function LiveNotice({ notice, onResume }: Props) {
           className={styles.secondary}
           onClick={() => {
             // Before the button goes.
-            focusTurnLine();
+            focusAfterResume();
             onResume();
           }}
         >

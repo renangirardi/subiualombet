@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import { Icon } from "@/components/art/Icon";
 import type { StartResult } from "@/lib/draft/draftState";
 import { messages } from "@/lib/messages/messages";
@@ -8,12 +8,15 @@ import { ConfirmDraft } from "./ConfirmDraft";
 import styles from "./draft.module.css";
 import { START_TITLE_ID } from "./titleIds";
 import { useDraftStart } from "./useDraftStart";
+import { useReportDialog } from "./useReportDialog";
 import { YearChoice } from "./YearChoice";
 
 type Props = {
   /** The years that can be started, the preselected one first; maybe none. */
   years: number[];
   action: (formData: FormData) => Promise<StartResult>;
+  /** Names the draft shown beside it: a failure's message goes when it does. */
+  draftShown?: string;
 };
 
 /**
@@ -27,13 +30,18 @@ function useChosenYear(years: number[]) {
   return [year, setChosen] as const;
 }
 
-/** The start of a draft: the year, the button and the confirmation. */
-export function StartDraft({ years, action }: Props) {
-  const [year, setChosen] = useChosenYear(years);
-  const { confirming, failed, pending, startButton, ask, confirm, back } =
-    useDraftStart(action, years.length > 0);
+type SectionProps = {
+  years: number[];
+  year: number;
+  failed: boolean;
+  pending: boolean;
+  startButton: Ref<HTMLButtonElement>;
+  onChoose: (year: number) => void;
+  onStart: () => void;
+};
 
-  if (years.length === 0) return null;
+function StartSection(props: SectionProps) {
+  const { years, year, failed, pending, startButton } = props;
   const text = messages.draft;
   return (
     <section className={styles.part} aria-labelledby={START_TITLE_ID}>
@@ -46,10 +54,10 @@ export function StartDraft({ years, action }: Props) {
           years={years}
           year={year}
           disabled={pending}
-          onChange={setChosen}
+          onChange={props.onChoose}
         />
       )}
-      {failed && confirming === null && (
+      {failed && (
         <p role="alert" className={styles.message}>
           {text.failed}
         </p>
@@ -60,11 +68,37 @@ export function StartDraft({ years, action }: Props) {
         className={styles.button}
         // Not `disabled`: a closing confirmation returns focus here.
         aria-disabled={pending}
-        onClick={() => ask(year)}
+        onClick={props.onStart}
       >
         <Icon name="draw" />
         {text.start(year)}
       </button>
+    </section>
+  );
+}
+
+/** The start of a draft: the year, the button and the confirmation. */
+export function StartDraft({ years, action, draftShown }: Props) {
+  const [year, setChosen] = useChosenYear(years);
+  const offered = [...years].sort().join();
+  const { confirming, failed, pending, startButton, ask, confirm, back } =
+    useDraftStart(action, years.length > 0, `${draftShown} ${offered}`);
+  useReportDialog(confirming !== null);
+
+  return (
+    <>
+      {years.length > 0 && (
+        <StartSection
+          years={years}
+          year={year}
+          failed={failed && confirming === null}
+          pending={pending}
+          startButton={startButton}
+          onChoose={setChosen}
+          onStart={() => ask(year)}
+        />
+      )}
+      {/* Apart from the section: an update never closes it. */}
       {confirming !== null && (
         <ConfirmDraft
           year={confirming}
@@ -73,6 +107,6 @@ export function StartDraft({ years, action }: Props) {
           onBack={back}
         />
       )}
-    </section>
+    </>
   );
 }

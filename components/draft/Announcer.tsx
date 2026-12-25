@@ -3,8 +3,8 @@
 import type { Notice } from "@/hooks/seasonPoller";
 import type { Shown } from "@/lib/draft/liveBoard";
 import { useCorrectionControls } from "./CorrectionProvider";
-import styles from "./live.module.css";
 import { usePickControls } from "./PickProvider";
+import { Spoken } from "./Spoken";
 import { useAnnouncement } from "./useAnnouncement";
 
 type Props = {
@@ -23,10 +23,5 @@ export function Announcer({ board, notice, ownSave }: Props) {
     board.picks[editing.number - 1] !== undefined;
   const page = { board, notice };
   const said = useAnnouncement(page, asking || correcting, ownSave);
-  return (
-    <p role="status" className={styles.spoken}>
-      {/* A new element each time, so that an equal text is read again. */}
-      <span key={said.count}>{said.message}</span>
-    </p>
-  );
+  return <Spoken {...said} />;
 }

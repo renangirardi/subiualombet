@@ -1,25 +1,33 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { StartResult } from "@/lib/draft/draftState";
-import { ORDER_TITLE_ID, START_TITLE_ID } from "./titleIds";
+import { createWayBack } from "./createWayBack";
+import { focusHomeHeading } from "./focusHeading";
 import { useConfirmedAction } from "./useConfirmedAction";
+import { useMessageLife } from "./useMessageLife";
 
 type Action = (formData: FormData) => Promise<StartResult>;
 
-/** The start button, or else the order or the section that replaced it. */
-function focusOutcome(startButton: HTMLButtonElement | null) {
-  const title =
-    document.getElementById(ORDER_TITLE_ID) ??
-    document.getElementById(START_TITLE_ID);
-  (startButton ?? title)?.focus();
-}
-
 /**
  * The start of a draft, confirmed first. `confirming` is the year asked about.
- * `offered` says whether any year can be started now.
+ * `offered` says whether any year can be started now, and `shown` names the
+ * draft and the years on screen.
  */
-export function useDraftStart(action: Action, offered: boolean) {
+export function useDraftStart(action: Action, offered: boolean, shown: string) {
   const [failed, setFailed] = useState(false);
-  const { button, ...call } = useConfirmedAction<number, StartResult>({
+  const [way] = useState(createWayBack);
+  // The start button, or else the order or the section that replaced it.
+  const focusOutcome = useCallback(
+    (startButton: HTMLButtonElement | null) => {
+      if (way.take()) return;
+      if (startButton) startButton.focus();
+      else focusHomeHeading();
+    },
+    [way],
+  );
+  const { button, ask, back, ...call } = useConfirmedAction<
+    number,
+    StartResult
+  >({
     send: (year) => {
       const data = new FormData();
       data.set("year", String(year));
@@ -27,10 +35,26 @@ export function useDraftStart(action: Action, offered: boolean) {
       return action(data).catch(() => ({ failed: true }));
     },
     onAsk: () => setFailed(false),
-    onAnswer: (answer) => setFailed(answer.failed),
+    onAnswer: (answer) => {
+      way.forget();
+      setFailed(answer.failed);
+    },
     focusOutcome,
   });
   // A failure nobody can see any more must not return with a later start.
   if (failed && !offered) setFailed(false);
-  return { ...call, failed, startButton: button };
+  useMessageLife(failed, shown, () => setFailed(false));
+  return {
+    ...call,
+    failed,
+    startButton: button,
+    ask: (year: number) => {
+      way.from(button.current);
+      ask(year);
+    },
+    back: () => {
+      way.goBack();
+      back();
+    },
+  };
 }

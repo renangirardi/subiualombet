@@ -1,7 +1,7 @@
 import { SignedInView } from "@/components/auth/SignedInView";
 import { SignedOutView } from "@/components/auth/SignedOutView";
 import { TestSignInSection } from "@/components/auth/TestSignInSection";
-import { DraftSection } from "@/components/draft/DraftSection";
+import { LiveHome } from "@/components/draft/LiveHome";
 import { readSignInNotice } from "@/lib/auth/signInNotice";
 import { readTestSignInOffer } from "@/lib/auth/testFriends";
 import { messages } from "@/lib/messages/messages";
@@ -50,7 +50,8 @@ export default async function HomePage({ searchParams }: Props) {
         buttonLabel={messages.signedIn.signOut}
         signOutAction={signOutAction}
       >
-        <DraftSection
+        <LiveHome
+          // A new object with each page, even of an unchanged draft.
           state={draft}
           startAction={startDraftAction}
           undoAction={undoDraftAction}

@@ -6,6 +6,7 @@ import { messages } from "@/lib/messages/messages";
 import { ConfirmUndo } from "./ConfirmUndo";
 import styles from "./draft.module.css";
 import { useDraftUndo } from "./useDraftUndo";
+import { useReportDialog } from "./useReportDialog";
 
 type Props = {
   /** The draft whose order is on screen, or null. */
@@ -18,7 +19,8 @@ type Props = {
 /** The undo of the draft on screen: the button and the confirmation. */
 export function UndoDraft({ draft, hasPicks = false, action }: Props) {
   const { confirming, pending, problem, undoButton, ask, confirm, back } =
-    useDraftUndo(action, draft?.year);
+    useDraftUndo(action, draft, hasPicks);
+  useReportDialog(confirming !== null);
   const text = messages.draft;
   const told = confirming === null ? problem : null;
   const messageOf = {
