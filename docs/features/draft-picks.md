@@ -241,7 +241,7 @@ Every other assertion holds unedited. The closest:
 **The split** was approved by the developer on 2026-12-25: `draft-picks` now, `pick-correction`
 `planned`.
 
-**Herald's defaults, for the developer to confirm at this Checkpoint**:
+**Herald's defaults, all confirmed by the developer on 2026-12-25** at this Brief's Checkpoint:
 1. **An absent friend stops the draft**, with no skip or substitute (Quest assumption 3). After the
    first pick, one who leaves for good stops that year's draft with no way out in the app. Set
    aside: skip or substitute, as a later entry.
