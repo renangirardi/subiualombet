@@ -38,7 +38,8 @@ export const messages = {
     yearLabel: "Ano do draft",
     start: (year: number) => `Sortear a ordem de ${year}`,
     confirmQuestion: (year: number) => `Sortear a ordem do draft de ${year}?`,
-    confirmWarning: "A ordem vale para os quatro e não será sorteada de novo.",
+    confirmWarning:
+      "A ordem vale para os quatro. Só desfaça o sorteio se for engano.",
     confirm: "Confirmar sorteio",
     back: "Voltar",
     failed: "Não foi possível fazer o sorteio. Tente novamente.",
