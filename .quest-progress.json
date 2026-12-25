@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T21:16:30Z",
+  "updatedAt": "2026-12-25T21:22:15Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -427,18 +427,24 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "F1 (Artificer, tests by Sentinel): components/draft/createWayBack.ts:21, \"Voltar\" or Escape returns focus to the start button after an update made it another year's (Brief, \"Focus\"): it must go to the first of the three headings. Two cases: the asked year drawn by another friend, and the suggested year changing on 1 December. A focused start button whose year changes by an update, with no question open, keeps its focus.",
+        "F2 (Sentinel): components/draft/useAnnouncement.ts:62, no test fails without the `answered && held` branch: one's own start answered while the undo's confirmation is open, then a redraw, then \"Voltar\".",
+        "F4 (Artificer): components/draft/useUpdateFocus.ts:5-8, badly wrapped and unclear comment."
+      ],
+      "note": "Accepted as-is by the developer at the first Warden Checkpoint, 2026-12-25: one's own start is announced when its call stalls, its question is left and an update shows the order first; \"Falta 1 amigo.\" is also said when there was no start before, which the Brief's table does not list."
     }
   ],
   "deploys": []
