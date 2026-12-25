@@ -78,6 +78,17 @@ describe("live-draft-room criterion 4: the disconnected notice", () => {
     expect(notice()).toBe("disconnected");
   });
 
+  it("counts them from an update that is dropped for a page too", async () => {
+    const { poller, notice } = start();
+    await tick(4000);
+    poller.pageApplied(false);
+    await answer();
+    await tick(5999);
+    expect(notice()).toBeNull();
+    await tick(1);
+    expect(notice()).toBe("disconnected");
+  });
+
   it("does not come after pick 20", async () => {
     const { notice } = start();
     await tick(2000);
@@ -89,12 +100,24 @@ describe("live-draft-room criterion 4: the disconnected notice", () => {
 
 describe("live-draft-room: the end of a poller", () => {
   it("leaves no timer and no listener, and ignores the answer on its way", async () => {
+    const added = [document, window].map((target) =>
+      vi.spyOn(target, "addEventListener"),
+    );
+    const removed = [document, window].map((target) =>
+      vi.spyOn(target, "removeEventListener"),
+    );
     const { poller, events } = start();
     await tick(2000);
     const pending = last();
     poller.stop();
     expect(pending.signal.aborted).toBe(true);
     expect(vi.getTimerCount()).toBe(0);
+    for (const [index, spy] of added.entries()) {
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(removed[index].mock.calls).toEqual(spy.mock.calls);
+      spy.mockRestore();
+      removed[index].mockRestore();
+    }
     pending.answer(boardOf({ picks: ["Late"] }));
     await turnTab("visible");
     await networkBack();

@@ -224,6 +224,17 @@ describe("live-draft-room criterion 2: the page that asks", () => {
     },
   );
 
+  it("takes the page of one's own save as it is when no update crossed the call", async () => {
+    const view = drawLive(boardOf({ picks: ["a"] }));
+    await update(boardOf({ picks: ["a", "Zico"] }));
+    const answer = holdAction(correctAction);
+    await openCorrection("a", "b");
+    await press("Salvar correção");
+    // Zico was deleted by hand before the save.
+    await answer(null, () => view.page(boardOf({ picks: ["b"] })));
+    expect(onScreen("Zico")).toBeNull();
+  });
+
   it("starts asking again when a finished draft is replaced by a new one", async () => {
     drawLive(boardOf({ picks: TWENTY }));
     await tick(MINUTE);
