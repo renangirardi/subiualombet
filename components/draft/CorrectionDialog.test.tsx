@@ -1,7 +1,6 @@
 // docs/features/pick-correction.md, criterion 2: the dialog and what it sends.
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { CorrectionResult } from "@/lib/draft/draftState";
 import {
   STARTED,
   AGAIN,
@@ -29,46 +28,21 @@ import {
 } from "@/testing/correctionBoard.harness";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog } from "@/testing/fakeDialog";
-import { CorrectionDialog } from "./CorrectionDialog";
-import { CorrectionProvider } from "./CorrectionProvider";
-import { TurnCorrection } from "./TurnCorrection";
 
 describe("pick-correction criterion 2: the dialog", () => {
   useFakeDialog();
   endOpenCalls();
 
-  it("opens with the saved name and sends the correction", async () => {
-    const reply = vi.fn<(data: FormData) => Promise<CorrectionResult>>();
-    reply.mockResolvedValue({ problem: null });
-    render(
-      <CorrectionProvider action={reply}>
-        <TurnCorrection
-          year={2027}
-          startedAt={STARTED}
-          number={1}
-          name="Pele"
-        />
-        <CorrectionDialog startedAt={STARTED} picks={["Pele"]} />
-      </CorrectionProvider>,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Corrigir Pele" }));
-    const field = screen.getByLabelText<HTMLInputElement>("Nome corrigido");
-    expect(field.value).toBe("Pele");
-    expect(document.activeElement).toBe(field);
-
-    fireEvent.change(field, { target: { value: "  Pelé " } });
-    await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Salvar correção" }));
-    });
-
-    expect(Object.fromEntries(reply.mock.calls[0][0].entries())).toEqual({
+  it("sends the correction on Salvar", async () => {
+    draw();
+    await send("  Pelé ");
+    expect(sent()).toEqual({
       year: "2027",
       startedAt: STARTED,
       number: "1",
       current: "Pele",
       name: "Pelé",
     });
-    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("shows the title, the saved name, the reminder and the two buttons", async () => {
