@@ -7,7 +7,8 @@ call waited on its lock made the failure certain.
 **Proposed rule**: a rule that depends on which of two concurrent writes ends last has a test that
 forces the losing order (for a database, an open transaction and a wait for the blocked call), not
 only calls started at once.
-**Evidence**: subiualombet, `friend-records`, 2026-12-24.
+**Evidence**: subiualombet, `friend-records`, 2026-12-24. `draft-picks`, 2026-12-25: a trigger held
+each action's own transaction on an advisory lock until the second was seen waiting.
 **Generalization test**: any Quest with concurrent writes can get a passing run from a lucky
 order, whatever its data or scale.
 **Status**: open
