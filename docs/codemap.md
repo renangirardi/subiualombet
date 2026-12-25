@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-25 by Artificer (live-draft-room).
+> of truth. Updated 2026-12-25 by Artificer (captain-choice).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -49,6 +49,10 @@ In `components/draft/`, the files to open first.
 - `live-draft-room` — `components/draft/LiveDraft.tsx`, `hooks/useLiveSeason.ts`,
   `hooks/seasonPoller.ts`, `lib/draft/liveBoard.ts`, `components/draft/useLiveActions.ts`,
   `components/draft/Announcer.tsx`, `components/draft/LiveNotice.tsx`
+- `captain-choice` — `components/draft/CaptainRoom.tsx`,
+  `components/draft/OwnCaptainSection.tsx`, `components/draft/FriendCaptains.tsx`,
+  `components/draft/useCaptainChoice.ts`, `lib/draft/captain.ts`, `lib/db/captains.ts`,
+  `components/draft/captain.module.css`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
 
@@ -60,13 +64,14 @@ In `components/draft/`, the files to open first.
   (`app/undoDraft.ts`), save a pick (`app/pickDraft.ts`) and correct one (`app/correctPick.ts`)
 - `app/readDraftState.ts` — the draft as `/` shows it, and one year's board for a friend
 - `app/readFriend.ts`, `app/unavailableView.tsx` — the access check and the no-database view of
-  both pages
+  the pages
 - `app/icon.svg` — browser-tab icon, linked by Next.js on every page
 - `app/seasons/[year]/draft/page.tsx` — a year's draft turn by turn, where the friend on turn
   picks; it follows the draft by itself
-- `app/seasons/[year]/page.tsx` (planned) — the four lists, with captain choice
+- `app/seasons/[year]/page.tsx` — a year's captains (`app/readCaptainView.ts`): the friend
+  chooses one and sees the friends'
+- `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
-- `app/api/seasons/[year]/captain` (planned) — set a captain
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
 - `app/api/health/route.ts` — health check
 

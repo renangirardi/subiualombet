@@ -264,3 +264,29 @@ Not checked: a screen reader (only the text of the status element was read), so 
 spoken is still to be heard; axe on these views; the built app; Safari, Firefox, a real phone, a
 real background tab or sleeping computer, a real network drop, forced colors, 180 px wide,
 text-only enlargement, JavaScript off and the browser's back button onto an old board.
+
+## Captain choice, by-hand checks (2026-12-25)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/captain-choice.md`, with
+made-up friends and a local database, at 360 and 1280 px, with 80-character names without spaces.
+Drafts were written straight to the database. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Draft page with the link, choosing, confirmation, chosen, not a player, not over: no sideways scroll | Pass |
+| `already_chosen`, `failed` and `undone` messages: no sideways scroll | Pass |
+| axe (WCAG 2 A and AA) on those views, the confirmation and those three messages | No violations |
+| Pick 20 arriving on an open draft page shows the link, with no reload; Enter follows it | Pass |
+| Keyboard: Tab reaches each "Escolher" in turn order, then the two links, with the focus ring | Pass |
+| Enter opens the confirmation on "Voltar"; Escape and "Voltar" save nothing and focus "Escolher" | Pass |
+| Confirming by keyboard: focus on the captain's line, with its ring | Pass |
+| Another friend's captain: only "Já escolheu" before one's own choice, the name after it | Pass |
+| From a stale page, another name: `already_chosen`, focus on the captain's line | Pass |
+| A choice held behind another of the same friend: same name, no message; another, the message | Pass |
+| `failed` (offline): message, focus on "Escolher"; pressing it again removes the message | Pass |
+| `undone`: with a newer draft, message; without one, none; focus on the heading both times | Pass |
+| Answer delayed: sent once, the dialog holds for 10 seconds, then "Escolher" does nothing | Pass |
+| JavaScript off: the names show; "Escolher" sends nothing | Pass |
+
+Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
+wide, text-only enlargement and the browser's back button onto an old page.
