@@ -208,3 +208,30 @@ repeated on the built app.
 axe could not decide the contrast of some text; the stylesheets use only measured pairs.
 Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
 wide and text-only enlargement.
+
+## Pick correction, by-hand checks (2026-12-25)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/pick-correction.md`, with
+made-up friends and a local database, at 360 and 1280 px, with 80-character names without spaces.
+Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| "Corrigir" below each picked name, which keeps the width of the others: no overlap or sideways scroll | Pass |
+| Board, dialog, each dialog message, the late message and `undone`: nothing scrolls sideways | Pass |
+| axe (WCAG 2 A and AA) on those views | No violations |
+| Keyboard: Tab reaches the link back, then each "Corrigir" in turn order | Pass |
+| Enter opens the dialog with the saved name in the focused field, with its ring | Pass |
+| Escape and "Voltar" send nothing and focus "Corrigir"; opened again, the field has the saved name | Pass |
+| Enter saves: the board shows the new name, and its "Corrigir" has the focus | Pass |
+| Empty, "...", 81 characters: message, nothing sent; the saved name again closes, nothing sent | Pass |
+| `name_taken` and `changed`: message, field focused; `changed` shows the stored name | Pass |
+| `failed` (refusing database, lost connection): message, "Salvar correção" focused | Pass |
+| `undone`: with a newer draft, message and focus on the turn line; without one, on the heading | Pass |
+| Answer delayed: sent once, the dialog holds for 10 seconds, then "Corrigir" does nothing | Pass |
+| Late answers: message in the turn until "Corrigir" is pressed; focus moves only if lost | Pass |
+| A correction leaves the text of the pick field as it was | Pass |
+| JavaScript off: the button shows and does nothing | Pass |
+
+Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
+wide and text-only enlargement.
