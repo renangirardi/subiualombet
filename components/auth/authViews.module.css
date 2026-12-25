@@ -1,6 +1,7 @@
 /*
- * The three views of `/`: one centered column under a moon, over a hill. The
- * view spans the page, so the hill reaches both edges.
+ * The views of `/`, and of the draft's page through `NightView`: one centered
+ * column under a moon, over a hill. The view spans the page, so the hill reaches
+ * both edges.
  */
 .view {
   position: relative;

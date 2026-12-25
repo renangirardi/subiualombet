@@ -1,0 +1,92 @@
+// Criterion 1 of docs/features/draft-board.md: the snake.
+import { describe, expect, it } from "vitest";
+import { draftRounds, turnPosition } from "./turnPosition";
+
+/** Every order the four can be drawn in. */
+function orders(names: string[]): string[][] {
+  if (names.length === 0) return [[]];
+  return names.flatMap((first) =>
+    orders(names.filter((each) => each !== first)).map((rest) => [
+      first,
+      ...rest,
+    ]),
+  );
+}
+
+const namesByRound = (order: string[]) =>
+  draftRounds().map((round) =>
+    round.turns.map((turn) => order[turn.position - 1]),
+  );
+
+describe("draft-board criterion 1: the snake", () => {
+  it("gives the Brief's table for the order Caio, Ana, Duda, Bia", () => {
+    const forward = ["Caio", "Ana", "Duda", "Bia"];
+    const backward = ["Bia", "Duda", "Ana", "Caio"];
+    expect(namesByRound(forward)).toEqual([
+      forward,
+      backward,
+      forward,
+      backward,
+      forward,
+    ]);
+  });
+
+  it("numbers the turns 1 to 20, four to each of five rounds", () => {
+    expect(
+      draftRounds().map((round) => [
+        round.number,
+        round.turns.map((turn) => turn.number),
+      ]),
+    ).toEqual([
+      [1, [1, 2, 3, 4]],
+      [2, [5, 6, 7, 8]],
+      [3, [9, 10, 11, 12]],
+      [4, [13, 14, 15, 16]],
+      [5, [17, 18, 19, 20]],
+    ]);
+  });
+
+  it("marks rounds 2 and 4 only as reversed", () => {
+    expect(draftRounds().map((round) => round.reversed)).toEqual([
+      false,
+      true,
+      false,
+      true,
+      false,
+    ]);
+  });
+
+  it("answers turn by turn what the rounds say", () => {
+    const turns = draftRounds().flatMap((round) => round.turns);
+    for (const { number, position } of turns) {
+      expect(turnPosition(number), `turn ${number}`).toBe(position);
+    }
+  });
+
+  const all = orders(["Ana", "Bia", "Caio", "Duda"]);
+
+  it("is checked against all 24 orders", () => {
+    expect(new Set(all.map((order) => order.join())).size).toBe(24);
+  });
+
+  it.each(all.map((order) => [order.join(", "), order]))(
+    "gives each friend one turn per round, rounds 2 and 4 reversed: %s",
+    (_, order) => {
+      const rounds = namesByRound(order);
+      for (const round of rounds) {
+        expect([...round].sort()).toEqual([...order].sort());
+      }
+      expect(rounds[1]).toEqual([...rounds[0]].reverse());
+      expect(rounds[3]).toEqual([...rounds[0]].reverse());
+      expect(rounds[2]).toEqual(rounds[0]);
+      expect(rounds[4]).toEqual(rounds[0]);
+    },
+  );
+
+  it.each([0, -1, 21, 1.5, Number.NaN, Number.POSITIVE_INFINITY])(
+    "refuses turn %s, which does not exist",
+    (turn) => {
+      expect(() => turnPosition(turn)).toThrow(RangeError);
+    },
+  );
+});

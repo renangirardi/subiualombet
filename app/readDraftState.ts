@@ -35,6 +35,27 @@ async function toStart(
   return { kind: "waiting", names, missing: PLAYER_COUNT - names.length };
 }
 
+function logReadFailure(error: unknown) {
+  logEvent("error", "draft_read_failed", errorCode(error));
+  return "unavailable" as const;
+}
+
+/**
+ * One year's order, null without a draft, or "unavailable" when it cannot be
+ * read. Call it only after the access check has passed.
+ */
+export async function readDraftOrder(
+  year: number,
+): Promise<DraftState["order"] | "unavailable"> {
+  try {
+    const listed = readAllowedEmails() ?? [];
+    const [season] = await findSeasons([year]);
+    return season ? toOrder(season, listed) : null;
+  } catch (error) {
+    return logReadFailure(error);
+  }
+}
+
 /**
  * The draft as `/` shows it now, or "unavailable" when it cannot be read. Call
  * it only after the access check has passed.
@@ -54,7 +75,6 @@ export async function readDraftState(): Promise<DraftState | "unavailable"> {
       start: await toStart(plan.startable, listed),
     };
   } catch (error) {
-    logEvent("error", "draft_read_failed", errorCode(error));
-    return "unavailable";
+    return logReadFailure(error);
   }
 }

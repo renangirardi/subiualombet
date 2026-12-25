@@ -54,5 +54,19 @@ export const messages = {
     undoFailed: "Não foi possível desfazer o sorteio. Tente novamente.",
     replaced:
       "O sorteio que você viu já foi desfeito. Esta ordem é de um novo sorteio.",
+    openBoard: (year: number) => `Abrir o draft de ${year}`,
+  },
+  board: {
+    tabTitle: "Draft · subiualombet",
+    heading: (year: number) => `Draft de ${year}`,
+    starts: "Quem começa:",
+    snake:
+      "Cada um escolhe um nome por vez, e a ordem se inverte a cada rodada.",
+    round: (number: number) => `Rodada ${number}`,
+    reversed: "Ordem inversa",
+    back: "Voltar ao início",
+    noDraft: (year: number) => `Não há ordem sorteada para ${year}.`,
+    noYearHeading: "Draft",
+    noYear: "Este endereço não é de nenhum draft.",
   },
 } as const;

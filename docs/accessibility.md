@@ -165,3 +165,22 @@ repeated on the built app.
 
 Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
 wide, text-only enlargement and JavaScript off.
+
+## Draft board, by-hand checks (2026-12-25)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/draft-board.md`, with made-up
+friends and a local database, at 360 and 1280 px, with 60-character names and an empty name. Not
+repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Board, `/` with the link, both forms of "no draft": nothing overlaps or scrolls sideways | Pass |
+| axe (WCAG 2 A and AA) on those views | No violations |
+| Accessibility tree: one level 1 heading; five lists, each named by its level 2 heading | Pass |
+| Keyboard: Tab reaches each link, with the focus ring; Enter follows it | Pass |
+| After an undo, following the link shows "no draft"; after a new draft, the new order | Pass |
+| The browser's back button can show the board as it was, as the Brief allows | As expected |
+| JavaScript off: the 20 turns and both links work | Pass |
+
+Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
+wide and text-only enlargement.

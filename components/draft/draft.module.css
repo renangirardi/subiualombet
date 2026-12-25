@@ -1,4 +1,7 @@
-/* The draft on `/`: the order, the start and its confirmation. */
+/*
+ * The draft on `/` (the order, its start and its undo) and on its own page (the
+ * board and "no draft"). Shared rules such as `.part` and `.order` change both.
+ */
 .draft,
 .part {
   display: flex;
@@ -73,6 +76,36 @@
   min-width: 0;
 }
 
+/* The board numbers to 20: the pictures stay in one column. */
+.turns li::before {
+  min-width: var(--spacing-xl);
+}
+
+/* A label, then who: they go below it together when the name is long. */
+.starter,
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.who {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.who span:last-child {
+  min-width: 0;
+}
+
+.roundTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-md);
+}
+
 .years {
   display: flex;
   flex-wrap: wrap;
@@ -130,6 +163,8 @@
   padding: var(--spacing-sm) var(--spacing-lg);
   border-radius: var(--radius-pill);
   font: inherit;
+  /* Links take these styles too. */
+  text-decoration: none;
   cursor: pointer;
 }
 
