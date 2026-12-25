@@ -135,6 +135,18 @@ describe("live-draft-room: what is left after the pick was deleted", () => {
     expectNothingLeft();
   });
 
+  it("keeps a late message whose whole draft left, for when it comes back", async () => {
+    const { answer } = await sending();
+    await tick(10_000);
+    await press("Voltar");
+    await update(null);
+    await answer("name_taken");
+    expect(screen.queryByRole("alert")).toBeNull();
+    await update(named("Pele"));
+    expect(dialog()).toBeNull();
+    expect(screen.getByRole("alert").textContent).toBe(TEXTS.nameTaken);
+  });
+
   it.each([
     ["name_taken", TEXTS.nameTaken],
     ["failed", TEXTS.correctionFailed],
