@@ -145,3 +145,23 @@ friends and a local database. Not repeated on the built app.
 Note: axe could not decide the contrast of some text; the stylesheet tests cover those pairs.
 Not checked: the built app, Safari, Firefox, a real phone, a screen reader,
 forced colors, 180 px wide and text-only enlargement.
+
+## Draft undo, by-hand checks (2026-12-25)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/draft-undo.md`, with made-up
+friends and a local database, at 360 and 1280 px, with a 60-character name in the order. Not
+repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Order, confirmation, both messages, after an undo, other year's order: nothing overlaps or scrolls sideways | Pass |
+| axe (WCAG 2 A and AA) on those views | No violations |
+| Keyboard: Tab reaches the undo button; Enter opens the confirmation with focus on "Voltar" | Pass |
+| Escape and "Voltar" delete nothing and return focus to the undo button | Pass |
+| After an undo, also when the other year's order takes its place: focus on "Sorteio da ordem" | Pass |
+| `replaced`, a refusing database and a lost connection: message shown, focus on the undo button | Pass |
+| Answer delayed: the confirmation holds for 10 seconds, then "Voltar" works | Pass |
+| Then the undo button is focused, unavailable and sends nothing more; the answer moves focus on | Pass |
+
+Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
+wide, text-only enlargement and JavaScript off.

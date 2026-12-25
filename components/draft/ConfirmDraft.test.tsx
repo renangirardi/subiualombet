@@ -6,7 +6,8 @@ import { showModal, useFakeDialog } from "@/testing/fakeDialog";
 import { ConfirmDraft } from "./ConfirmDraft";
 
 const QUESTION = "Sortear a ordem do draft de 2027?";
-const WARNING = "A ordem vale para os quatro e não será sorteada de novo.";
+const WARNING =
+  "A ordem vale para os quatro. Só desfaça o sorteio se for engano.";
 
 function open(pending = false) {
   const onConfirm = vi.fn();

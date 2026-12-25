@@ -9,7 +9,7 @@ import { readSignInNotice } from "@/lib/auth/signInNotice";
 import { readTestSignInOffer } from "@/lib/auth/testFriends";
 import { messages } from "@/lib/messages/messages";
 import { signInAction, signOutAction, testSignInAction } from "./authActions";
-import { startDraftAction } from "./draftActions";
+import { startDraftAction, undoDraftAction } from "./draftActions";
 import { readDraftState } from "./readDraftState";
 
 type Props = {
@@ -72,7 +72,11 @@ export default async function HomePage({ searchParams }: Props) {
         buttonLabel={messages.signedIn.signOut}
         signOutAction={signOutAction}
       >
-        <DraftSection state={draft} startAction={startDraftAction} />
+        <DraftSection
+          state={draft}
+          startAction={startDraftAction}
+          undoAction={undoDraftAction}
+        />
       </SignedInView>
     );
   }

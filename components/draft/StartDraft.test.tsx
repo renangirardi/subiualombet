@@ -19,6 +19,7 @@ const DONE = { failed: false };
 const FAILED = { failed: true };
 const ORDER = {
   year: 2027,
+  startedAt: "2027-01-05T12:00:00.000Z",
   players: [{ position: 1, name: "Ana", imageUrl: null, listPosition: 0 }],
 };
 
@@ -57,6 +58,7 @@ function drawLive(next: DraftState, answer: StartResult = DONE) {
           setState(next);
           return answer;
         }}
+        undoAction={async () => ({ problem: null })}
       />
     );
   }
