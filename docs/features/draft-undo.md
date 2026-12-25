@@ -80,6 +80,10 @@ so a record that blocks the deletion leaves the whole draft in place and the ans
 | All four see the same order "on every later load" | Until that draft is undone |
 | What the screen is given | The order also has `startedAt` |
 | "Until it is ready, a mistaken start stays" | It is ready |
+| The start's warning, "[...] não será sorteada de novo." | The new second sentence below |
+
+**The start's confirmation** gets a new second sentence: "A ordem vale para os quatro. Só desfaça o
+sorteio se for engano." The old one stops being true once a draw can be undone.
 
 Years, players and positions are still never edited. Later features must not take the year as proof
 that it is still the same draft; `startedAt` tells two drafts of one year apart.
@@ -129,19 +133,20 @@ results go in `docs/accessibility.md`.
    confirmation and both messages. By hand, by keyboard, at 360 px and 1280 px: nothing overlaps or
    scrolls sideways.
 
-**Existing tests: no assertion changes.** Setup only, because the order gains `startedAt` and
+**Existing tests.** One assertion changes: `components/draft/ConfirmDraft.test.tsx:9`, the start's
+second sentence, to its new text. Setup only, because the order gains `startedAt` and
 `DraftSection` gains a second action:
 - `components/draft/DraftSection.test.tsx:25, 44, 109`;
 - `components/draft/StartDraft.test.tsx:20-23, 54-60`;
 - `components/draft/StartDraftPending.test.tsx:14-17, 70`.
 
-Every assertion holds unedited, including these, which are the closest to the change:
+Every other assertion holds unedited, including these, which are the closest to the change:
 - `components/draft/DraftSection.test.tsx:99, 125-129, 144`: no "Sortear" button beside a lone
   order, no new heading, and the list before "Sair";
 - `components/draft/DraftSection.test.tsx:165-166`: four controls while there is no order;
 - `components/draft/StartDraft.test.tsx:220-236` and `StartDraftPending.test.tsx:121-126, 149-167`:
   where focus goes after a start;
-- `components/draft/ConfirmDraft.test.tsx`, whole: the start's question, warning and waiting, with
+- `components/draft/ConfirmDraft.test.tsx`, except line 9: the start's question and waiting, with
   the props it has today;
 - `components/draft/draftStyles.test.tsx:67-72`: the four focus rings, so the new buttons use the
   existing `.button` and `.secondary`;
@@ -193,7 +198,8 @@ Every assertion holds unedited, including these, which are the closest to the ch
 - **Rollback to the previous version**: nothing stored changes shape; only the button goes.
 
 ## Open questions / assumptions
-**Herald's defaults, for the developer to confirm or change** at this Brief's Checkpoint:
+**Herald's defaults, confirmed by the developer on 2026-12-25** at this Brief's Checkpoint, with one
+change, in 7:
 1. **Who can undo**: any friend on the list, as for the start. Set aside: only the starter, which
    leaves nobody if that friend leaves the list, and needs the page to say who started; the
    agreement of a second friend.
@@ -209,10 +215,9 @@ Every assertion holds unedited, including these, which are the closest to the ch
    migration; comparing the order, which matches by chance once in 24.
 6. **A message when a newer draft exists.** Without it, the friend would see an order still there,
    think the undo had failed and undo the new one. Set aside: saying nothing, as a stale start does.
-7. **The start's warning stays**: "A ordem vale para os quatro e não será sorteada de novo." The app
-   never redraws a draft that stands, and the sentence discourages rerolling, but read strictly it
-   is no longer the whole truth. Set aside: "A ordem vale para os quatro. Só desfaça o sorteio se
-   for engano.", which changes one test line, `components/draft/ConfirmDraft.test.tsx:9`.
+7. **The start's warning changes** (the developer's choice): "A ordem vale para os quatro. Só
+   desfaça o sorteio se for engano." Set aside: keeping "não será sorteada de novo", which
+   discourages rerolling but is no longer the whole truth.
 8. **The SQL steps stay in the setup guide**, as a fallback. Set aside: removing them, together with
    the test in `lib/db/seasons.db.test.ts:214-226`.
 9. **The wording above**, the secondary style, and a back arrow as the icon.
