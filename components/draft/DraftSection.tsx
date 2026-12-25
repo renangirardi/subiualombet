@@ -35,6 +35,7 @@ export function DraftSection({ state, startAction, undoAction }: Props) {
       {/* Always here, so that it outlives the start it makes. */}
       <StartDraft
         years={start?.kind === "ready" ? start.years : []}
+        draftShown={order ? `${order.startedAt} ${order.hasPicks}` : "none"}
         action={startAction}
       />
     </div>

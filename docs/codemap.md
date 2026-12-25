@@ -16,7 +16,7 @@
 | `lib/friends/` | Friends' initials, from their names | — |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
-| `hooks/` | Live season state by polling | `lib/contracts/`, `lib/draft/` |
+| `hooks/` | Live season and `/` state by polling | `lib/contracts/`, `lib/draft/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
 | `components/draft/` | Draft UI: order to captains | `components/art/`, `hooks/`, see ¹ |
@@ -49,6 +49,9 @@ In `components/draft/`, the files to open first.
 - `live-draft-room` — `components/draft/LiveDraft.tsx`, `hooks/useLiveSeason.ts`,
   `hooks/seasonPoller.ts`, `lib/draft/liveBoard.ts`, `components/draft/useLiveActions.ts`,
   `components/draft/Announcer.tsx`, `components/draft/LiveNotice.tsx`
+- `live-home` — `components/draft/LiveHome.tsx`, `hooks/useLiveHome.ts`,
+  `hooks/useLivePolled.ts`, `hooks/poller.ts`, `lib/draft/liveHome.ts`,
+  `components/draft/useHomeActions.ts`, `components/draft/HomeAnnouncer.tsx`
 - `captain-choice` — `components/draft/CaptainRoom.tsx`,
   `components/draft/OwnCaptainSection.tsx`, `components/draft/FriendCaptains.tsx`,
   `components/draft/useCaptainChoice.ts`, `lib/draft/captain.ts`, `lib/db/captains.ts`,
@@ -72,6 +75,7 @@ In `components/draft/`, the files to open first.
   chooses one and sees the friends'
 - `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
+- `app/api/home/route.ts` — the draft as `/` shows it, asked every 2 seconds
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
 - `app/api/health/route.ts` — health check
 

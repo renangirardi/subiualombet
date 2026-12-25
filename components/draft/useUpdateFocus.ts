@@ -2,12 +2,14 @@ import { useCallback, useRef } from "react";
 import { focusTurnLine } from "./focusHeading";
 
 /**
- * Moves focus to the turn line, without scrolling, when a change the friend did
- * not make removed the focused element. `remember` goes before such a change,
- * and `restore` once it is drawn. An open dialog holds the focus on its own
- * field or buttons, which no change removes while it stays open.
+ * Moves focus, without scrolling, when a change the friend did not make removed
+ * the focused element. Call `remember` before the change is drawn and
+ * `restore` after it. `move` picks the target; pass the same function on every
+ * render, so that `restore` stays the same too. An open dialog needs none of
+ * this: no change removes the field or button focused inside it while it stays
+ * open, and one that a change closes moves the focus itself.
  */
-export function useUpdateFocus() {
+export function useUpdateFocus(move = focusTurnLine) {
   const focused = useRef<Element | null>(null);
 
   const remember = useCallback(() => {
@@ -19,8 +21,8 @@ export function useUpdateFocus() {
     const element = focused.current;
     focused.current = null;
     if (!element || element.isConnected) return;
-    focusTurnLine({ preventScroll: true });
-  }, []);
+    move({ preventScroll: true });
+  }, [move]);
 
   return { remember, restore };
 }

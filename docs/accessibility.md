@@ -265,6 +265,32 @@ spoken is still to be heard; axe on these views; the built app; Safari, Firefox,
 real background tab or sleeping computer, a real network drop, forced colors, 180 px wide,
 text-only enlargement, JavaScript off and the browser's back button onto an old board.
 
+## Live home, by-hand checks (2026-12-25)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/live-home.md`, with made-up
+friends and a local database, one browser context per friend, at 360 and 1280 px. Not repeated on
+the built app.
+
+| Check | Result |
+| --- | --- |
+| Two or more browsers: the last sign-in, a draw, an undo, a new draw and the first pick show on an open `/` (slowest 1.8 s) | Pass |
+| Each of those changes is in the status element; one's own draw and undo are not | Pass |
+| An open start or undo confirmation stays through an update; "Voltar" then goes to the order's heading, with one announcement | Pass |
+| The `replaced` and `picked` messages show with their page, and go at the next change | Pass |
+| A start saved whose answer is lost: no message | Pass |
+| A focused undo button replaced by another draft's: focus goes to the order's heading | Pass |
+| Order with a pick and no start: no request; one on a (simulated) return to the tab | Pass |
+| Offline: notice; online: it goes, "Conexão recuperada." in the status element | Pass |
+| Pause (fake clock): Tab reaches the resume button, with a focus ring; Enter goes to the heading | Pass |
+| A scrolled page keeps its position when an update removes the order | Pass |
+| A lost session (cookies cleared): the sign-in page, which makes no request | Pass |
+| Someone missing, a start, an order and both notices: nothing scrolls sideways | Pass |
+| Another friend draws the year asked about, renaming the start button: "Voltar" and Escape go to that order's heading; with nothing changed, back to the button | Pass |
+
+Not checked: a screen reader (only the text of the status element was read), axe on the notices in
+a browser, the built app, Safari, Firefox, a real phone, a real background tab, forced colors,
+180 px wide, text-only enlargement and JavaScript off.
+
 ## Captain choice, by-hand checks (2026-12-25)
 
 `next dev` with the test sign-in in headless Chromium, `docs/features/captain-choice.md`, with

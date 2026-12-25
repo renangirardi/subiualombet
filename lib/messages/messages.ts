@@ -160,5 +160,9 @@ export const messages = {
       `O sorteio foi desfeito. Não há ordem sorteada para ${year}.`,
     starts: (friend: string) => `Quem começa: ${friend}.`,
     turnOf: (friend: string) => `Agora é a vez de: ${friend}.`,
+    joined: (count: number) =>
+      count === 1 ? "Mais um amigo entrou." : `Mais ${count} amigos entraram.`,
+    moved: (year: number) => `Esta página agora mostra a ordem de ${year}.`,
+    gone: (year: number) => `A ordem de ${year} não está mais nesta página.`,
   },
 } as const;
