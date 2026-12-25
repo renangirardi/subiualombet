@@ -3,10 +3,10 @@ import { focusTurnLine } from "./focusHeading";
 
 /**
  * Moves focus, without scrolling, when a change the friend did not make removed
- * the focused element: to where `move` says, a constant. `remember` goes before
- * such a change,
- * and `restore` once it is drawn. An open dialog holds the focus on its own
- * field or buttons, which no change removes while it stays open.
+ * the focused element. Call `remember` before the change is drawn and
+ * `restore` after it. `move` picks the target; pass the same function on every
+ * render, so that `restore` stays the same too. An open dialog needs none of
+ * this: no change removes the field or button focused inside it.
  */
 export function useUpdateFocus(move = focusTurnLine) {
   const focused = useRef<Element | null>(null);

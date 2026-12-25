@@ -2,15 +2,17 @@ import { focusHomeHeading } from "./focusHeading";
 
 /**
  * Where "Voltar" and Escape lead: to the button that opened the question, or to
- * the headings once that button has left the page. An update can remove it, and
- * the one then in its place is another draft's.
+ * the headings if an update removed that button or changed what it says. The
+ * start button outlives its year, so being on the page is not enough.
  */
 export function createWayBack() {
   let opener: HTMLElement | null = null;
+  let asked: string | null = null;
   let back = false;
   return {
     from(button: HTMLElement | null) {
       opener = button;
+      asked = button?.textContent ?? null;
       back = false;
     },
     goBack: () => void (back = true),
@@ -19,7 +21,7 @@ export function createWayBack() {
     /** Moves focus if the question was left, and says whether it did. */
     take() {
       if (!back) return false;
-      if (opener?.isConnected) opener.focus();
+      if (opener?.isConnected && opener.textContent === asked) opener.focus();
       else focusHomeHeading();
       return true;
     },
