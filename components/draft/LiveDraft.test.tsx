@@ -186,6 +186,9 @@ describe("live-draft-room criterion 2: the page that asks", () => {
     await answer(null, () => view.page(boardOf({ picks: ["Pelé"] })));
     expect(onScreen(TEXTS.paused)).toBeNull();
     expect(requests).toHaveLength(made + 1);
+    await answerNow(boardOf({ picks: ["Pelé", "Zico"] }));
+    expect(onScreen("Zico")).not.toBeNull();
+    expect(requests).toHaveLength(made + 1);
   });
 
   it("drops a poll that a pick's page crossed, and asks again at once", async () => {

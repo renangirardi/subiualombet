@@ -209,3 +209,90 @@ describe("live-draft-room: the shown board and its poller", () => {
     expect(view.result.current.notice).toBeNull();
   });
 });
+
+const TWO = boardOf({ picks: ["Pelé", "Zico"] });
+const OVER = boardOf({ picks: TWENTY });
+
+describe("live-draft-room: the request that a page's change sends", () => {
+  it("applies the answer of the one request sent when one's own save ends a pause", async () => {
+    const view = follow(boardOf());
+    await tick(30 * 60_000);
+    expect(view.result.current.notice).toBe("paused");
+    const made = requests.length;
+    await view.call()(ONE);
+    expect(requests).toHaveLength(made + 1);
+    await answerNow(TWO);
+    expect(view.shown()).toEqual(TWO);
+    expect(requests).toHaveLength(made + 1);
+  });
+
+  it("applies it too when a page replaces a finished draft while one is out", async () => {
+    const view = follow(OVER);
+    await turnTab("visible");
+    const old = last();
+    view.page(boardOf({ startedAt: AGAIN }));
+    expect(old.signal.aborted).toBe(true);
+    expect(requests).toHaveLength(2);
+    const newer = boardOf({ startedAt: AGAIN, picks: ["Zico"] });
+    await answerNow(newer);
+    expect(view.shown()).toEqual(newer);
+    expect(requests).toHaveLength(2);
+  });
+});
+
+describe("live-draft-room: a page with 20 picks that asks again", () => {
+  /** The request the page asked for is lost, and another leaves. */
+  async function retried(made: number) {
+    expect(requests).toHaveLength(made + 1);
+    await act(async () => last().lose());
+    await tick(2000);
+    expect(requests).toHaveLength(made + 2);
+    expect(onTheWay()).toHaveLength(1);
+  }
+
+  it("retries the request after it fails", async () => {
+    const view = follow(null);
+    const saved = view.call();
+    await tick(2000);
+    await answerNow(null);
+    const made = requests.length;
+    await saved(OVER);
+    await retried(made);
+  });
+
+  it("sends it, and retries it, though the page ends a pause", async () => {
+    const view = follow(null);
+    for (let asked = 0; asked < 898; asked += 1) {
+      await tick(2000);
+      await answerNow(null);
+    }
+    const saved = view.call();
+    await tick(2000);
+    await answerNow(null);
+    await tick(2000);
+    expect(view.result.current.notice).toBe("paused");
+    const made = requests.length;
+    await saved(OVER);
+    expect(view.result.current.notice).toBeNull();
+    await retried(made);
+  });
+});
+
+describe("live-draft-room: the notice of another year", () => {
+  it("starts from no notice, and tells of the next one before it shows", async () => {
+    const beforeChange = vi.fn();
+    const page: Page = { board: null };
+    const view = renderHook(
+      ({ year }) => useLiveSeason({ year, page, beforeChange }),
+      { initialProps: { year: 2027 } },
+    );
+    await tick(6000);
+    expect(view.result.current.notice).toBe("disconnected");
+    view.rerender({ year: 2028 });
+    expect(view.result.current.notice).toBeNull();
+    beforeChange.mockClear();
+    await tick(6000);
+    expect(view.result.current.notice).toBe("disconnected");
+    expect(beforeChange).toHaveBeenCalled();
+  });
+});

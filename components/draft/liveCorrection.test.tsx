@@ -2,6 +2,7 @@
 // saved name and the draft change under it.
 import { act, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import type { Shown } from "@/lib/draft/liveBoard";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 import {
   AGAIN,
@@ -274,4 +275,41 @@ describe("live-draft-room criterion 3: what stays", () => {
     expect(onScreen("Nome 20")).not.toBeNull();
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
   });
+});
+
+describe("live-draft-room criterion 3: a draft that leaves and comes back", () => {
+  const left = [
+    ["no draft", null],
+    ["another draft", boardOf({ startedAt: AGAIN })],
+  ] as const;
+
+  /** A correction open as the draft leaves; then the draft is back, and another. */
+  async function correctingAgain(gone: Shown) {
+    await correcting();
+    await update(gone);
+    expect(dialog()).toBeNull();
+    await update(named("Pele"));
+    await openCorrection("Pele", "Edson");
+  }
+
+  it.each(left)(
+    "closes the dialog of a later correction it saves, after %s",
+    async (_, gone) => {
+      await correctingAgain(gone);
+      await save();
+      expect(correctAction).toHaveBeenCalledTimes(1);
+      expect(dialog()).toBeNull();
+    },
+  );
+
+  it.each(left)(
+    "says why a later correction was refused, after %s",
+    async (_, gone) => {
+      await correctingAgain(gone);
+      const answer = holdAction(correctAction);
+      await save();
+      await answer("name_taken");
+      expect(alert()).toBe(TEXTS.nameTaken);
+    },
+  );
 });

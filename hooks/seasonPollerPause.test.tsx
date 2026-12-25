@@ -5,6 +5,7 @@ import {
   boardOf,
   last,
   networkBack,
+  now,
   onTheWay,
   requests,
   tick,
@@ -64,6 +65,30 @@ describe("live-draft-room criterion 2: when it stops and pauses", () => {
       await tick(MINUTE);
       expect(requests, `round ${round}`).toHaveLength(done);
     }
+  });
+
+  // "After pick 20 there is no pause".
+  it("keeps asking a finished draft past 30 minutes, with no pause, until one update", async () => {
+    const { notice } = start(OVER);
+    await turnTab("visible");
+    const began = now();
+    const waits = [2, 4, 8, 16, ...Array<number>(66).fill(30)];
+    for (const seconds of waits) {
+      const made = requests.length;
+      last().lose();
+      await tick(seconds * 1000 - 1);
+      expect(requests).toHaveLength(made);
+      await tick(1);
+      expect(requests).toHaveLength(made + 1);
+    }
+    expect(now() - began).toBeGreaterThan(30 * MINUTE);
+    expect(notice()).toBe("disconnected");
+    await answer(OVER);
+    expect(notice()).toBeNull();
+    const done = requests.length;
+    await tick(31 * MINUTE);
+    expect(requests).toHaveLength(done);
+    expect(notice()).toBeNull();
   });
 
   it("starts asking again when a return finds a new, unfinished draft of a finished year", async () => {
