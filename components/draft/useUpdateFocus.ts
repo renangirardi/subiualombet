@@ -3,8 +3,9 @@ import { focusTurnLine } from "./focusHeading";
 
 /**
  * Moves focus to the turn line, without scrolling, when a change the friend did
- * not make removed the focused element and no dialog is open. `remember` goes
- * before such a change, and `restore` once it is drawn.
+ * not make removed the focused element. `remember` goes before such a change,
+ * and `restore` once it is drawn. An open dialog holds the focus on its own
+ * field or buttons, which no change removes while it stays open.
  */
 export function useUpdateFocus() {
   const focused = useRef<Element | null>(null);
@@ -18,9 +19,7 @@ export function useUpdateFocus() {
     const element = focused.current;
     focused.current = null;
     if (!element || element.isConnected) return;
-    if (!document.querySelector("dialog[open]")) {
-      focusTurnLine({ preventScroll: true });
-    }
+    focusTurnLine({ preventScroll: true });
   }, []);
 
   return { remember, restore };
