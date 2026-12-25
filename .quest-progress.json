@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T10:35:00Z",
+  "updatedAt": "2026-12-25T12:55:51Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -320,6 +320,36 @@
         }
       },
       "note": "Approved by the developer at the Warden Checkpoint, 2026-12-25: two outdated stylesheet comments were fixed without another review pass, by the developer's choice. Accepted as-is: a malformed percent escape in the address (`/seasons/%zz/draft`) answers 500 on the built app, in Next.js before the page's code runs, instead of showing \"no draft\". Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief."
+    },
+    {
+      "slug": "draft-picks",
+      "brief": "docs/features/draft-picks.md",
+      "status": "done",
+      "forgedAt": "2026-12-25T10:55:05Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T10:40:55Z",
+        "passing": 987,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Second review clean of blocking findings and approved by the developer, 2026-12-25; the Brief's note to Loremaster was corrected without another review pass, by the developer's choice. Accepted as-is: the database does not tie a pick's player to its season (savePick reads both from one row; keep in mind for season-history, which imports data); U+275F, U+05F3, U+07F4 and U+07F5 do not count as apostrophes. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief."
     }
   ],
   "deploys": []

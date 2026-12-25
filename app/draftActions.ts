@@ -3,9 +3,18 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
-import type { DraftId, StartResult, UndoResult } from "@/lib/draft/draftState";
+import type {
+  DraftId,
+  PickResult,
+  StartResult,
+  UndoResult,
+} from "@/lib/draft/draftState";
+import { TURN_COUNT } from "@/lib/draft/turnPosition";
+import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
+import { cleanPickName } from "@/lib/draft/pickName";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
+import { pickDraft, type AskedPick } from "./pickDraft";
 import { startDraft } from "./startDraft";
 import { undoDraft } from "./undoDraft";
 
@@ -26,6 +35,32 @@ function readDraftId(formData: unknown): DraftId | null {
     (formData as FormData).getAll("startedAt"),
   );
   return parsed.success ? { year, startedAt: parsed.data[0] } : null;
+}
+
+const pickValues = z.object({
+  year: yearValues,
+  startedAt: startedAtValues,
+  number: z.tuple([z.string().regex(/^\d{1,2}$/)]),
+  name: z.tuple([z.string()]),
+});
+
+/** The pick a form asks for, its name cleaned, or null when it is malformed. */
+function readPick(formData: unknown): AskedPick | null {
+  if (!(formData instanceof FormData)) return null;
+  const parsed = pickValues.safeParse({
+    year: formData.getAll("year"),
+    startedAt: formData.getAll("startedAt"),
+    number: formData.getAll("number"),
+    name: formData.getAll("name"),
+  });
+  if (!parsed.success) return null;
+  const year = parseSeasonYear(parsed.data.year[0]);
+  const number = Number(parsed.data.number[0]);
+  const cleaned = cleanPickName(parsed.data.name[0]);
+  if (year === null || number < 1 || number > TURN_COUNT) return null;
+  if (cleaned.problem !== null) return null;
+  const [startedAt] = parsed.data.startedAt;
+  return { year, startedAt, number, name: cleaned.name };
 }
 
 /**
@@ -89,6 +124,42 @@ export async function undoDraftAction(formData: FormData): Promise<UndoResult> {
   } catch (error) {
     // No revalidation: without a database the page could not show the message.
     logEvent("error", "draft_undo_failed", {
+      ...errorCode(error),
+      ...(userId && { userId }),
+      ...(asked && { year: asked.year }),
+    });
+    return { problem: "failed" };
+  }
+}
+
+/**
+ * Saves a pick of the friend on turn. Public like any server action, so it
+ * trusts nothing it is sent. Its answer holds only what went wrong.
+ */
+export async function pickAction(formData: FormData): Promise<PickResult> {
+  const asked = readPick(formData);
+  let userId: string | undefined;
+  try {
+    const friend = await getSignedInFriend();
+    if (!friend) {
+      // The draft's page then sends the friend to `/`.
+      revalidatePath("/");
+      return { problem: null };
+    }
+    userId = friend.id;
+    if (asked === null) {
+      const reason = "bad_request";
+      logEvent("warn", "draft_pick_refused", { userId, reason });
+      return { problem: "failed" };
+    }
+    const result = await pickDraft(friend, asked);
+    if (result.problem !== "failed") {
+      revalidatePath(`/seasons/${asked.year}/draft`);
+    }
+    return result;
+  } catch (error) {
+    // No revalidation: without a database the page could not show the message.
+    logEvent("error", "draft_pick_failed", {
       ...errorCode(error),
       ...(userId && { userId }),
       ...(asked && { year: asked.year }),

@@ -4,7 +4,10 @@ import { Prisma } from "./generated/client";
 const UNIQUE_VIOLATION = "P2002";
 const RECORD_NOT_FOUND = "P2025";
 
-/** The drafts of these years, each with its players in draft order. */
+/**
+ * The drafts of these years, each with its players in draft order and its picks
+ * in turn order.
+ */
 export function findSeasons(years: number[]) {
   return getDb().season.findMany({
     where: { year: { in: years } },
@@ -17,6 +20,10 @@ export function findSeasons(years: number[]) {
           position: true,
           user: { select: { email: true, name: true, imageUrl: true } },
         },
+      },
+      picks: {
+        orderBy: { number: "asc" },
+        select: { number: true, name: true, normalizedName: true },
       },
     },
   });

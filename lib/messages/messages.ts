@@ -55,11 +55,16 @@ export const messages = {
     replaced:
       "O sorteio que você viu já foi desfeito. Esta ordem é de um novo sorteio.",
     openBoard: (year: number) => `Abrir o draft de ${year}`,
+    undoPicked:
+      "O draft já tem escolhas, então o sorteio não pode mais ser desfeito.",
   },
   board: {
     tabTitle: "Draft · subiualombet",
     heading: (year: number) => `Draft de ${year}`,
     starts: "Quem começa:",
+    yourTurn: "É a sua vez!",
+    turnOf: "Agora é a vez de:",
+    over: "O draft terminou: cada um tem seus cinco nomes.",
     snake:
       "Cada um escolhe um nome por vez, e a ordem se inverte a cada rodada.",
     round: (number: number) => `Rodada ${number}`,
@@ -68,5 +73,21 @@ export const messages = {
     noDraft: (year: number) => `Não há ordem sorteada para ${year}.`,
     noYearHeading: "Draft",
     noYear: "Este endereço não é de nenhum draft.",
+  },
+  pick: {
+    label: "Nome da pessoa famosa",
+    choose: "Escolher este nome",
+    confirmQuestion: "Confirmar esta escolha?",
+    confirmHint: "Confira se está escrito certo.",
+    confirm: "Confirmar escolha",
+    problems: {
+      no_letter: "Escreva um nome com pelo menos uma letra ou número.",
+      too_long: "O nome pode ter no máximo 80 caracteres.",
+      name_taken: "Este nome já foi escolhido neste draft. Escolha outro.",
+      turn_over:
+        "Essa vez já tinha um nome salvo. O draft abaixo está atualizado.",
+      undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
+      failed: "Não foi possível salvar a escolha. Tente novamente.",
+    },
   },
 } as const;

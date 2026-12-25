@@ -23,6 +23,7 @@ const season = {
     position: index + 1,
     user: { name, imageUrl: null, email: `${name}@example.com` },
   })),
+  picks: [],
 } as unknown as Awaited<ReturnType<typeof findSeasons>>[number];
 
 beforeEach(() => {

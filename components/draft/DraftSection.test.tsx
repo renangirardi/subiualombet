@@ -23,7 +23,12 @@ const PLAYERS = [
   player(4, "Bia"),
 ];
 const STARTED = "2027-01-05T12:00:00.000Z";
-const order = { year: 2027, startedAt: STARTED, players: PLAYERS };
+const order = {
+  year: 2027,
+  startedAt: STARTED,
+  players: PLAYERS,
+  hasPicks: false,
+};
 const waiting = (names: string[], missing: number): DraftState => ({
   order: null,
   start: { kind: "waiting", names, missing },
@@ -112,7 +117,7 @@ describe("draft-order: the order", () => {
       player(4, "", 3, "https://example.com/d.png"),
     ];
     draw({
-      order: { year: 2027, startedAt: STARTED, players },
+      order: { year: 2027, startedAt: STARTED, players, hasPicks: false },
       start: null,
     });
     const [ana, bia, ghost, photo] = screen.getAllByRole("listitem");

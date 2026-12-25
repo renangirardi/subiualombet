@@ -184,3 +184,27 @@ repeated on the built app.
 
 Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
 wide and text-only enlargement.
+
+## Draft picks, by-hand checks (2026-12-25)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/draft-picks.md`, with made-up
+friends and a local database, at 360 and 1280 px, with an 80-character name without spaces. Not
+repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| On turn, not on turn, confirmation, messages, 20 picks, `/` with picks: nothing overlaps or scrolls sideways | Pass |
+| axe (WCAG 2 A and AA): on turn, not on turn, invalid and duplicate name, confirmation, after a pick, no draft | No violations |
+| Keyboard: Tab reaches the field, its button and the link back, in that order | Pass |
+| Enter in the field opens the confirmation with focus on "Voltar"; Escape and "Voltar" keep the text and focus the button | Pass |
+| Confirming by keyboard: focus on the turn line, with its ring; a duplicate name: focus on the field | Pass |
+| `failed` (refusing database, offline): message, text kept, focus on the button | Pass |
+| `turn_over` and a newer draft: message shown, focus on the turn line | Pass |
+| Draft undone by keyboard confirmation: focus on the heading of "no draft", with its ring | Pass |
+| Undo refused by a pick: message below the link to the draft, focus on the order's heading, no button | Pass |
+| Answer delayed: the confirmation holds for 10 seconds, sends nothing more, and focus follows the answer | Pass |
+| JavaScript off: the field shows; Enter and its button send nothing | Pass |
+
+axe could not decide the contrast of some text; the stylesheets use only measured pairs.
+Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
+wide and text-only enlargement.

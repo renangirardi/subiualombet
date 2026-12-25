@@ -65,3 +65,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — subiualombet, 2026-12-24
 - [A destructive request names what was seen](2026-12-25-destructive-request-names-what-was-seen.md)
   — Data, Product/Ideation — subiualombet, 2026-12-25
+- [Clean typed text before storing it](2026-12-25-clean-typed-text-before-storing.md)
+  — Data, Security — subiualombet, 2026-12-25

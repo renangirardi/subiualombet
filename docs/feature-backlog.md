@@ -29,8 +29,11 @@ Each entry: one to two sentences, tagged with a status.
   time (snake draft), and whose turn is first. It is linked from `/`.
 - **draft-undo** (`done`): A draft started by mistake can be undone, after a confirmation,
   only while it has no picks. It should be ready before the first real draft.
-- **draft-picks** (`planned`): Friends take turns typing and confirming one famous name each until
-  everyone has five, with no person picked twice. The author can fix a misspelled name afterwards.
+- **draft-picks** (`done`): On the draft page, friends take turns typing and confirming one
+  famous name each until everyone has five, with no name picked twice. Once there is a pick, the
+  draw can no longer be undone.
+- **pick-correction** (`planned`): The author of a pick can fix its spelling after it is saved, but
+  nobody else can. A correction that matches another pick is refused.
 - **live-draft-room** (`planned`): Everyone follows the draft at the same time, with picks and
   turns showing up on all screens without a reload. This is the event the friends join on Discord.
 - **captain-choice** (`planned`): After the draft, each friend names one of their five picks as

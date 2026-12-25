@@ -24,8 +24,13 @@ const PLAYERS = [
   player(2, "Ana"),
 ];
 
+const NO_PICKS = {
+  startedAt: "2027-01-05T12:00:00.000Z",
+  picks: [],
+  onTurn: false,
+};
 const draw = (players = PLAYERS) =>
-  render(<DraftBoard year={2027} players={players} />);
+  render(<DraftBoard year={2027} players={players} {...NO_PICKS} />);
 
 const round = (number: number) =>
   screen.getByRole("list", { name: `Rodada ${number}` });
@@ -178,7 +183,10 @@ describe("draft-board edge cases: names and pictures", () => {
 
 describe("draft-board criterion 3: the way back", () => {
   it.each([
-    ["the board", <DraftBoard key="b" year={2027} players={PLAYERS} />],
+    [
+      "the board",
+      <DraftBoard key="b" year={2027} players={PLAYERS} {...NO_PICKS} />,
+    ],
     ['"no draft" of a year', <NoDraft key="y" year={2028} />],
     ['"no draft" of a wrong address', <NoDraft key="n" year={null} />],
   ])('has one "Voltar ao início" link to `/` on %s', (_, view) => {

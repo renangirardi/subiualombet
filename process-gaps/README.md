@@ -25,3 +25,5 @@ Format: `- [Title](file.md) — <affected area> — <Quest, date>`
 
 - [Documents handed off without the check](2026-12-23-documents-handed-off-without-check.md)
   — agent workflow — subiualombet, 2026-12-23
+- [Component-test check fails early](2026-12-25-component-test-check-order.md)
+  — agent workflow — subiualombet, 2026-12-25

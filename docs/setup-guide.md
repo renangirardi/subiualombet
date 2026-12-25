@@ -276,8 +276,8 @@ A year has one draft at a time. To try the draw again, press **Desfazer o sortei
 below the order on <http://localhost:3000>, then **Sim, desfazer**. Sign in as all four made-up
 friends once, if you have not yet: a new draw needs their records.
 
-`/` shows one order at a time, so it cannot undo a draft that it does not show, such as one of an
-earlier year. Delete that year's season from the `dev` database by hand, with the steps below.
+The button is there only until the first pick. A draft with picks, or one that `/` does not show,
+such as one of an earlier year, is deleted from the `dev` database by hand, with the steps below.
 
 **Not checked:** the names of Neon's buttons and menus below. Neon's pages could not be opened.
 
@@ -296,7 +296,18 @@ earlier year. Delete that year's season from the `dev` database by hand, with th
    **Stop unless the address of the year you want to draw again ends in `@example.com`.** Any other
    address is a real account: you may be on the production branch.
 
-4. Delete that year's season, here 2027. Its four players go with it:
+4. Delete that year's picks, here 2027, if it has any. They keep the season from being deleted:
+
+   ```sql
+   DELETE FROM picks
+   WHERE season_id IN (
+     SELECT id FROM seasons
+     WHERE year = 2027
+       AND started_by_user_id IN (SELECT id FROM users WHERE email LIKE '%@example.com')
+   );
+   ```
+
+5. Delete that year's season. Its four players go with it:
 
    ```sql
    DELETE FROM seasons
@@ -304,11 +315,11 @@ earlier year. Delete that year's season from the `dev` database by hand, with th
      AND started_by_user_id IN (SELECT id FROM users WHERE email LIKE '%@example.com');
    ```
 
-   It deletes only a season that a made-up friend started. If it reports no row deleted, check the
-   branch and the year. A season you started in `dev` with a real Google account is spared too: these
-   steps cannot delete it.
+   Both statements touch only a season that a made-up friend started. If the second reports no row
+   deleted, check the branch and the year. A season you started in `dev` with a real Google account is
+   spared, with its picks: these steps cannot delete it.
 
-5. Reload <http://localhost:3000>.
+6. Reload <http://localhost:3000>.
 
 **A deleted real draft cannot be drawn again in the same order.** Never remove the address
 condition, and check the branch before running anything.

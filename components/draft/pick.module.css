@@ -1,0 +1,55 @@
+/* The picking on a draft's page: the turn line, the field and the names. */
+.turn,
+.field {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-md);
+}
+
+.field {
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin: 0;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--sizing-touch-target);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+/* `.heading` is added by script, to the h1 of a page that lost its draft. */
+.turn:focus-visible,
+.heading:focus-visible,
+.input:focus-visible {
+  outline: var(--sizing-focus-ring) solid var(--color-moon);
+  outline-offset: var(--sizing-focus-gap);
+}
+
+/* A turn with a pick: who, small, above the name picked. */
+.said {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.friend {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+/* A name has up to 80 characters, and may have no space to wrap at. */
+.name,
+.chosen {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

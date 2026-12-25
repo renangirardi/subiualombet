@@ -40,6 +40,7 @@ model Season {
 
   startedBy User           @relation(fields: [startedByUserId], references: [id], onDelete: Restrict)
   players   SeasonPlayer[]
+  picks     Pick[]
 
   @@map("seasons")
 }
@@ -55,8 +56,36 @@ model SeasonPlayer {
 
   season Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
   user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  picks  Pick[]
 
   @@unique([seasonId, userId])
   @@unique([seasonId, position])
   @@map("season_players")
+}
+
+/// A name picked in the draft. Never deleted, and its number and owner never
+/// change; it blocks the deletion of its season and of its player. The ranges of
+/// `number` and of the length of `name` are check constraints, written by hand in
+/// its migration.
+model Pick {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  seasonId       String   @map("season_id") @db.Uuid
+  seasonPlayerId String   @map("season_player_id") @db.Uuid
+  /// The turn across the whole draft, from 1 to 20.
+  number         Int
+  /// As cleaned by cleanPickName, in lib/draft/pickName.ts.
+  name           String
+  /// Only finds duplicates, and never leaves the server.
+  normalizedName String   @map("normalized_name")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  // `season` comes first, so that its foreign key is created first: a pick and an
+  // undo then lock the rows in the same order.
+  season       Season       @relation(fields: [seasonId], references: [id], onDelete: Restrict)
+  seasonPlayer SeasonPlayer @relation(fields: [seasonPlayerId], references: [id], onDelete: Restrict)
+
+  @@unique([seasonId, number])
+  @@unique([seasonId, normalizedName])
+  @@map("picks")
 }

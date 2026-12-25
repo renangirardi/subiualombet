@@ -11,6 +11,8 @@ export type UndoStep =
   | "not_shown"
   /** The year's draft is newer than the one asked about. */
   | "replaced"
+  /** The draft has a pick, so it stays. */
+  | "has_picks"
   | "delete";
 
 /**
@@ -19,7 +21,11 @@ export type UndoStep =
  */
 export function planUndo(
   years: DraftYears,
-  stored: readonly { year: number; createdAt: Date }[],
+  stored: readonly {
+    year: number;
+    createdAt: Date;
+    picks: readonly unknown[];
+  }[],
   asked: DraftId,
 ): UndoStep {
   if (!openYears(years).includes(asked.year)) return "year_not_offered";
@@ -30,7 +36,6 @@ export function planUndo(
     stored.map((each) => each.year),
   );
   if (shownYear !== asked.year) return "not_shown";
-  return draft.createdAt.toISOString() === asked.startedAt
-    ? "delete"
-    : "replaced";
+  if (draft.createdAt.toISOString() !== asked.startedAt) return "replaced";
+  return draft.picks.length > 0 ? "has_picks" : "delete";
 }

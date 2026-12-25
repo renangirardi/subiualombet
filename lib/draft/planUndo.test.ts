@@ -11,6 +11,7 @@ const NEWER = "2026-06-01T12:00:00.001Z";
 const draft = (year: number, createdAt = SAVED) => ({
   year,
   createdAt: new Date(createdAt),
+  picks: [],
 });
 const asked = (year: number, startedAt = SAVED) => ({ year, startedAt });
 
@@ -73,5 +74,25 @@ describe("draft-undo: what to do about a request to undo", () => {
     expect(planUndo(before, stored, asked(2026))).toBe("delete");
     expect(planUndo(after, stored, asked(2026))).toBe("not_shown");
     expect(planUndo(after, stored, asked(2027))).toBe("delete");
+  });
+});
+
+describe("draft-picks criterion 5: a draft with a pick", () => {
+  const picked = (createdAt = SAVED) => ({
+    ...draft(2026, createdAt),
+    picks: [{ number: 1 }],
+  });
+
+  it("is kept", () => {
+    expect(planUndo(june, [picked()], asked(2026))).toBe("has_picks");
+  });
+
+  it("answers replaced first, when the draft with the pick is newer", () => {
+    expect(planUndo(june, [picked(NEWER)], asked(2026))).toBe("replaced");
+  });
+
+  it("does not keep the other year's draft without picks", () => {
+    const stored = [{ ...picked(), year: 2027 }, draft(2026)];
+    expect(planUndo(june, stored, asked(2026))).toBe("delete");
   });
 });
