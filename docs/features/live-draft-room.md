@@ -61,6 +61,8 @@ year never asks.
 - The 30 minutes count from the last of: load, change, return to the tab, resume. A pause ends with
   the resume button, a return to the tab, or a change brought by one's own pick or correction.
   Ending it asks at once. The pause also comes while requests are failing.
+- After pick 20 there is no pause: a return to the tab asks until one update, with the usual waits
+  and without the 30-minute limit (developer, 2026-12-25).
 - If a finished year gets a new, unfinished draft, asking starts again.
 
 ### Which state wins
