@@ -45,5 +45,14 @@ export const messages = {
     failed: "Não foi possível fazer o sorteio. Tente novamente.",
     orderHeading: (year: number) => `Ordem do draft de ${year}`,
     nameless: "Amigo sem nome",
+    undo: (year: number) => `Desfazer o sorteio de ${year}`,
+    undoQuestion: (year: number) => `Desfazer o sorteio de ${year}?`,
+    undoLoss:
+      "A ordem será apagada para os quatro. Um novo sorteio dará outra.",
+    undoOnlyMistake: "Desfaça apenas se o sorteio foi feito por engano.",
+    undoConfirm: "Sim, desfazer",
+    undoFailed: "Não foi possível desfazer o sorteio. Tente novamente.",
+    replaced:
+      "O sorteio que você viu já foi desfeito. Esta ordem é de um novo sorteio.",
   },
 } as const;

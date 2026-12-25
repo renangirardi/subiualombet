@@ -20,7 +20,8 @@ function toOrder(season: Season, listed: readonly string[]) {
       ? findListPosition(user.email)
       : null,
   }));
-  return { year: season.year, players };
+  const startedAt = season.createdAt.toISOString();
+  return { year: season.year, startedAt, players };
 }
 
 async function toStart(

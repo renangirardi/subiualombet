@@ -22,7 +22,8 @@ const PLAYERS = [
   player(3, "Duda"),
   player(4, "Bia"),
 ];
-const order = { year: 2027, players: PLAYERS };
+const STARTED = "2027-01-05T12:00:00.000Z";
+const order = { year: 2027, startedAt: STARTED, players: PLAYERS };
 const waiting = (names: string[], missing: number): DraftState => ({
   order: null,
   start: { kind: "waiting", names, missing },
@@ -41,7 +42,11 @@ function draw(state: DraftState, failed = false) {
       buttonLabel="Sair"
       signOutAction={async () => {}}
     >
-      <DraftSection state={state} startAction={async () => ({ failed })} />
+      <DraftSection
+        state={state}
+        startAction={async () => ({ failed })}
+        undoAction={async () => ({ problem: null })}
+      />
     </SignedInView>,
   );
 }
@@ -106,7 +111,10 @@ describe("draft-order: the order", () => {
       player(3, "", 2),
       player(4, "", 3, "https://example.com/d.png"),
     ];
-    draw({ order: { year: 2027, players }, start: null });
+    draw({
+      order: { year: 2027, startedAt: STARTED, players },
+      start: null,
+    });
     const [ana, bia, ghost, photo] = screen.getAllByRole("listitem");
     expect(ana.querySelector("img")?.getAttribute("src")).toBe(
       "https://example.com/a.png",

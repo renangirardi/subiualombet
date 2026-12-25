@@ -1,4 +1,4 @@
-import { Dices, LogOut } from "lucide-react";
+import { Dices, LogOut, Undo2 } from "lucide-react";
 import { sizing } from "@/styles/tokens";
 import styles from "./Icon.module.css";
 
@@ -6,6 +6,7 @@ import styles from "./Icon.module.css";
 const ICONS = {
   draw: Dices,
   signOut: LogOut,
+  undo: Undo2,
 };
 
 export type IconName = keyof typeof ICONS;

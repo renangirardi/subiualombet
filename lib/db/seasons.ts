@@ -2,6 +2,7 @@ import { getDb } from "./getDb";
 import { Prisma } from "./generated/client";
 
 const UNIQUE_VIOLATION = "P2002";
+const RECORD_NOT_FOUND = "P2025";
 
 /** The drafts of these years, each with its players in draft order. */
 export function findSeasons(years: number[]) {
@@ -9,6 +10,7 @@ export function findSeasons(years: number[]) {
     where: { year: { in: years } },
     select: {
       year: true,
+      createdAt: true,
       players: {
         orderBy: { position: "asc" },
         select: {
@@ -57,6 +59,31 @@ export async function createSeason(season: NewSeason): Promise<string | null> {
       error.code === UNIQUE_VIOLATION;
     // Any other duplicate is a fault: only a stored year means another won.
     if (taken && (await getDb().season.count({ where: { year } }))) return null;
+    throw error;
+  }
+}
+
+/**
+ * Deletes the draft of this year saved at this moment, and returns its id; null
+ * when there is none. One statement, so that no newer draft of the year can
+ * match and the players go with the season or not at all: a record that blocks
+ * the deletion leaves the whole draft in place.
+ */
+export async function deleteSeason(
+  year: number,
+  createdAt: Date,
+): Promise<string | null> {
+  try {
+    const deleted = await getDb().season.delete({
+      where: { year, createdAt },
+      select: { id: true },
+    });
+    return deleted.id;
+  } catch (error) {
+    const missing =
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === RECORD_NOT_FOUND;
+    if (missing) return null;
     throw error;
   }
 }
