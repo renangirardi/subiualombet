@@ -226,14 +226,14 @@ the captains before it deletes the picks. The closest that must hold unedited:
 **Already told to the developer, who went ahead**: in this version, captains do not appear live on
 other screens.
 
-**For the developer to decide or confirm**; each is written above as Herald's default:
+**Herald's defaults, all confirmed by the developer on 2026-12-25**, at this Brief's Checkpoint:
 1. **Where the link is.** On the draft page, only once the draft is over. From `/` it takes two
-   steps. Not seen by the developer yet. Set aside: a link on `/`, which `live-home` is changing.
+   steps. Set aside: a link on `/`, which `live-home` is changing.
 2. **Others' captains stay hidden until one's own choice**, but whether they have chosen shows.
    Friends can still tell each other on Discord. Set aside: showing them always, which favors who
    chooses last; or hiding all until the four have chosen, where one absent friend hides them from
    everybody. Quest criterion 11 ("Every friend can see all four lists, with each captain marked")
-   then holds only after one's own choice. If confirmed, a note there is proposed.
+   then holds only after one's own choice; a note there is proposed.
 3. **No deadline.** A friend who waits could choose someone who has just died, for 2 points. The
    friends agree on a date themselves, as for picks (Quest, "Not planned"). Set aside: closing the
    choice on a date, or once a death is recorded, which belongs to `death-record`.
