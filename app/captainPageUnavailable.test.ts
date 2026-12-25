@@ -1,12 +1,12 @@
 // Criterion 1 of docs/features/captain-choice.md when the friend cannot be
-// read: the unavailable view, and no query for a draft.
+// read: the unavailable view, and no query for a draft. And the tab title.
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FriendRecordUnavailableError } from "@/lib/auth/FriendRecordUnavailableError";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
 import { findCaptainSeason } from "@/lib/db/captains";
 import { findSeasons } from "@/lib/db/seasons";
-import SeasonPage from "./seasons/[year]/page";
+import SeasonPage, { metadata } from "./seasons/[year]/page";
 
 vi.mock("@/lib/auth/getSignedInFriend", () => ({ getSignedInFriend: vi.fn() }));
 vi.mock("@/lib/db/seasons", () => ({ findSeasons: vi.fn() }));
@@ -37,5 +37,11 @@ describe("captain-choice criterion 1: the friend cannot be read", () => {
   it("does not turn another failure of the access check into the view", async () => {
     vi.mocked(getSignedInFriend).mockRejectedValue(new Error("a defect"));
     await expect(page("2027")).rejects.toThrow("a defect");
+  });
+});
+
+describe("captain-choice: the captains' page's tab title", () => {
+  it("names the browser tab the same for every address", () => {
+    expect(metadata.title).toBe("Capitães · subiualombet");
   });
 });

@@ -110,6 +110,12 @@ describe("captain-choice: the views of a draft that is over", () => {
     await expectNoA11yViolations(container);
   });
 
+  it("puts no empty element under the heading with nothing to tell", () => {
+    drawRoom();
+    expect(alert()).toBeNull();
+    expect(heading().nextElementSibling!.textContent).not.toBe("");
+  });
+
   it("does not ask to reload once no other friend is missing", () => {
     drawRoom(overOf({ captains: [1, 2, 3, 4] }));
     expect(screen.queryByText(RELOAD)).toBeNull();

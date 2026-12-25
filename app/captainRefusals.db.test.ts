@@ -244,6 +244,7 @@ describe.skipIf(!testDatabaseUrl)(
           const eva = await enter("Eva", { email: "eva@example.com" });
           expect(await chooseCaptain(eva, draft, number)).toStrictEqual(FAILED);
           await expectNone();
+          expect(revalidatePath).not.toHaveBeenCalled();
           expect(captainLogs()).toStrictEqual(
             await refused("Eva", "not_a_player"),
           );
@@ -258,6 +259,7 @@ describe.skipIf(!testDatabaseUrl)(
           FAILED,
         );
         await expectNone();
+        expect(revalidatePath).not.toHaveBeenCalled();
         expect(captainLogs()).toStrictEqual(await refused("Caio", "not_over"));
       });
     });
@@ -273,6 +275,7 @@ describe.skipIf(!testDatabaseUrl)(
           FAILED,
         );
         await expectNone();
+        expect(revalidatePath).not.toHaveBeenCalled();
         expect(captainLogs()).toStrictEqual(
           await refused(String(name), "not_own_pick"),
         );
