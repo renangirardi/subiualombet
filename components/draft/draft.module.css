@@ -1,0 +1,168 @@
+/* The draft on `/`: the order, the start and its confirmation. */
+.draft,
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.draft {
+  align-self: stretch;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-md);
+}
+
+.part {
+  align-items: flex-start;
+}
+
+.part h2,
+.part p,
+.part ul,
+.dialog p {
+  margin: 0;
+}
+
+.part h2 {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+}
+
+.part h2:focus-visible {
+  outline: var(--sizing-focus-ring) solid var(--color-moon);
+  outline-offset: var(--sizing-focus-gap);
+}
+
+.order {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  counter-reset: place;
+}
+
+/* The number is drawn here, so that it stays level with the picture. */
+.order li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  list-style: none;
+}
+
+/* Its own counter: a flex item no longer counts as a list item. */
+.order li::before {
+  flex-shrink: 0;
+  content: counter(place) ".";
+  counter-increment: place;
+}
+
+.order span {
+  min-width: 0;
+}
+
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.years legend {
+  padding: 0;
+}
+
+.years label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--sizing-touch-target);
+  cursor: pointer;
+}
+
+.years:disabled label {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.years input {
+  width: var(--sizing-icon);
+  height: var(--sizing-icon);
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.years input:focus-visible,
+.button:focus-visible,
+.secondary:focus-visible {
+  outline: var(--sizing-focus-ring) solid var(--color-moon);
+  outline-offset: var(--sizing-focus-gap);
+}
+
+.message {
+  padding: var(--spacing-md);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}
+
+.button,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-height: var(--sizing-touch-target);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  cursor: pointer;
+}
+
+.button {
+  /* Unseen here; high-contrast modes draw it, which keeps the button's shape. */
+  border: var(--sizing-border) solid transparent;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.secondary {
+  border: var(--sizing-border) solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.button[aria-disabled="true"],
+.secondary[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.dialog {
+  width: calc(100% - 2 * var(--spacing-md));
+  max-width: var(--sizing-column);
+  padding: var(--spacing-lg);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-sheet);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: var(--color-background);
+  opacity: 0.8;
+}
+
+.dialog p + p {
+  margin-top: var(--spacing-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}

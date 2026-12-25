@@ -55,6 +55,7 @@ vi.mock(
   "@/lib/db/saveFriendSignIn",
   () => import("@/testing/fakeSaveFriendSignIn"),
 );
+vi.mock("./readDraftState", () => import("@/testing/fakeReadDraftState"));
 
 const EMAIL = "ana@example.com";
 const PAST = "2025-12-31T00:00:00.000Z";

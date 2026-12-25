@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { CemeteryScene } from "@/components/art/CemeteryScene";
 import { FriendAvatar } from "@/components/art/FriendAvatar";
 import { Icon } from "@/components/art/Icon";
@@ -10,6 +11,8 @@ type Props = {
   photoUrl?: string | null;
   buttonLabel: string;
   signOutAction: () => Promise<void>;
+  /** What the game shows between the greeting and the way out. */
+  children?: ReactNode;
 };
 
 export function SignedInView(props: Props) {
@@ -23,6 +26,7 @@ export function SignedInView(props: Props) {
         />
         <h1>{props.greeting}</h1>
       </div>
+      {props.children}
       <form action={props.signOutAction}>
         <button type="submit" className={styles.button}>
           <Icon name="signOut" />

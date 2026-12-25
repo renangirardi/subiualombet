@@ -1,9 +1,10 @@
-import { LogOut } from "lucide-react";
+import { Dices, LogOut } from "lucide-react";
 import { sizing } from "@/styles/tokens";
 import styles from "./Icon.module.css";
 
 // Named by what each one means in the app. Only icons in use are listed.
 const ICONS = {
+  draw: Dices,
   signOut: LogOut,
 };
 

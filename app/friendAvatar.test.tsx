@@ -12,6 +12,7 @@ vi.mock("./authActions", () => ({
   signInAction: async () => {},
   signOutAction: async () => {},
 }));
+vi.mock("./readDraftState", () => import("@/testing/fakeReadDraftState"));
 
 const PHOTO = "https://example.com/a.png";
 const EMAIL = "ana.souza@example.com";

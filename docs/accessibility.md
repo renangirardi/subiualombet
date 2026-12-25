@@ -120,3 +120,28 @@ made-up friends, a local database, a stand-in for Google and a made-up photo.
 Note: the Brief allows the ghost to look different in high-contrast mode. For the developer to judge:
 whether the three forms are charming.
 Not checked: Safari, Firefox, a real phone, a screen reader and the browser's own text-only zoom.
+
+## Draft order, by-hand checks (2026-12-24)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/draft-order.md`, with made-up
+friends and a local database. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| 360 and 1280 px: someone missing, year choice, confirmation, failure message, order | Pass |
+| A 60-character name and an empty name in the order: no overlap or horizontal scroll | Pass |
+| Keyboard: year, start button and "Sair" in that order; arrows change the year | Pass |
+| Confirmation opens with focus on "Voltar"; "Voltar" and Escape return it to the start button | Pass |
+| After a start, focus moves to the order's heading, or back to the start button if one remains | Pass |
+| JavaScript off: the names and the order are in the page | Pass |
+| No email or record id in the HTML, the page's data or the answer to a start | Pass |
+| axe in Chromium at 320 px on the five views; nothing scrolls sideways | No violations |
+| Answer delayed, confirmation closed by a third Escape: focus on the start button, unavailable | Pass |
+| Then Enter on it sends nothing; when the order arrives, focus moves to its heading | Pass |
+| No answer: "Voltar" does nothing at about 9.3 s and works at about 10.5 s | Pass |
+| Answer after "Voltar" was released: focus moves to the order's heading | Pass |
+| Connection lost after that: failure message, and the start button works again | Pass |
+
+Note: axe could not decide the contrast of some text; the stylesheet tests cover those pairs.
+Not checked: the built app, Safari, Firefox, a real phone, a screen reader,
+forced colors, 180 px wide and text-only enlargement.

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T22:22:59Z",
+  "updatedAt": "2026-12-25T00:25:41Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -230,6 +230,36 @@
         }
       },
       "note": "Clean re-review approved by the developer, 2026-12-24. Owed to Loremaster: docs/architecture.md, \"Access and privacy\", does not say that getSignedInFriend also returns listPosition."
+    },
+    {
+      "slug": "draft-order",
+      "brief": "docs/features/draft-order.md",
+      "status": "done",
+      "forgedAt": "2026-12-24T22:28:37Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T22:28:37Z",
+        "passing": 517,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Re-review approved by the developer, 2026-12-25: its three documentation findings were fixed without another review pass, by the developer's choice. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. draft-undo should be ready before the first real draft."
     }
   ],
   "deploys": []

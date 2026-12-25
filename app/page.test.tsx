@@ -12,6 +12,7 @@ const actions = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/auth/getSignedInFriend", () => ({ getSignedInFriend: check }));
 vi.mock("./authActions", () => actions);
+vi.mock("./readDraftState", () => import("@/testing/fakeReadDraftState"));
 
 async function renderPage(error?: string) {
   const searchParams = Promise.resolve({ error });
@@ -38,7 +39,9 @@ describe("HomePage", () => {
       listPosition: 0,
     });
     const { container } = await renderPage("not_on_list");
-    expect(screen.getByRole("heading").textContent).toContain("Ana");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain(
+      "Ana",
+    );
     expect(screen.queryByRole("alert")).toBeNull();
     await expectNoA11yViolations(container);
   });
@@ -78,13 +81,17 @@ describe("HomePage", () => {
     await expectNoA11yViolations(container);
   });
 
+  // What the stand-in for the draft state puts before the sign-out.
+  const { heading, waiting, joined, missing } = messages.draft;
+  const DRAFT_TEXT = `${heading}${waiting}${joined}Ana${missing(3)}`;
+
   function expectSubstituteForPhoto(container: HTMLElement) {
     expect(container.querySelector("img")).toBeNull();
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading.textContent).toBe(messages.signedIn.greeting("Ana"));
     expect(heading.parentElement?.children).toHaveLength(2);
     expect(screen.getByRole("main").textContent).toBe(
-      `A${messages.signedIn.greeting("Ana")}${messages.signedIn.signOut}`,
+      `A${messages.signedIn.greeting("Ana")}${DRAFT_TEXT}${messages.signedIn.signOut}`,
     );
     expect(screen.getByRole("button").textContent).toBe(
       messages.signedIn.signOut,

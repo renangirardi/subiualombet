@@ -23,8 +23,12 @@ Each entry: one to two sentences, tagged with a status.
   current Google name and photo. The draft needs all four before it can start.
 - **test-sign-in** (`done`): In local development only, the developer can enter as any of
   four made-up friends, to try a whole draft alone. The published app never offers or accepts it.
-- **draft-order** (`planned`): Starting the yearly draft generates a random picking order for the
-  four friends, reversed each round (snake draft). Everyone sees the same order.
+- **draft-order** (`done`): Once all four friends have signed in, any of them can start the
+  year's draft from `/`. The app draws one random order, saves it and shows it to all four.
+- **draft-board** (`planned`): A page for the year's draft shows the five rounds, reversed each time
+  (snake draft), and whose turn is first. It is linked from `/`.
+- **draft-undo** (`planned`): A draft started by mistake can be undone, after a confirmation, only
+  while it has no picks. It should be ready before the first real draft.
 - **draft-picks** (`planned`): Friends take turns typing and confirming one famous name each until
   everyone has five, with no person picked twice. The author can fix a misspelled name afterwards.
 - **live-draft-room** (`planned`): Everyone follows the draft at the same time, with picks and

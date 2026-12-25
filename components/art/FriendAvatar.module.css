@@ -52,6 +52,12 @@
   color: var(--color-on-primary);
 }
 
+/* Initials of someone no longer on the list: the ghost's fill. */
+.neutral {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
 /* The ghost's own fill, whatever the position. */
 .nameless {
   background: var(--color-surface);

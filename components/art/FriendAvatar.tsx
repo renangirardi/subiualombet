@@ -2,8 +2,8 @@ import { FriendPhoto } from "./FriendPhoto";
 import { FriendSubstitute } from "./FriendSubstitute";
 
 type Props = {
-  /** The friend's place in the list of friends, from 0 to 3. */
-  listPosition: number;
+  /** Place in the list of friends, from 0 to 3; null once no longer on it. */
+  listPosition: number | null;
   name: string;
   photoUrl: string | null;
 };

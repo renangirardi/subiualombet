@@ -270,6 +270,46 @@ there. Check that it is not the production one.
 `npm run dev` can be reached from other devices on your network, and anyone there can enter as a
 made-up friend. **Do not expose it through a public tunnel** or on a network you do not trust.
 
+### Repeat a test draft
+
+A year is drawn only once, and the app has no way to undo it. To try the draw again, delete that
+year's season from the `dev` database by hand. Sign in as all four made-up friends once, if you have
+not yet: the draw needs their records.
+
+**Not checked:** the names of Neon's buttons and menus below. Neon's pages could not be opened.
+
+1. Open the database in Neon (**Storage** > your database > **Open in Neon**) and open the **SQL
+   Editor**.
+2. Select the **`dev`** branch in the editor, and check that it is selected.
+3. List the seasons, each with the address of who started it:
+
+   ```sql
+   SELECT s.year, s.created_at, u.email
+   FROM seasons s
+   JOIN users u ON u.id = s.started_by_user_id
+   ORDER BY s.year;
+   ```
+
+   **Stop unless the address of the year you want to draw again ends in `@example.com`.** Any other
+   address is a real account: you may be on the production branch.
+
+4. Delete that year's season, here 2027. Its four players go with it:
+
+   ```sql
+   DELETE FROM seasons
+   WHERE year = 2027
+     AND started_by_user_id IN (SELECT id FROM users WHERE email LIKE '%@example.com');
+   ```
+
+   It deletes only a season that a made-up friend started. If it reports no row deleted, check the
+   branch and the year. A season you started in `dev` with a real Google account is spared too: these
+   steps cannot delete it.
+
+5. Reload <http://localhost:3000>.
+
+**A deleted real draft cannot be drawn again in the same order.** Never remove the address
+condition, and check the branch before running anything.
+
 ## Check sign-in with real Google
 
 The automated tests use a fake Google, so check the real one by hand, with one Google account that
