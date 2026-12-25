@@ -9,4 +9,6 @@
   rule for the code.
 - **Suggested next step**: say in the Guild or the skill that this one failure is expected at
   Artificer's Checkpoint and must pass at Sentinel's, or have Artificer add a first test file.
-- **Status**: logged, not yet reviewed.
+- **How it was handled here**: at the coordinator's request, Artificer wrote short first versions of
+  `PickField.test.tsx` and `PickProvider.test.tsx` before its Checkpoint; Sentinel extends them.
+- **Status**: handled for `draft-picks`; the wording in the Guild or skill is not yet reviewed.
