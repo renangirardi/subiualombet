@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { addFriends, addSeason, stored } from "@/testing/draft.harness";
 import { testDatabaseUrl, useTestDatabase } from "@/testing/useTestDatabase";
 import { getDb } from "./getDb";
-import { savePick } from "./picks";
+import { saveCorrection, savePick } from "./picks";
 import { deleteSeason, findSeasons } from "./seasons";
 
 /** The two statements a developer runs, in the order of the guide. */
@@ -81,6 +81,68 @@ describe.skipIf(!testDatabaseUrl)("draft-picks: stored picks", () => {
         { number: 1, name: "N1", normalizedName: "n1" },
         { number: 2, name: "N2", normalizedName: "n2" },
       ]);
+    });
+  });
+
+  describe("pick-correction: saveCorrection", () => {
+    /** "Pelé" in turn 1 and "Gal" in turn 2, each by its place. */
+    async function two() {
+      const made = await draft();
+      const { createdAt } = made.season;
+      await savePick(asked(createdAt));
+      const second = { position: 2, number: 2 };
+      await savePick(
+        asked(createdAt, { ...second, name: "Gal", normalizedName: "gal" }),
+      );
+      return made;
+    }
+
+    const correction = (createdAt: Date, over = {}) => ({
+      ...asked(createdAt),
+      current: "Pelé",
+      name: "Edson",
+      normalizedName: "edson",
+      ...over,
+    });
+
+    const names = async () =>
+      (await getDb().pick.findMany({ orderBy: { number: "asc" } })).map(
+        (pick) => [pick.name, pick.normalizedName],
+      );
+
+    const UNCHANGED = [
+      ["Pelé", "pele"],
+      ["Gal", "gal"],
+    ];
+
+    it("changes that pick's name and returns the season's id", async () => {
+      const { season } = await two();
+      const saved = await saveCorrection(correction(season.createdAt));
+      expect(saved).toBe(season.id);
+      expect(await names()).toEqual([["Edson", "edson"], UNCHANGED[1]]);
+    });
+
+    it.each([
+      ["another draft of the year", { createdAt: new Date("2020-01-01") }],
+      ["another year", { year: 2028 }],
+      ["a place with no player", { position: 5 }],
+      ["a place that does not own the turn", { position: 2 }],
+      ["a turn with no pick", { number: 8 }],
+      ["a name the pick no longer has", { current: "Pele" }],
+    ])("answers null and changes nothing for %s", async (_, over) => {
+      const { season } = await two();
+      const call = saveCorrection(correction(season.createdAt, over));
+      expect(await call).toBeNull();
+      expect(await names()).toEqual(UNCHANGED);
+    });
+
+    it("throws for a name another pick of the draft has, changing nothing", async () => {
+      const { season } = await two();
+      const taken = { name: "GAL", normalizedName: "gal" };
+      await expect(
+        saveCorrection(correction(season.createdAt, taken)),
+      ).rejects.toMatchObject({ code: "P2002" });
+      expect(await names()).toEqual(UNCHANGED);
     });
   });
 
