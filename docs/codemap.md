@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-25 by Artificer (draft-undo).
+> of truth. Updated 2026-12-25 by Artificer (draft-board).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -17,9 +17,9 @@
 | `lib/db/` | Database queries | `prisma/`, `lib/config/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
-| `components/auth/` | Views of `/` | `components/art/`, `styles/` |
+| `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
-| `components/draft/` | Draft UI: the order, its start and undo on `/` | `components/art/`, see ¹ |
+| `components/draft/` | Draft UI: the order, start, undo, board | `components/art/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
@@ -38,9 +38,12 @@ Node, so both must stay free of imports. It also starts the built app.
 - `app/authActions.ts` — server actions of sign-in and sign-out
 - `app/draftActions.ts` — server actions that start a draft (`app/startDraft.ts`) and undo one
   (`app/undoDraft.ts`)
-- `app/readDraftState.ts` — the draft as `/` shows it
+- `app/readDraftState.ts` — the draft as `/` shows it, and one year's order for the board
+- `app/readFriend.ts`, `app/unavailableView.tsx` — the access check and the no-database view of
+  both pages
 - `app/icon.svg` — browser-tab icon, linked by Next.js on every page
-- `app/seasons/[year]/draft/page.tsx` (planned) — live draft room
+- `app/seasons/[year]/draft/page.tsx` — a year's draft turn by turn; live with
+  `live-draft-room`
 - `app/seasons/[year]/page.tsx` (planned) — the four lists, with captain choice
 - `app/api/seasons/` (planned) — read a draft's state, pick, set a captain
 - `app/api/picks/[id]/route.ts` (planned) — correct a pick's spelling

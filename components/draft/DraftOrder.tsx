@@ -1,7 +1,9 @@
-import { FriendAvatar } from "@/components/art/FriendAvatar";
+import { Icon } from "@/components/art/Icon";
+import Link from "next/link";
 import type { OrderPlayer } from "@/lib/draft/draftState";
 import { messages } from "@/lib/messages/messages";
 import styles from "./draft.module.css";
+import { PlayerIdentity } from "./PlayerIdentity";
 import { ORDER_TITLE_ID } from "./titleIds";
 
 type Props = { year: number; players: OrderPlayer[] };
@@ -16,15 +18,19 @@ export function DraftOrder({ year, players }: Props) {
       <ol className={styles.order}>
         {players.map((player) => (
           <li key={player.position}>
-            <FriendAvatar
-              listPosition={player.listPosition}
-              name={player.name}
-              photoUrl={player.imageUrl}
-            />
-            <span>{player.name || messages.draft.nameless}</span>
+            <PlayerIdentity player={player} />
           </li>
         ))}
       </ol>
+      {/* Not prefetched: the board is read when it is opened, never before. */}
+      <Link
+        href={`/seasons/${year}/draft`}
+        prefetch={false}
+        className={styles.button}
+      >
+        <Icon name="board" />
+        {messages.draft.openBoard(year)}
+      </Link>
     </section>
   );
 }
