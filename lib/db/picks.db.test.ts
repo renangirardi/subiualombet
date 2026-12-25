@@ -8,7 +8,7 @@ import { getDb } from "./getDb";
 import { saveCorrection, savePick } from "./picks";
 import { deleteSeason, findSeasons } from "./seasons";
 
-/** The two statements a developer runs, in the order of the guide. */
+/** The DELETEs among the statements a developer runs, in the guide's order. */
 function guideDeletes(): string[] {
   const guide = readFileSync("docs/setup-guide.md", "utf8");
   return [...guide.matchAll(/DELETE FROM (?:picks|seasons)\b[^;]*;/g)].map(
