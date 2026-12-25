@@ -1,4 +1,4 @@
-// Criterion 6 of docs/features/captain-choice.md across years: what one year's
+// Beyond the criteria of docs/features/captain-choice.md: what one year's
 // captains' page was telling or asking does not follow to another year's.
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
