@@ -250,7 +250,8 @@ keeps its props and still draws without the live part around it. The closest:
   `failed`, as today.
 - **A friend removed from `ALLOWED_EMAILS`**: sent to `/` at the next request, losing typed text.
 - **Picks deleted by hand** (setup guide): an update shows fewer picks. Only the table of "Which
-  state wins" prefers more.
+  state wins" prefers more. A correction of a pick that left closes for good, with no message; focus
+  goes as under "Focus".
 - **The browser's back button** may show an old page, corrected by its first request.
 - **A new version of the app is published**: an old page that cannot read the answers shows the
   disconnected notice, which suggests a reload. A rollback that removes the route does the same.

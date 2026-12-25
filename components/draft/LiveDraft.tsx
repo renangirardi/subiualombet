@@ -31,11 +31,12 @@ export function LiveDraft({ year, page, ...actions }: Props) {
     ...actions,
   });
   const startedAt = board?.startedAt ?? null;
-  const turn = board ? `${board.startedAt} ${board.picks.length}` : "none";
+  const picked = board?.picks.length ?? 0;
+  const turn = board ? `${board.startedAt} ${picked}` : "none";
 
   return (
     // Around the board, so that they outlive one that an undo removed.
-    <CorrectionProvider action={correct} shown={{ startedAt, turn }}>
+    <CorrectionProvider action={correct} shown={{ startedAt, picked }}>
       <PickProvider action={pick} turn={turn}>
         <LiveNotice notice={notice} onResume={live.resume} />
         {board ? <DraftBoard {...board} /> : <NoDraft year={year} />}
