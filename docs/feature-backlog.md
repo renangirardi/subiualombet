@@ -34,9 +34,12 @@ Each entry: one to two sentences, tagged with a status.
   draw can no longer be undone.
 - **pick-correction** (`done`): The author of a pick can fix its spelling after it is saved, but
   nobody else can. A correction that matches another pick is refused.
-- **live-draft-room** (`planned`): Everyone follows the draft at the same time, with picks and
-  turns showing up on all screens without a reload. This is the event the friends join on Discord
-  (open correction dialogs: see "Out of scope" in `docs/features/pick-correction.md`).
+- **live-draft-room** (`in-progress`): On the draft page, picks, turns, corrections, undos and new
+  draws show up on all screens without a reload, disturbing nothing a friend has in hand. This is
+  the event the friends join on Discord.
+- **live-home** (`planned`): `/` shows friends signing in, the order appearing or going, and the end
+  of the undo, without a reload. It reuses the polling of `live-draft-room`; see "Out of scope" in
+  `docs/features/live-draft-room.md`.
 - **captain-choice** (`planned`): After the draft, each friend names one of their five picks as
   captain, which is worth double. The choice is confirmed first and cannot be changed.
 - **season-lists** (`planned`): A page shows all four lists side by side with captains marked,
