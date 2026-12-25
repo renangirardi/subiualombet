@@ -1,7 +1,7 @@
 // The stored records of docs/features/draft-order.md: their ranges, their
 // uniqueness, the deletion policy and the one-transaction save.
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   addFriends,
   addSeason,
@@ -10,7 +10,12 @@ import {
 } from "@/testing/draft.harness";
 import { testDatabaseUrl, useTestDatabase } from "@/testing/useTestDatabase";
 import { getDb } from "./getDb";
-import { createSeason, findFriends, findSeasons } from "./seasons";
+import {
+  createSeason,
+  deleteSeason,
+  findFriends,
+  findSeasons,
+} from "./seasons";
 
 const UNKNOWN = "00000000-0000-4000-8000-000000000000";
 const NOTHING = { seasons: 0, players: 0 };
@@ -224,4 +229,86 @@ describe.skipIf(!testDatabaseUrl)("draft-order: stored seasons", () => {
     await getDb().$executeRawUnsafe(guideDelete());
     expect(await stored()).toEqual({ seasons: left, players: left * 4 });
   });
+});
+
+describe.skipIf(!testDatabaseUrl)("draft-undo: deleting a season", () => {
+  useTestDatabase();
+
+  const sql = (text: string) => getDb().$executeRawUnsafe(text);
+  afterEach(async () => {
+    await sql("DROP TRIGGER IF EXISTS blocked ON seasons");
+    await sql("DROP TRIGGER IF EXISTS blocked ON season_players");
+    await sql("DROP FUNCTION IF EXISTS blocked()");
+  });
+
+  const later = (moment: Date) => new Date(moment.getTime() + 1);
+
+  async function twoYears() {
+    const ids = await addFriends();
+    const first = await addSeason(2026, ids);
+    const second = await addSeason(2027, ids);
+    return { ids, first, second };
+  }
+
+  it("criterion 2: deletes that season and its four players only", async () => {
+    const { first, second } = await twoYears();
+    expect(await deleteSeason(2026, first.createdAt)).toBe(first.id);
+    expect(await stored()).toEqual({ seasons: 1, players: 4 });
+    expect((await getDb().season.findMany()).map((s) => s.id)).toEqual([
+      second.id,
+    ]);
+    expect(await getDb().user.count()).toBe(4);
+  });
+
+  it.each([
+    ["another moment, a millisecond later", 2026],
+    ["a year with no draft", 2028],
+  ])("answers null and deletes nothing for %s", async (_, year) => {
+    const { first } = await twoYears();
+    const moment = year === 2026 ? later(first.createdAt) : first.createdAt;
+    expect(await deleteSeason(year, moment)).toBeNull();
+    expect(await stored()).toEqual({ seasons: 2, players: 8 });
+  });
+
+  it("criterion 3: spares the newer draft that commits while this deletion waits on the old one", async () => {
+    const ids = await addFriends();
+    const old = await addSeason(2026, ids);
+    const { deletion, newId } = await getDb().$transaction(async (tx) => {
+      await tx.season.delete({ where: { id: old.id } });
+      const { id } = await tx.season.create({
+        data: {
+          year: 2026,
+          startedByUserId: ids[1],
+          createdAt: later(old.createdAt),
+        },
+      });
+      const call = deleteSeason(2026, old.createdAt);
+      await expect
+        .poll(async () => {
+          const rows = await getDb().$queryRaw<unknown[]>`
+            SELECT 1 FROM pg_stat_activity
+            WHERE datname = current_database() AND wait_event_type = 'Lock'`;
+          return rows.length;
+        })
+        .toBeGreaterThan(0);
+      return { deletion: call, newId: id };
+    });
+    expect(await deletion).toBeNull();
+    expect((await getDb().season.findMany()).map((s) => s.id)).toEqual([newId]);
+  });
+
+  // A trigger stands in for a later record, such as a pick, that blocks.
+  it.each(["seasons", "season_players"])(
+    "criterion 5: throws and keeps the whole draft when the database refuses to delete from %s",
+    async (table) => {
+      const ids = await addFriends();
+      const { createdAt } = await addSeason(2026, ids);
+      await sql(`CREATE FUNCTION blocked() RETURNS trigger LANGUAGE plpgsql
+        AS $$ BEGIN RAISE EXCEPTION 'blocked'; END $$`);
+      await sql(`CREATE TRIGGER blocked BEFORE DELETE ON ${table}
+        FOR EACH ROW EXECUTE FUNCTION blocked()`);
+      await expect(deleteSeason(2026, createdAt)).rejects.toThrow();
+      expect(await stored()).toEqual({ seasons: 1, players: 4 });
+    },
+  );
 });
