@@ -135,6 +135,13 @@ friends and a local database. Not repeated on the built app.
 | After a start, focus moves to the order's heading, or back to the start button if one remains | Pass |
 | JavaScript off: the names and the order are in the page | Pass |
 | No email or record id in the HTML, the page's data or the answer to a start | Pass |
+| axe in Chromium at 320 px on the five views; nothing scrolls sideways | No violations |
+| Answer delayed, confirmation closed by a third Escape: focus on the start button, unavailable | Pass |
+| Then Enter on it sends nothing; when the order arrives, focus moves to its heading | Pass |
+| No answer: "Voltar" does nothing at about 9.3 s and works at about 10.5 s | Pass |
+| Answer after "Voltar" was released: focus moves to the order's heading | Pass |
+| Connection lost after that: failure message, and the start button works again | Pass |
 
-Not checked: the built app, axe on these views, Safari, Firefox, a real phone, a screen reader,
+Note: axe could not decide the contrast of some text; the stylesheet tests cover those pairs.
+Not checked: the built app, Safari, Firefox, a real phone, a screen reader,
 forced colors, 180 px wide and text-only enlargement.

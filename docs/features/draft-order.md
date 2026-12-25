@@ -93,7 +93,8 @@ The start button and "Confirmar sorteio" get one new icon, dice, named `draw` in
 
 **Setup guide**: "Play the four friends on your computer" gains the steps to repeat a test draft. In
 Neon, with the `dev` branch selected and checked, list the seasons, then delete the one of that
-year. It warns that the same command on production erases the real draft.
+year. The command deletes only a season started by a made-up `@example.com` friend, so it spares the
+real draft if run on production. The guide warns never to remove that condition.
 
 ## Out of scope
 - `draft-board`: the draft page, the five rounds, the reversed order, and any mention of them.

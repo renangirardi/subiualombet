@@ -302,7 +302,8 @@ not yet: the draw needs their records.
    ```
 
    It deletes only a season that a made-up friend started. If it reports no row deleted, check the
-   branch and the year.
+   branch and the year. A season you started in `dev` with a real Google account is spared too: these
+   steps cannot delete it.
 
 5. Reload <http://localhost:3000>.
 
