@@ -38,10 +38,13 @@ without one looks exactly as it does today.
 plus `id` and timestamps. These rules belong to the record, so they also bind `pick-correction`:
 - `number` is 1 to 20. Unique: (`season_id`, `number`) and (`season_id`, `normalized_name`).
 - `name` is the typed text in Unicode NFC, with each run of white space made one space, control and
-  invisible format characters removed, and no space at either end. It then has 1 to 80 characters
-  (Unicode code points) and at least one letter or number, of any alphabet.
-- `normalized_name` is `name` in lower case without accents. It only finds duplicates and never
-  leaves the server. "Pelé", "PELE" and "  pelé " are the same; "P. Silva" and "P Silva" are not.
+  invisible characters removed (Unicode's format and default-ignorable ones), and no space at either
+  end. It then has 1 to 80 characters (Unicode code points) and at least one letter or number, of
+  any alphabet.
+- `normalized_name` is `name` in lower case, without accents, with every apostrophe or single quote
+  made `'` and every hyphen or dash made `-`. It only finds duplicates and never leaves the server.
+  "Pelé", "PELE" and "  pelé " are the same, and so are "O’Neil" and "O'Neil"; "P. Silva" and
+  "P Silva" are not, nor are "Łukasz" and "Lukasz".
 - The ranges of `number` and of the length of `name` are also database checks.
 - **Deletion**: the app never deletes a pick or changes its number or owner. A pick blocks the
   deletion of its season and of its player: restrict, never cascade.
@@ -250,7 +253,10 @@ Every other assertion holds unedited. The closest:
 3. **Picking happens on the draft page**, above the rounds. Set aside: on `/`.
 4. **Names have 1 to 80 characters and a letter or number**, and are cleaned as in "The record", a
    little narrower than the architecture's "stored as typed". Set aside: storing the exact text.
-5. **Same name**: case, accents and extra spaces are ignored. Set aside: punctuation too.
+5. **Same name**: case, accents and extra spaces are ignored. Set aside: punctuation too. Changed
+   with the developer's approval at the Warden Checkpoint, 2026-12-25: the kind of apostrophe or
+   hyphen is ignored too, since a phone and a computer type different ones. "The record" also
+   removes invisible letters, so that no name looks empty.
 6. **A duplicate is found on confirming.** Set aside: a warning before the confirmation as well.
 7. **Any unfinished stored draft accepts picks.** Set aside: only the current and next years.
 8. **The others reload to see a pick** until `live-draft-room`. Set aside: a refresh button.
