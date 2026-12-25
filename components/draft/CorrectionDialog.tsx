@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { Icon } from "@/components/art/Icon";
 import { messages } from "@/lib/messages/messages";
 import { ConfirmButtons } from "./ConfirmButtons";
@@ -10,6 +10,7 @@ import { useCorrectionControls } from "./CorrectionProvider";
 import styles from "./draft.module.css";
 import own from "./pick.module.css";
 import { CORRECTION_FIELD_ID, CORRECTION_SAVE_ID } from "./titleIds";
+import { useFollowedText } from "./useFollowedText";
 import { useModal } from "./useModal";
 
 const MESSAGE_ID = "draft-correction-message";
@@ -18,7 +19,7 @@ const ABOUT_TEXT = ["no_letter", "too_long", "name_taken"];
 
 /** The field, what is wrong and the buttons. It starts with the saved name. */
 function CorrectionForm({ saved, held, safe }: FormProps) {
-  const [typed, setTyped] = useState(saved);
+  const [typed, setTyped] = useFollowedText(saved);
   const { problem, pending, save, back } = useCorrectionControls();
   const wrong = problem !== null && ABOUT_TEXT.includes(problem);
   const text = messages.correction;

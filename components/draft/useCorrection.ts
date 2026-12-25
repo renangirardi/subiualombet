@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, useTransition } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 import type { CorrectionResult, DraftId } from "@/lib/draft/draftState";
 import { cleanPickName } from "@/lib/draft/pickName";
 import {
@@ -7,9 +13,15 @@ import {
   correctButtonId,
   TURN_LINE_ID,
 } from "./titleIds";
-import { focusHeading } from "./focusHeading";
+import { focusTurnLine } from "./focusHeading";
+import { useMessageLife } from "./useMessageLife";
 
-type Action = (formData: FormData) => Promise<CorrectionResult>;
+/**
+ * `outdated`: the saved name changed while the call was on its way, so that is
+ * what a refusal says.
+ */
+export type CorrectionAnswer = CorrectionResult & { outdated?: boolean };
+type Action = (formData: FormData) => Promise<CorrectionAnswer>;
 type Answered = NonNullable<CorrectionResult["problem"]>;
 
 /** The pick being corrected. */
@@ -18,7 +30,9 @@ export type CorrectionProblem = Answered | "no_letter" | "too_long";
 /** What to tell outside the dialog, once it has closed. */
 export type CorrectionNotice = CorrectionTarget & { problem: Answered };
 
-type Focus = { id: string; onlyIfLost?: boolean };
+type Focus = { id: string; onlyIfLost?: boolean; preventScroll?: boolean };
+/** What the page shows, on one that changes by itself. */
+export type LiveDraftShown = { startedAt: string | null; turn: string };
 
 function send(
   { year, startedAt, number }: CorrectionTarget,
@@ -33,7 +47,7 @@ function send(
   data.set("current", current);
   data.set("name", name);
   // A call that never reaches the server is a failed correction too.
-  return action(data).catch(() => ({ problem: "failed" as const }));
+  return action(data).catch((): CorrectionAnswer => ({ problem: "failed" }));
 }
 
 /** Moves focus once the render that asked for it is on the page. */
@@ -42,9 +56,11 @@ function useFocusRequest() {
   useEffect(() => {
     if (!request) return;
     if (request.onlyIfLost && document.activeElement !== document.body) return;
+    const options = { preventScroll: request.preventScroll };
     const target = document.getElementById(request.id);
-    if (target) target.focus();
-    else if (request.id === TURN_LINE_ID) focusHeading();
+    // A button that left the page gives way to the turn line.
+    if (target) target.focus(options);
+    else focusTurnLine(options);
   }, [request]);
   return setRequest;
 }
@@ -57,6 +73,8 @@ function useCorrectionState() {
   const focus = useFocusRequest();
   // Read by the answer, which may arrive after the dialog has closed.
   const open = useRef(false);
+  // A draft that left the page with its dialog open: all is said about it.
+  const gone = useRef<string | null>(null);
 
   function show(target: CorrectionTarget) {
     open.current = true;
@@ -71,18 +89,20 @@ function useCorrectionState() {
     setProblem(null);
   }
 
-  function settle(target: CorrectionTarget, answer: CorrectionResult) {
+  function settle(target: CorrectionTarget, answer: CorrectionAnswer) {
+    if (gone.current === target.startedAt) return;
     const late = !open.current;
     const result = answer.problem;
+    const said = result && answer.outdated ? "changed" : result;
     const stays =
       result === "name_taken" || result === "changed" || result === "failed";
     if (stays && !late) {
-      setProblem(result);
+      setProblem(said);
       const id = result === "failed" ? CORRECTION_SAVE_ID : CORRECTION_FIELD_ID;
       return focus({ id });
     }
     hide();
-    if (result) setNotice({ ...target, problem: result });
+    if (said) setNotice({ ...target, problem: said });
     const id =
       result === "undone" ? TURN_LINE_ID : correctButtonId(target.number);
     focus({ id, onlyIfLost: late });
@@ -96,7 +116,16 @@ function useCorrectionState() {
     focus({ id: correctButtonId(editing.number) });
   }
 
-  return { editing, problem, setProblem, notice, show, settle, back };
+  /** The draft of the open dialog is gone: as the answer `undone`. */
+  function vanish(target: CorrectionTarget) {
+    gone.current = target.startedAt;
+    hide();
+    setNotice({ ...target, problem: "undone" });
+    focus({ id: TURN_LINE_ID, preventScroll: true });
+  }
+
+  const state = { editing, problem, setProblem, notice, setNotice };
+  return { ...state, show, settle, back, vanish };
 }
 
 /**
@@ -104,9 +133,9 @@ function useCorrectionState() {
  * may be closed with the call still on its way: `pending` then stays true and
  * nothing else is opened or sent.
  */
-export function useCorrection(action: Action) {
+export function useCorrection(action: Action, shown?: LiveDraftShown) {
   const state = useCorrectionState();
-  const { editing, setProblem, show, settle, back } = state;
+  const { editing, setProblem, show, settle, back, vanish } = state;
   const [pending, startTransition] = useTransition();
 
   function open(target: CorrectionTarget) {
@@ -127,6 +156,17 @@ export function useCorrection(action: Action) {
     });
   }
 
-  const { problem, notice } = state;
-  return { editing, problem, notice, pending, open, save, back };
+  const startedAt = shown?.startedAt;
+  useLayoutEffect(() => {
+    if (startedAt === undefined || !editing) return;
+    if (editing.startedAt !== startedAt) vanish(editing);
+  });
+
+  const { problem, notice, setNotice } = state;
+  // A late message below a corrected name stays; `undone` goes with the turn.
+  useMessageLife(notice?.problem === "undone", shown?.turn, () =>
+    setNotice(null),
+  );
+
+  return { editing, problem, setProblem, notice, pending, open, save, back };
 }

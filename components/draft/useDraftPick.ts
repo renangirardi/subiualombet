@@ -1,9 +1,10 @@
 import { useCallback, useState } from "react";
 import type { PickResult } from "@/lib/draft/draftState";
 import { cleanPickName } from "@/lib/draft/pickName";
-import { focusHeading } from "./focusHeading";
-import { PICK_FIELD_ID, TURN_LINE_ID } from "./titleIds";
+import { focusTurnLine } from "./focusHeading";
+import { PICK_FIELD_ID } from "./titleIds";
 import { useConfirmedAction } from "./useConfirmedAction";
+import { useMessageLife } from "./useMessageLife";
 
 type Action = (formData: FormData) => Promise<PickResult>;
 
@@ -30,9 +31,10 @@ function send({ year, startedAt, number, name }: PickTarget, action: Action) {
 
 /**
  * A pick, confirmed first. `confirming` is the pick asked about, and `problem`
- * what to tell, or null.
+ * what to tell, or null. Where the page changes by itself, `turn` names the
+ * draft and turn shown: a message goes when it changes.
  */
-export function useDraftPick(action: Action) {
+export function useDraftPick(action: Action, turn?: string) {
   const [answer, setAnswer] = useState<PickResult | null>(null);
   const [invalid, setInvalid] = useState<PickProblem | null>(null);
 
@@ -40,13 +42,15 @@ export function useDraftPick(action: Action) {
   const focusOutcome = useCallback(
     (button: HTMLButtonElement | null) => {
       const problem = answer?.problem;
-      if (!answer || problem === "failed") return button?.focus();
-      if (problem === "name_taken") {
-        return document.getElementById(PICK_FIELD_ID)?.focus();
-      }
-      const turnLine = document.getElementById(TURN_LINE_ID);
-      if (turnLine) turnLine.focus();
-      else focusHeading();
+      // A button or field that left the page gives way to the turn line.
+      const target =
+        !answer || problem === "failed"
+          ? button
+          : problem === "name_taken"
+            ? document.getElementById(PICK_FIELD_ID)
+            : null;
+      if (target) target.focus();
+      else focusTurnLine();
     },
     [answer],
   );
@@ -67,5 +71,11 @@ export function useDraftPick(action: Action) {
     else call.ask({ ...turn, name: cleaned.name });
   }
 
-  return { ...call, choose, problem: invalid ?? answer?.problem ?? null };
+  const problem = invalid ?? answer?.problem ?? null;
+  useMessageLife(problem !== null, turn, () => {
+    setAnswer(null);
+    setInvalid(null);
+  });
+
+  return { ...call, choose, problem };
 }

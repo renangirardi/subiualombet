@@ -1,8 +1,11 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { CorrectionResult } from "@/lib/draft/draftState";
-import { useCorrection } from "./useCorrection";
+import {
+  useCorrection,
+  type CorrectionAnswer,
+  type LiveDraftShown,
+} from "./useCorrection";
 
 type CorrectionControls = ReturnType<typeof useCorrection>;
 
@@ -10,6 +13,7 @@ type CorrectionControls = ReturnType<typeof useCorrection>;
 const CorrectionContext = createContext<CorrectionControls>({
   editing: null,
   problem: null,
+  setProblem: () => {},
   notice: null,
   pending: false,
   open: () => {},
@@ -20,7 +24,9 @@ const CorrectionContext = createContext<CorrectionControls>({
 export const useCorrectionControls = () => useContext(CorrectionContext);
 
 type Props = {
-  action: (formData: FormData) => Promise<CorrectionResult>;
+  action: (formData: FormData) => Promise<CorrectionAnswer>;
+  /** What the page shows, on one that changes by itself. */
+  shown?: LiveDraftShown;
   children: ReactNode;
 };
 
@@ -28,7 +34,7 @@ type Props = {
  * The corrections on a draft's page. It goes around the board, so that what is
  * left to say outlives a board that an undo removed.
  */
-export function CorrectionProvider({ action, children }: Props) {
-  const correction = useCorrection(action);
+export function CorrectionProvider({ action, shown, children }: Props) {
+  const correction = useCorrection(action, shown);
   return <CorrectionContext value={correction}>{children}</CorrectionContext>;
 }
