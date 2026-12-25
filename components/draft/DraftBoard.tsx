@@ -2,6 +2,8 @@ import type { OrderPlayer } from "@/lib/draft/draftState";
 import { draftRounds, nextTurn } from "@/lib/draft/turnPosition";
 import { messages } from "@/lib/messages/messages";
 import { BackLink } from "./BackLink";
+import { CorrectionDialog } from "./CorrectionDialog";
+import { CorrectionMessage } from "./CorrectionMessage";
 import styles from "./draft.module.css";
 import { DraftRound } from "./DraftRound";
 import { PickField } from "./PickField";
@@ -16,10 +18,14 @@ type Props = {
   picks: string[];
   /** Whether the friend looking is the one to pick. */
   onTurn: boolean;
+  /** The place of the friend looking, or none for who is not a player. */
+  ownPosition?: number | null;
 };
 
 /** A year's draft turn by turn, with the field of the friend on turn. */
-export function DraftBoard({ year, startedAt, players, picks, onTurn }: Props) {
+export function DraftBoard(props: Props) {
+  const { year, startedAt, players, picks, onTurn } = props;
+  const { ownPosition = null } = props;
   const turn = nextTurn(picks.length);
   const field = onTurn && turn !== null;
   return (
@@ -27,6 +33,7 @@ export function DraftBoard({ year, startedAt, players, picks, onTurn }: Props) {
       <h1>{messages.board.heading(year)}</h1>
       <div className={styles.part}>
         <TurnLine players={players} picked={picks.length} onTurn={onTurn} />
+        <CorrectionMessage startedAt={startedAt} />
         {!field && <PickMessage />}
         {turn && <p>{messages.board.snake}</p>}
         {field && (
@@ -44,12 +51,15 @@ export function DraftBoard({ year, startedAt, players, picks, onTurn }: Props) {
         {draftRounds().map((round) => (
           <DraftRound
             key={round.number}
+            draft={{ year, startedAt }}
+            ownPosition={ownPosition}
             round={round}
             players={players}
             picks={picks}
           />
         ))}
       </div>
+      <CorrectionDialog startedAt={startedAt} picks={picks} />
     </>
   );
 }

@@ -2,11 +2,11 @@ import { useEffect, useRef } from "react";
 
 /**
  * Opens a native dialog as a modal while its component is mounted, with focus
- * on the button of the safe action.
+ * on `safe`: the button of the safe action, or a field to fill.
  */
-export function useModal() {
+export function useModal<Safe extends HTMLElement = HTMLButtonElement>() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const safe = useRef<HTMLButtonElement>(null);
+  const safe = useRef<Safe>(null);
 
   useEffect(() => {
     const box = dialog.current!;

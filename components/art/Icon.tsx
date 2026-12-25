@@ -4,6 +4,7 @@ import {
   Dices,
   ListOrdered,
   LogOut,
+  Pencil,
   Undo2,
 } from "lucide-react";
 import { sizing } from "@/styles/tokens";
@@ -13,6 +14,7 @@ import styles from "./Icon.module.css";
 const ICONS = {
   back: ArrowLeft,
   board: ListOrdered,
+  correct: Pencil,
   draw: Dices,
   pick: Check,
   signOut: LogOut,

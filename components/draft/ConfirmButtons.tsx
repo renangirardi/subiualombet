@@ -9,24 +9,27 @@ type Props = {
   pending: boolean;
   /** Closes the way back. */
   held: boolean;
-  /** The button of the safe action, which takes the focus. */
-  safe: RefObject<HTMLButtonElement | null>;
-  onConfirm: () => void;
+  /** The button of the safe action, when it takes the focus. */
+  safe?: RefObject<HTMLButtonElement | null>;
+  confirmId?: string;
+  /** Without it, confirming submits the form around the buttons. */
+  onConfirm?: () => void;
   onBack: () => void;
 };
 
 /** Confirm, or go back. */
 export function ConfirmButtons(props: Props) {
   const { confirmLabel, icon, pending, held, onConfirm, onBack } = props;
-  const { safe } = props;
+  const { safe, confirmId } = props;
   return (
     <div className={styles.actions}>
       <button
-        type="button"
+        id={confirmId}
+        type={onConfirm ? "button" : "submit"}
         className={styles.button}
         aria-disabled={pending}
         onClick={() => {
-          if (!pending) onConfirm();
+          if (!pending) onConfirm?.();
         }}
       >
         {icon}

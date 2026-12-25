@@ -46,11 +46,12 @@ function logReadFailure(error: unknown) {
 function toBoard(season: Season, listed: readonly string[], email: string) {
   const { year, startedAt, players } = toOrder(season, listed);
   const turn = nextTurn(season.picks.length);
-  const onTurn = season.players.some(
-    ({ position, user }) => position === turn?.position && user.email === email,
-  );
+  // Null for a friend who is not one of this draft's players.
+  const ownPosition =
+    season.players.find(({ user }) => user.email === email)?.position ?? null;
+  const onTurn = turn !== null && turn.position === ownPosition;
   const picks = season.picks.map((pick) => pick.name);
-  return { year, startedAt, players, picks, onTurn };
+  return { year, startedAt, players, picks, onTurn, ownPosition };
 }
 
 /**
