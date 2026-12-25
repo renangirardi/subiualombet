@@ -32,6 +32,18 @@
 ² `checkPublishedApp.mjs` loads `lib/auth/testCookie.ts` and `lib/messages/messages.ts` with plain
 Node, so both must stay free of imports. It also starts the built app.
 
+## Features
+In `components/draft/`, the files to open first.
+- `draft-order` — `components/draft/DraftSection.tsx`, `components/draft/DraftOrder.tsx`,
+  `components/draft/StartDraft.tsx`, `components/draft/useDraftStart.ts`
+- `draft-undo` — `components/draft/UndoDraft.tsx`, `components/draft/useDraftUndo.ts`
+- `draft-board` — `components/draft/DraftBoard.tsx`, `components/draft/DraftRound.tsx`,
+  `components/draft/NoDraft.tsx`
+- `draft-picks` — `components/draft/PickProvider.tsx`, `components/draft/useDraftPick.ts`,
+  `components/draft/PickField.tsx`, `components/draft/TurnLine.tsx`
+- (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
+  `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
+
 ## Entry points
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
 - `app/page.tsx` — sign-in page, and the landing page of signed-in friends
