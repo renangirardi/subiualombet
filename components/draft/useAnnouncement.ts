@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { Notice } from "@/hooks/seasonPoller";
 import { describeChange, type TurnNews } from "@/lib/draft/describeChange";
+import { describeHomeChange } from "@/lib/draft/describeHomeChange";
+import type { DraftState } from "@/lib/draft/draftState";
 import type { Shown } from "@/lib/draft/liveBoard";
 import { messages } from "@/lib/messages/messages";
 
@@ -36,29 +38,82 @@ function noticeNews(before: Notice, now: Notice) {
   return before === "disconnected" ? text.reconnected : null;
 }
 
-type Page = { board: Shown; notice: Notice };
-
 /**
  * What to read out: the difference between what was last said and the page as
  * it is. While `held`, by a dialog that makes the page inert, nothing is said.
- * `count` tells one announcement from an equal one before it.
+ * `answers` counts the answered calls of one's own: what is on screen then is
+ * not told. `count` tells one announcement from an equal one before it.
  */
-export function useAnnouncement(page: Page, held: boolean, ownSave: OwnSave) {
-  const [said, setSaid] = useState({ ...page, message: "", count: 0 });
-  const { board, notice } = page;
-  if (!held && (said.board !== board || said.notice !== notice)) {
+function useSaid<Value>(
+  page: { value: Value; notice: Notice },
+  held: boolean,
+  describe: (before: Value, now: Value) => string | null,
+  answers = 0,
+) {
+  const [said, setSaid] = useState({
+    ...page,
+    answers,
+    message: "",
+    count: 0,
+  });
+  const { value, notice } = page;
+  const answered = said.answers !== answers;
+  const changed = said.value !== value || said.notice !== notice;
+  if (answered && held) setSaid({ ...said, value, answers });
+  else if (!held && (answered || changed)) {
     const news = [
       noticeNews(said.notice, notice),
-      changeText(said.board, board, ownSave),
+      answered ? null : describe(said.value, value),
     ].filter((part) => part !== null);
     // A notice that goes without news leaves nothing to read.
     const cleared = said.notice !== notice ? "" : said.message;
     setSaid({
-      board,
+      value,
       notice,
+      answers,
       message: news.length > 0 ? news.join(" ") : cleared,
       count: said.count + (news.length > 0 ? 1 : 0),
     });
   }
   return said;
+}
+
+/** What a year's draft page reads out. */
+export function useAnnouncement(
+  page: { board: Shown; notice: Notice },
+  held: boolean,
+  ownSave: OwnSave,
+) {
+  const { board: value, notice } = page;
+  return useSaid({ value, notice }, held, (before, now) =>
+    changeText(before, now, ownSave),
+  );
+}
+
+function homeChangeText(before: DraftState, now: DraftState) {
+  const change = describeHomeChange(before, now);
+  if (!change) return null;
+  const { draft } = messages;
+  switch (change.kind) {
+    case "picked":
+      return draft.undoPicked;
+    case "ready":
+      return draft.ready;
+    case "missing":
+      return draft.missing(change.missing);
+    case "joined":
+      return `${text.joined(change.count)} ${draft.missing(change.missing)}`;
+    default:
+      return text[change.kind](change.year);
+  }
+}
+
+/** What `/` reads out. */
+export function useHomeAnnouncement(
+  page: { state: DraftState; notice: Notice },
+  held: boolean,
+  answers: number,
+) {
+  const { state: value, notice } = page;
+  return useSaid({ value, notice }, held, homeChangeText, answers);
 }

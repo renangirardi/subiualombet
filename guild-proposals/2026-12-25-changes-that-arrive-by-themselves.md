@@ -6,7 +6,8 @@ open. No rule covered what an update may touch, or how it is announced.
 **Proposed rule**: content that changes without a user action never discards typed text, closes
 a dialog or scrolls; moves focus only if the focused element left the page; and is announced
 through one status region, after any open modal dialog closes.
-**Evidence**: subiualombet, 2026-12-25.
+**Evidence**: subiualombet, 2026-12-25; again in `live-home`, where an update would have removed an
+open confirmation together with its section.
 **Generalization test**: any page with live data has the same text, dialog, focus, scroll and
 screen-reader hazards, whatever brings the data.
 **Status**: open

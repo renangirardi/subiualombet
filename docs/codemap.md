@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-25 by Artificer (live-draft-room).
+> of truth. Updated 2026-12-25 by Artificer (live-home).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,7 +16,7 @@
 | `lib/friends/` | Friends' initials, from their names | — |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
-| `hooks/` | Live season state by polling | `lib/contracts/`, `lib/draft/` |
+| `hooks/` | Live season and `/` state by polling | `lib/contracts/`, `lib/draft/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
 | `components/draft/` | Draft UI: order to the live board | `components/art/`, `hooks/`, see ¹ |
@@ -49,6 +49,9 @@ In `components/draft/`, the files to open first.
 - `live-draft-room` — `components/draft/LiveDraft.tsx`, `hooks/useLiveSeason.ts`,
   `hooks/seasonPoller.ts`, `lib/draft/liveBoard.ts`, `components/draft/useLiveActions.ts`,
   `components/draft/Announcer.tsx`, `components/draft/LiveNotice.tsx`
+- `live-home` — `components/draft/LiveHome.tsx`, `hooks/useLiveHome.ts`,
+  `hooks/useLivePolled.ts`, `hooks/poller.ts`, `lib/draft/liveHome.ts`,
+  `components/draft/useHomeActions.ts`, `components/draft/HomeAnnouncer.tsx`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
 
@@ -66,6 +69,7 @@ In `components/draft/`, the files to open first.
   picks; it follows the draft by itself
 - `app/seasons/[year]/page.tsx` (planned) — the four lists, with captain choice
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
+- `app/api/home/route.ts` — the draft as `/` shows it, asked every 2 seconds
 - `app/api/seasons/[year]/captain` (planned) — set a captain
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
 - `app/api/health/route.ts` — health check
