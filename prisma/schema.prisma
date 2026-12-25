@@ -73,7 +73,7 @@ model Pick {
   seasonPlayerId String   @map("season_player_id") @db.Uuid
   /// The turn across the whole draft, from 1 to 20.
   number         Int
-  /// As cleaned by lib/draft/cleanPickName.
+  /// As cleaned by cleanPickName, in lib/draft/pickName.ts.
   name           String
   /// Only finds duplicates, and never leaves the server.
   normalizedName String   @map("normalized_name")
