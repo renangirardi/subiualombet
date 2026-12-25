@@ -178,7 +178,8 @@ and all hold unedited:
   no longer links to it.
 
 ## Open questions / assumptions
-**Herald's defaults, for the developer to confirm** at this Brief's Checkpoint:
+**Herald's defaults, confirmed as written by the developer on 2026-12-25**, at this Brief's
+Checkpoint:
 1. **Each round is a vertical list**, one turn per line, so the page is long on a phone: 20 lines
    with 64 px pictures. A line has room for a long name and, later, for the famous name picked. Set
    aside: a grid of four columns by five rows, which is much shorter, but leaves some 70 px per
