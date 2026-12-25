@@ -260,8 +260,7 @@ keeps its props and still draws without the live part around it. The closest:
 ## Open questions / assumptions
 **Decided by the developer on 2026-12-25**: the split. `live-draft-room` now, `live-home` `planned`.
 
-**Proposed defaults, awaiting this Brief's Checkpoint.** The developer has been told of 1 and 2, and
-has neither confirmed nor refused them:
+**Herald's defaults, all confirmed by the developer on 2026-12-25**, at this Brief's Checkpoint:
 1. **Asking stops after pick 20.** A later correction reaches other open pages when their tab is
    visible again, or on a reload. Set aside: asking slowly after the end.
 2. **No signal while the tab is hidden**, "É a sua vez!" included; the friends are on Discord. Set
