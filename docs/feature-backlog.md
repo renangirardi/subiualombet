@@ -40,7 +40,7 @@ Each entry: one to two sentences, tagged with a status.
 - **live-home** (`planned`): `/` shows friends signing in, the order appearing or going, and the end
   of the undo, without a reload. It reuses the polling of `live-draft-room`; see "Out of scope" in
   `docs/features/live-draft-room.md`.
-- **captain-choice** (`planned`): After the draft, each friend names one of their five picks as
+- **captain-choice** (`in-progress`): After the draft, each friend names one of their five picks as
   captain, which is worth double. The choice is confirmed first and cannot be changed.
 - **season-lists** (`planned`): A page shows all four lists side by side with captains marked,
   replacing the WhatsApp group description.
