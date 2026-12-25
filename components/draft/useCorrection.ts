@@ -78,6 +78,8 @@ function useCorrectionState() {
 
   function show(target: CorrectionTarget) {
     open.current = true;
+    // No call is on its way here, so no answer about that draft is left.
+    gone.current = null;
     setNotice(null);
     setProblem(null);
     setEditing(target);
