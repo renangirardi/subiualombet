@@ -51,3 +51,13 @@ export type PickResult = {
 export type CorrectionResult = {
   problem: "name_taken" | "changed" | "undone" | "failed" | null;
 };
+
+/** A year's draft as its own page shows it to one friend. */
+export type BoardView = DraftId & {
+  players: OrderPlayer[];
+  /** The saved names, in turn order. */
+  picks: string[];
+  onTurn: boolean;
+  /** Null for who is not one of the four players. */
+  ownPosition: number | null;
+};

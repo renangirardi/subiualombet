@@ -380,6 +380,36 @@
         }
       },
       "note": "Second review clean and approved by the developer, 2026-12-25; its one optional nit (testing/heldRequests.ts returning OLD for a DELETE) was fixed without another review pass, by the developer's choice. For live-draft-room: a saved name that changes under an open correction dialog (Brief, \"Out of scope\"). Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief."
+    },
+    {
+      "slug": "live-draft-room",
+      "brief": "docs/features/live-draft-room.md",
+      "status": "done",
+      "forgedAt": "2026-12-25T16:00:28Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T15:51:23Z",
+        "passing": 1468,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Second review clean of blocking findings and approved by the developer, 2026-12-25; its two optional details (one test, one comment) were done without another review pass, by the developer's choice. Split from live-home, still planned, which reuses hooks/. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": []

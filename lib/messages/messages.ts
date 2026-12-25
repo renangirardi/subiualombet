@@ -7,6 +7,12 @@ const NAME_PROBLEMS = {
   undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
 } as const;
 
+// Said on the screen and read out as one.
+const DISCONNECTED = [
+  "Sem conexão com o draft. Esta página pode estar desatualizada.",
+  "Tentando de novo. Se demorar, recarregue a página.",
+] as const;
+
 export const messages = {
   appName: "subiualombet",
   description: "O bolão anual dos quatro amigos.",
@@ -112,5 +118,20 @@ export const messages = {
         "Este nome já tinha sido corrigido. Confira o nome salvo antes de tentar de novo.",
       failed: "Não foi possível salvar a correção. Tente novamente.",
     },
+  },
+  live: {
+    disconnected: DISCONNECTED,
+    paused:
+      "Esta página parou de se atualizar, porque nada mudou em 30 minutos.",
+    resume: "Voltar a atualizar",
+    reconnected: "Conexão recuperada.",
+    picked: (friend: string, name: string) => `${friend} escolheu ${name}.`,
+    picks: (count: number) => `${count} novas escolhas.`,
+    drawn: (year: number) => `A ordem de ${year} foi sorteada.`,
+    redrawn: (year: number) => `Um novo sorteio de ${year} foi feito.`,
+    undone: (year: number) =>
+      `O sorteio foi desfeito. Não há ordem sorteada para ${year}.`,
+    starts: (friend: string) => `Quem começa: ${friend}.`,
+    turnOf: (friend: string) => `Agora é a vez de: ${friend}.`,
   },
 } as const;

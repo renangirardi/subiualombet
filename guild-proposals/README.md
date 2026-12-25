@@ -69,3 +69,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Data, Security — subiualombet, 2026-12-25
 - [Test a second call](2026-12-25-second-call-on-a-surface-that-stays.md)
   — Testing/QA — subiualombet, 2026-12-25
+- [Changes that arrive by themselves](2026-12-25-changes-that-arrive-by-themselves.md)
+  — UX/Frontend — subiualombet, 2026-12-25

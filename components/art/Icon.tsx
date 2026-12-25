@@ -5,6 +5,7 @@ import {
   ListOrdered,
   LogOut,
   Pencil,
+  RefreshCw,
   Undo2,
 } from "lucide-react";
 import { sizing } from "@/styles/tokens";
@@ -17,6 +18,7 @@ const ICONS = {
   correct: Pencil,
   draw: Dices,
   pick: Check,
+  resume: RefreshCw,
   signOut: LogOut,
   undo: Undo2,
 };

@@ -235,3 +235,32 @@ Not repeated on the built app.
 
 Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
 wide and text-only enlargement.
+
+## Live draft room, by-hand checks (2026-12-25)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/live-draft-room.md`, with
+made-up friends and a local database, one browser context per friend or device, at 360 and 1280 px.
+Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Four browsers, a whole draft of 20 picks: each pick on every screen (slowest 2.3 s) | Pass |
+| A draw, an undo and a new draw show on an open page; focus, if lost, goes to the turn line or heading | Pass |
+| After pick 20, no further request | Pass |
+| Typed text, caret and focus in the pick field, kept when another friend's correction arrives | Pass |
+| Correction dialog: an untouched field follows; other text stays with `changed`, focus unmoved | Pass |
+| A pick made under an open dialog: nothing in the status element, one sentence on closing | Pass |
+| Confirmation stays over a turn taken elsewhere; its message goes at the next turn | Pass |
+| A draft replaced under an open correction dialog: closed, message, focus on the turn line | Pass |
+| A pick saved whose answer is lost: no message, once the page shows it | Pass |
+| Offline: notice after about 6 s; online: it goes, "Conexão recuperada." in the status element | Pass |
+| Hidden tab (simulated): no request in 8 s; visible again: one at once | Pass |
+| Pause (fake clock): no request; Tab and Enter resume, with a focus ring; focus to the turn line | Pass |
+| A scrolled page keeps its position when a pick arrives | Pass |
+| A lost session (cookies cleared): the browser goes to `/` | Pass |
+| Board, both notices and the dialog with `changed`: nothing scrolls sideways | Pass |
+
+Not checked: a screen reader (only the text of the status element was read), so that a pick is
+spoken is still to be heard; axe on these views; the built app; Safari, Firefox, a real phone, a
+real background tab or sleeping computer, a real network drop, forced colors, 180 px wide,
+text-only enlargement, JavaScript off and the browser's back button onto an old board.
