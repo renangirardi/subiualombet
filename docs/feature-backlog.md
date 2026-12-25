@@ -23,7 +23,7 @@ Each entry: one to two sentences, tagged with a status.
   current Google name and photo. The draft needs all four before it can start.
 - **test-sign-in** (`done`): In local development only, the developer can enter as any of
   four made-up friends, to try a whole draft alone. The published app never offers or accepts it.
-- **draft-order** (`in-progress`): Once all four friends have signed in, any of them can start the
+- **draft-order** (`done`): Once all four friends have signed in, any of them can start the
   year's draft from `/`. The app draws one random order, saves it and shows it to all four.
 - **draft-board** (`planned`): A page for the year's draft shows the five rounds, reversed each time
   (snake draft), and whose turn is first. It is linked from `/`.
