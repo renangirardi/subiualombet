@@ -102,7 +102,7 @@ export class SeasonPoller {
     clearTimeout(this.pauseTimer);
     clearTimeout(this.lostTimer);
     this.report();
-    // Only if a page has just asked for one update, which is still owed.
+    // Only if an update that a page asked for is still owed.
     this.send();
   }
 
