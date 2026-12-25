@@ -25,6 +25,7 @@ export async function holdEach(moment: "BEFORE" | "AFTER", event: string) {
   await sql(`CREATE FUNCTION held() RETURNS trigger LANGUAGE plpgsql AS $$
     BEGIN
       PERFORM pg_advisory_xact_lock_shared(${LOCK});
+      IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
       RETURN NEW;
     END $$`);
   await sql(`CREATE TRIGGER held ${moment} ${event}
