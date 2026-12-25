@@ -28,10 +28,10 @@ const turnLine = () => document.getElementById(TURN_LINE_ID);
 const focused = () => document.activeElement;
 
 /** The board of turn 1, which is Caio's, seen by him or by another friend. */
-const board = (onTurn: boolean, picks: string[] = []) => (
+const board = (onTurn: boolean, picks: string[] = [], startedAt = STARTED) => (
   <DraftBoard
     year={2027}
-    startedAt={STARTED}
+    startedAt={startedAt}
     players={PLAYERS}
     picks={picks}
     onTurn={onTurn}
@@ -111,5 +111,94 @@ describe("draft-picks: what follows a pick", () => {
     await pick(() => show(<NoDraft year={2027} />));
     expect(screen.queryByRole("alert")).toBeNull();
     expect(focused()).toBe(screen.getByRole("heading", { level: 1 }));
+  });
+});
+
+const NEWER_DRAFT =
+  "O draft que você viu foi desfeito. Este é de um novo sorteio.";
+const AGAIN = "2027-01-05T12:05:00.000Z";
+
+describe("draft-picks: a newer draft, the next turn and a late answer", () => {
+  useFakeDialog();
+
+  it("tells of a newer draft below the turn line, for who is not on turn in it", async () => {
+    const { show, container } = draw(answers("undone"));
+    await pick(() => show(board(false, [], AGAIN)));
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toBe(NEWER_DRAFT);
+    expect(alert.previousElementSibling).toBe(turnLine());
+    expect(focused()).toBe(turnLine());
+    await expectNoA11yViolations(container);
+  });
+
+  it("tells of a newer draft before the button of an empty field, for who is on turn in it", async () => {
+    const { show, container } = draw(answers("undone"));
+    await pick(() => show(board(true, [], AGAIN)));
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toBe(NEWER_DRAFT);
+    expect(alert.nextElementSibling).toBe(choose());
+    expect(field().value).toBe("");
+    expect(focused()).toBe(turnLine());
+    await expectNoA11yViolations(container);
+  });
+
+  it("gives an empty field to a friend who also has the next turn", async () => {
+    const { show } = draw(answers(null));
+    show(board(true, ["A", "B", "C"]));
+    await pick(() => show(board(true, ["A", "B", "C", "Pelé"])));
+    expect(screen.getByText("É a sua vez!")).toBeDefined();
+    expect(field().value).toBe("");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(focused()).toBe(turnLine());
+  });
+
+  it("empties the field for another turn, typed but not sent", () => {
+    const { show } = draw(answers(null));
+    fireEvent.change(field(), { target: { value: "Gal" } });
+    show(board(true, ["A", "B", "C", "D"]));
+    expect(field().value).toBe("");
+  });
+
+  it.each(["name_taken", "failed"] as const)(
+    "drops the %s message when the button is pressed again",
+    async (problem) => {
+      draw(answers(problem));
+      await pick();
+      expect(screen.getByRole("alert")).toBeDefined();
+      fireEvent.click(choose());
+      fireEvent.click(button("Voltar"));
+      expect(screen.queryByRole("alert")).toBeNull();
+    },
+  );
+
+  it.each(["failed", "turn_over"] as const)(
+    "has no accessibility violation with the %s message",
+    async (problem) => {
+      const { container, show } = draw(answers(problem));
+      await pick(() => {
+        if (problem === "turn_over") show(board(false, ["Elis"]));
+      });
+      expect(screen.getByRole("alert")).toBeDefined();
+      await expectNoA11yViolations(container);
+    },
+  );
+
+  it("moves a lost focus to the turn line when the answer arrives after Voltar", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      let answer!: (result: PickResult) => void;
+      const { show } = draw(() => new Promise((resolve) => (answer = resolve)));
+      await pick();
+      await act(async () => vi.advanceTimersByTime(10_000));
+      fireEvent.click(button("Voltar"));
+      // The focused button goes with its field, as the saved pick arrives.
+      await act(async () => {
+        show(board(false, ["Pelé"]));
+        answer({ problem: null });
+      });
+      expect(focused()).toBe(turnLine());
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

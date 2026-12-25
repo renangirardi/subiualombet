@@ -36,6 +36,25 @@ function type(text: string) {
   fireEvent.click(choose());
 }
 
+const escape = () =>
+  fireEvent(
+    screen.getByRole("dialog"),
+    new Event("cancel", { cancelable: true }),
+  );
+
+async function confirm() {
+  await act(async () => {
+    fireEvent.click(button("Confirmar escolha"));
+  });
+}
+
+/** Keeps the call on its way until the returned function answers it. */
+function unanswered() {
+  let answer!: (result: PickResult) => void;
+  action.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+  return (result: PickResult) => act(async () => answer(result));
+}
+
 describe("draft-picks criterion 2: confirm, then save", () => {
   useFakeDialog();
 
@@ -85,5 +104,131 @@ describe("draft-picks criterion 2: confirm, then save", () => {
       { year: "2027", startedAt: STARTED, number: "3", name: "Pelé" },
     ]);
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  // jsdom submits no form on Enter. A browser does, through the form's one
+  // submit button, so both are checked here and Enter itself by hand.
+  it("opens the confirmation when the form is submitted, as Enter does", () => {
+    draw();
+    fireEvent.change(field(), { target: { value: "  Pelé " } });
+    const form = field().closest("form")!;
+    expect([...form.querySelectorAll("button")]).toEqual([choose()]);
+    expect(choose().getAttribute("type")).toBe("submit");
+    fireEvent.submit(form);
+    expect(screen.getByRole("dialog")).toBeDefined();
+    expect(document.activeElement).toBe(button("Voltar"));
+    expect(action).not.toHaveBeenCalled();
+  });
+
+  it("closes on Escape, keeping the typed text", () => {
+    draw();
+    type("  Pelé ");
+    escape();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(field().value).toBe("  Pelé ");
+    expect(document.activeElement).toBe(choose());
+    expect(action).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["80 characters", "a".repeat(80)],
+    ["80 characters of two code units each", "𝐀".repeat(80)],
+  ])("asks about a name of %s, and sends it whole", async (_, name) => {
+    draw();
+    type(name);
+    expect(screen.queryByRole("alert")).toBeNull();
+    await confirm();
+    expect(sent()).toMatchObject([{ name }]);
+  });
+
+  it("drops the message of the last name when the button is pressed again", () => {
+    draw();
+    type("...");
+    expect(screen.getByRole("alert")).toBeDefined();
+    type("Gal");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(field().getAttribute("aria-invalid")).toBeNull();
+    expect(field().getAttribute("aria-describedby")).toBeNull();
+  });
+
+  it.each([
+    ["no_letter", "..."],
+    ["too_long", "a".repeat(81)],
+  ])("ties the %s message to the field, accessibly", async (_, text) => {
+    const { container } = draw();
+    type(text);
+    const described = field().getAttribute("aria-describedby")!;
+    expect(document.getElementById(described)).toBe(screen.getByRole("alert"));
+    await expectNoA11yViolations(container);
+  });
+
+  it("shows markup typed as a name as text", () => {
+    draw();
+    type("<b>x</b>");
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.textContent).toContain("<b>x</b>");
+    expect(dialog.querySelector("b")).toBeNull();
+  });
+
+  it("marks both of its buttons with the check mark", () => {
+    draw();
+    type("Gal");
+    for (const each of [choose(), button("Confirmar escolha")]) {
+      const icon = each.querySelector("svg")!;
+      expect(icon.classList.contains("lucide-check")).toBe(true);
+      expect(icon.getAttribute("aria-hidden")).toBe("true");
+    }
+  });
+});
+
+describe("draft-picks criterion 6: a pick on its way", () => {
+  useFakeDialog();
+
+  it("is sent once however often it is confirmed, and holds the confirmation", async () => {
+    draw();
+    const answer = unanswered();
+    type("Gal");
+    await confirm();
+    fireEvent.click(button("Confirmar escolha"));
+    fireEvent.click(button("Voltar"));
+    escape();
+    expect(screen.getByRole("dialog")).toBeDefined();
+    expect(button("Confirmar escolha").getAttribute("aria-disabled")).toBe(
+      "true",
+    );
+    expect(action).toHaveBeenCalledOnce();
+    await answer({ problem: null });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("lets Voltar leave after 10 seconds, sending nothing more until the answer", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      draw();
+      const answer = unanswered();
+      type("Gal");
+      await confirm();
+      await act(async () => vi.advanceTimersByTime(9_999));
+      fireEvent.click(button("Voltar"));
+      expect(screen.getByRole("dialog")).toBeDefined();
+      await act(async () => vi.advanceTimersByTime(1));
+      fireEvent.click(button("Voltar"));
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(document.activeElement).toBe(choose());
+      expect(field().value).toBe("Gal");
+      expect(choose().getAttribute("aria-disabled")).toBe("true");
+      // `disabled` would drop the focus it has just been given.
+      expect(choose().hasAttribute("disabled")).toBe(false);
+      type("Elis");
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(action).toHaveBeenCalledOnce();
+      await answer({ problem: "failed" });
+      expect(screen.getByRole("alert").textContent).toBe(
+        "Não foi possível salvar a escolha. Tente novamente.",
+      );
+      expect(choose().getAttribute("aria-disabled")).toBe("false");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
