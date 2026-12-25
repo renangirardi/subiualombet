@@ -14,7 +14,11 @@ export function useStalled(pending: boolean) {
   useEffect(() => {
     if (!pending) return;
     const timer = setTimeout(() => setStalled(true), STALLED_AFTER_MS);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      // The next call in this dialog is held for its own time.
+      setStalled(false);
+    };
   }, [pending]);
   return stalled;
 }
