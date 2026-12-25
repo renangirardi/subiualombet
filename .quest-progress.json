@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T02:45:28Z",
+  "updatedAt": "2026-12-25T03:33:50Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -264,7 +264,7 @@
     {
       "slug": "draft-undo",
       "brief": "docs/features/draft-undo.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-25T01:38:29Z",
       "baseline": {
         "recordedAt": "2026-12-25T01:33:30Z",
@@ -286,15 +286,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        "components/draft/useDraftUndo.ts:21-29: after a refused undo of a draft no longer shown, focus lands on another year's undo button; focus the shown order's heading instead (UX/Frontend, interaction-patterns.md, Modals).",
-        "components/draft/useDraftUndo.ts:46: the year comparison repeats line 45; return outcome?.problem ?? null (Code Style, Comments and dead code).",
-        "components/draft/ConfirmDialog.tsx:54: two components in one file; move ConfirmButtons to ConfirmButtons.tsx (stack/build.md, Naming).",
-        "docs/features/draft-order.md: does not say that draft-undo amends it; add one line at the top pointing to the table in draft-undo.md."
-      ]
+      "note": "Re-review clean and approved by the developer, 2026-12-25. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. draft-picks must make a pick block the undo."
     }
   ],
   "deploys": []
