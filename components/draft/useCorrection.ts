@@ -30,6 +30,9 @@ export type CorrectionProblem = Answered | "no_letter" | "too_long";
 /** What to tell outside the dialog, once it has closed. */
 export type CorrectionNotice = CorrectionTarget & { problem: Answered };
 
+/** The answers that keep an open dialog open. */
+const STAYS_OPEN: unknown[] = ["name_taken", "changed", "failed"];
+
 type Focus = { id: string; onlyIfLost?: boolean; preventScroll?: boolean };
 /** What the page shows, on one that changes by itself. */
 export type LiveDraftShown = { startedAt: string | null; turn: string };
@@ -73,12 +76,11 @@ function useCorrectionState() {
   const focus = useFocusRequest();
   // Read by the answer, which may arrive after the dialog has closed.
   const open = useRef(false);
-  // A draft that left the page with its dialog open: all is said about it.
+  // The draft that left the page with its dialog open, until the next dialog.
   const gone = useRef<string | null>(null);
 
   function show(target: CorrectionTarget) {
     open.current = true;
-    // No call is on its way here, so no answer about that draft is left.
     gone.current = null;
     setNotice(null);
     setProblem(null);
@@ -96,8 +98,7 @@ function useCorrectionState() {
     const late = !open.current;
     const result = answer.problem;
     const said = result && answer.outdated ? "changed" : result;
-    const stays =
-      result === "name_taken" || result === "changed" || result === "failed";
+    const stays = STAYS_OPEN.includes(result);
     if (stays && !late) {
       setProblem(said);
       const id = result === "failed" ? CORRECTION_SAVE_ID : CORRECTION_FIELD_ID;
