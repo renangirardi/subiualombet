@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-25 by Artificer (draft-picks).
+> of truth. Updated 2026-12-25 by Artificer (pick-correction).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -10,7 +10,7 @@
 | `prisma/` | Database schema history | — |
 | `lib/logging/` | JSON log lines | — |
 | `lib/config/` | Validated environment variables | — |
-| `lib/draft/` | Draft rules as pure functions, pick names included, and the draft's types | — |
+| `lib/draft/` | Draft rules as pure functions, names included, and the draft's types | — |
 | `lib/contracts/` (planned) | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | `lib/contracts/` |
 | `lib/friends/` | Friends' initials, from their names | — |
@@ -19,11 +19,11 @@
 | `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
-| `components/draft/` | Draft UI: order, start, undo, board, picking | `components/art/`, see ¹ |
+| `components/draft/` | Draft UI: order to picks and their corrections | `components/art/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
-| `testing/` | Test helpers and fakes | `app/`, `lib/{auth,db,draft,messages}/`, `prisma/` |
+| `testing/` | Test helpers and fakes | `app/`, see ³ |
 | `scripts/` | Project checks run by CI and the hooks | `lib/auth/`, `lib/messages/`, see ² |
 
 ¹ Also `lib/draft/`, `lib/contracts/`, `lib/messages/` and `styles/`; never `lib/db/`,
@@ -31,6 +31,8 @@
 
 ² `checkPublishedApp.mjs` loads `lib/auth/testCookie.ts` and `lib/messages/messages.ts` with plain
 Node, so both must stay free of imports. It also starts the built app.
+
+³ Also `components/draft/`, `lib/{auth,db,draft,messages}/` and `prisma/`.
 
 ## Features
 In `components/draft/`, the files to open first.
@@ -41,6 +43,9 @@ In `components/draft/`, the files to open first.
   `components/draft/NoDraft.tsx`
 - `draft-picks` — `components/draft/PickProvider.tsx`, `components/draft/useDraftPick.ts`,
   `components/draft/PickField.tsx`, `components/draft/TurnLine.tsx`
+- `pick-correction` — `components/draft/CorrectionProvider.tsx`,
+  `components/draft/useCorrection.ts`, `components/draft/CorrectionDialog.tsx`,
+  `components/draft/TurnCorrection.tsx`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
 
@@ -49,7 +54,7 @@ In `components/draft/`, the files to open first.
 - `app/page.tsx` — sign-in page, and the landing page of signed-in friends
 - `app/authActions.ts` — server actions of sign-in and sign-out
 - `app/draftActions.ts` — server actions that start a draft (`app/startDraft.ts`), undo one
-  (`app/undoDraft.ts`) and save a pick (`app/pickDraft.ts`)
+  (`app/undoDraft.ts`), save a pick (`app/pickDraft.ts`) and correct one (`app/correctPick.ts`)
 - `app/readDraftState.ts` — the draft as `/` shows it, and one year's board for a friend
 - `app/readFriend.ts`, `app/unavailableView.tsx` — the access check and the no-database view of
   both pages
@@ -58,7 +63,6 @@ In `components/draft/`, the files to open first.
   picks; live with `live-draft-room`
 - `app/seasons/[year]/page.tsx` (planned) — the four lists, with captain choice
 - `app/api/seasons/` (planned) — read a draft's state, set a captain
-- `app/api/picks/[id]/route.ts` (planned) — correct a pick's spelling
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
 - `app/api/health/route.ts` — health check
 

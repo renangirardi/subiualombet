@@ -42,3 +42,12 @@ export type UndoResult = { problem: "replaced" | "picked" | "failed" | null };
 export type PickResult = {
   problem: "name_taken" | "turn_over" | "undone" | "failed" | null;
 };
+
+/**
+ * The answer to a correction of a pick's name; null when it is saved, now or by
+ * an earlier copy of the request. `changed`: the pick no longer has the name the
+ * friend saw. `undone`: that draft is gone.
+ */
+export type CorrectionResult = {
+  problem: "name_taken" | "changed" | "undone" | "failed" | null;
+};

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
 import type {
+  CorrectionResult,
   DraftId,
   PickResult,
   StartResult,
@@ -14,6 +15,7 @@ import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
 import { cleanPickName } from "@/lib/draft/pickName";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
+import { correctPick, type AskedCorrection } from "./correctPick";
 import { pickDraft, type AskedPick } from "./pickDraft";
 import { startDraft } from "./startDraft";
 import { undoDraft } from "./undoDraft";
@@ -61,6 +63,18 @@ function readPick(formData: unknown): AskedPick | null {
   if (cleaned.problem !== null) return null;
   const [startedAt] = parsed.data.startedAt;
   return { year, startedAt, number, name: cleaned.name };
+}
+
+const currentValues = z.tuple([z.string()]);
+
+/** As `readPick`, with the saved name the friend saw. */
+function readCorrection(formData: unknown): AskedCorrection | null {
+  const pick = readPick(formData);
+  if (!pick) return null;
+  const parsed = currentValues.safeParse(
+    (formData as FormData).getAll("current"),
+  );
+  return parsed.success ? { ...pick, current: parsed.data[0] } : null;
 }
 
 /**
@@ -160,6 +174,45 @@ export async function pickAction(formData: FormData): Promise<PickResult> {
   } catch (error) {
     // No revalidation: without a database the page could not show the message.
     logEvent("error", "draft_pick_failed", {
+      ...errorCode(error),
+      ...(userId && { userId }),
+      ...(asked && { year: asked.year }),
+    });
+    return { problem: "failed" };
+  }
+}
+
+/**
+ * Corrects the spelling of a pick of the signed-in friend. Public like any
+ * server action, so it trusts nothing it is sent. Its answer holds only what
+ * went wrong.
+ */
+export async function correctAction(
+  formData: FormData,
+): Promise<CorrectionResult> {
+  const asked = readCorrection(formData);
+  let userId: string | undefined;
+  try {
+    const friend = await getSignedInFriend();
+    if (!friend) {
+      // The draft's page then sends the friend to `/`.
+      revalidatePath("/");
+      return { problem: null };
+    }
+    userId = friend.id;
+    if (asked === null) {
+      const reason = "bad_request";
+      logEvent("warn", "draft_correction_refused", { userId, reason });
+      return { problem: "failed" };
+    }
+    const result = await correctPick(friend, asked);
+    if (result.problem !== "failed") {
+      revalidatePath(`/seasons/${asked.year}/draft`);
+    }
+    return result;
+  } catch (error) {
+    // No revalidation: without a database the page could not show the message.
+    logEvent("error", "draft_correction_failed", {
       ...errorCode(error),
       ...(userId && { userId }),
       ...(asked && { year: asked.year }),

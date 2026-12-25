@@ -1,4 +1,12 @@
 // The only place for interface text, in Brazilian Portuguese.
+
+// Said of a name typed for a pick and of one typed to correct it.
+const NAME_PROBLEMS = {
+  no_letter: "Escreva um nome com pelo menos uma letra ou número.",
+  too_long: "O nome pode ter no máximo 80 caracteres.",
+  undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
+} as const;
+
 export const messages = {
   appName: "subiualombet",
   description: "O bolão anual dos quatro amigos.",
@@ -81,13 +89,28 @@ export const messages = {
     confirmHint: "Confira se está escrito certo.",
     confirm: "Confirmar escolha",
     problems: {
-      no_letter: "Escreva um nome com pelo menos uma letra ou número.",
-      too_long: "O nome pode ter no máximo 80 caracteres.",
+      ...NAME_PROBLEMS,
       name_taken: "Este nome já foi escolhido neste draft. Escolha outro.",
       turn_over:
         "Essa vez já tinha um nome salvo. O draft abaixo está atualizado.",
-      undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
       failed: "Não foi possível salvar a escolha. Tente novamente.",
+    },
+  },
+  correction: {
+    button: "Corrigir",
+    buttonName: (name: string) => `Corrigir ${name}`,
+    title: "Corrigir a grafia",
+    saved: "Nome salvo:",
+    hint: "Corrija só a grafia. Trocar de pessoa não vale.",
+    label: "Nome corrigido",
+    save: "Salvar correção",
+    problems: {
+      ...NAME_PROBLEMS,
+      name_taken:
+        "Este nome já é de outra escolha deste draft. Confira a grafia.",
+      changed:
+        "Este nome já tinha sido corrigido. Confira o nome salvo antes de tentar de novo.",
+      failed: "Não foi possível salvar a correção. Tente novamente.",
     },
   },
 } as const;

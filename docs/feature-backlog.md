@@ -32,10 +32,11 @@ Each entry: one to two sentences, tagged with a status.
 - **draft-picks** (`done`): On the draft page, friends take turns typing and confirming one
   famous name each until everyone has five, with no name picked twice. Once there is a pick, the
   draw can no longer be undone.
-- **pick-correction** (`planned`): The author of a pick can fix its spelling after it is saved, but
+- **pick-correction** (`done`): The author of a pick can fix its spelling after it is saved, but
   nobody else can. A correction that matches another pick is refused.
 - **live-draft-room** (`planned`): Everyone follows the draft at the same time, with picks and
-  turns showing up on all screens without a reload. This is the event the friends join on Discord.
+  turns showing up on all screens without a reload. This is the event the friends join on Discord
+  (open correction dialogs: see "Out of scope" in `docs/features/pick-correction.md`).
 - **captain-choice** (`planned`): After the draft, each friend names one of their five picks as
   captain, which is worth double. The choice is confirmed first and cannot be changed.
 - **season-lists** (`planned`): A page shows all four lists side by side with captains marked,

@@ -9,12 +9,16 @@ import { useModal } from "./useModal";
 const STALLED_AFTER_MS = 10_000;
 
 /** True once the call has been on its way for too long. */
-function useStalled(pending: boolean) {
+export function useStalled(pending: boolean) {
   const [stalled, setStalled] = useState(false);
   useEffect(() => {
     if (!pending) return;
     const timer = setTimeout(() => setStalled(true), STALLED_AFTER_MS);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      // The next call in this dialog is held for its own time.
+      setStalled(false);
+    };
   }, [pending]);
   return stalled;
 }

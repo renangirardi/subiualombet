@@ -22,6 +22,7 @@ import {
   undoButtons,
 } from "@/testing/draftUndo.harness";
 import { setUpSignInWorld } from "@/testing/googleSignIn.harness";
+import { holdEach, inOrder, releaseHolds } from "@/testing/heldRequests";
 import { testDatabaseUrl, useTestDatabase } from "@/testing/useTestDatabase";
 
 vi.mock("next/headers", () => import("@/testing/fakeNextRequest"));
@@ -30,54 +31,7 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
 const SAVED = { problem: null };
 const PICKED = { problem: "picked" };
-const LOCK = 4207;
-
 const sql = (text: string) => getDb().$executeRawUnsafe(text);
-
-/** How many sessions of this database wait for a lock. */
-async function waiting(): Promise<number> {
-  const rows = await getDb().$queryRaw<unknown[]>`
-    SELECT 1 FROM pg_stat_activity
-    WHERE datname = current_database() AND wait_event_type = 'Lock'`;
-  return rows.length;
-}
-
-const seenWaiting = (count: number) =>
-  expect.poll(waiting, { timeout: 4000 }).toBe(count);
-
-/** Makes this statement wait, inside its own transaction, while we hold LOCK. */
-async function holdEach(moment: "BEFORE" | "AFTER", event: string) {
-  await sql(`CREATE FUNCTION held() RETURNS trigger LANGUAGE plpgsql AS $$
-    BEGIN
-      PERFORM pg_advisory_xact_lock_shared(${LOCK});
-      IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
-      RETURN NEW;
-    END $$`);
-  await sql(`CREATE TRIGGER held ${moment} ${event}
-    FOR EACH ROW EXECUTE FUNCTION held()`);
-}
-
-/**
- * Starts `first`, waits until it is held, starts `second`, waits until it
- * waits too, and only then lets both go.
- */
-async function inOrder<A, B>(
-  first: () => Promise<A>,
-  second: () => Promise<B>,
-): Promise<[A, B]> {
-  const started = await getDb().$transaction(
-    async (tx) => {
-      await tx.$executeRawUnsafe(`SELECT pg_advisory_xact_lock(${LOCK})`);
-      const one = first();
-      await seenWaiting(1);
-      const two = second();
-      await seenWaiting(2);
-      return { one, two };
-    },
-    { timeout: 10_000 },
-  );
-  return Promise.all([started.one, started.two]);
-}
 
 describe.skipIf(!testDatabaseUrl)("draft-picks: crossing requests", () => {
   useTestDatabase();
@@ -86,11 +40,7 @@ describe.skipIf(!testDatabaseUrl)("draft-picks: crossing requests", () => {
     vi.setSystemTime(new Date("2027-06-15T12:00:00Z"));
     vi.mocked(revalidatePath).mockClear();
   });
-  afterEach(async () => {
-    await sql("DROP TRIGGER IF EXISTS held ON picks");
-    await sql("DROP TRIGGER IF EXISTS held ON seasons");
-    await sql("DROP FUNCTION IF EXISTS held()");
-  });
+  afterEach(releaseHolds);
 
   describe("criterion 4: one name per turn", () => {
     /** Turns 1 to 3 saved: turn 4 is Bia's, and so is turn 5. */
@@ -107,6 +57,7 @@ describe.skipIf(!testDatabaseUrl)("draft-picks: crossing requests", () => {
       const answers = await inOrder(
         () => pick(friends.Bia, draft, 4, one),
         () => pick(friends.Bia, draft, 4, two),
+        "advisory",
       );
       await sql("DROP TRIGGER held ON picks");
       return { friends, draft, answers };

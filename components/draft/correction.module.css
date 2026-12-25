@@ -1,0 +1,15 @@
+/* The correction of a name: below the name in its turn, and in its dialog. */
+.correct {
+  align-self: flex-start;
+  margin-top: var(--spacing-xs);
+}
+
+.late {
+  display: block;
+  margin-top: var(--spacing-sm);
+}
+
+/* Apart from the hint above. The element raises it over the field's own margin. */
+form.form {
+  margin-top: var(--spacing-md);
+}

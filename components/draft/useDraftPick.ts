@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
 import type { PickResult } from "@/lib/draft/draftState";
 import { cleanPickName } from "@/lib/draft/pickName";
+import { focusHeading } from "./focusHeading";
 import { PICK_FIELD_ID, TURN_LINE_ID } from "./titleIds";
-import styles from "./pick.module.css";
 import { useConfirmedAction } from "./useConfirmedAction";
 
 type Action = (formData: FormData) => Promise<PickResult>;
@@ -17,15 +17,6 @@ export type PickTarget = {
 
 export type PickProblem =
   NonNullable<PickResult["problem"]> | "no_letter" | "too_long";
-
-/** A page without a draft has only its level 1 heading to move to. */
-function focusHeading() {
-  const heading = document.querySelector("h1");
-  if (!heading) return;
-  heading.tabIndex = -1;
-  heading.classList.add(styles.heading);
-  heading.focus();
-}
 
 function send({ year, startedAt, number, name }: PickTarget, action: Action) {
   const data = new FormData();
