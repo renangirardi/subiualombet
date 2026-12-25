@@ -32,7 +32,7 @@
 ² `checkPublishedApp.mjs` loads `lib/auth/testCookie.ts` and `lib/messages/messages.ts` with plain
 Node, so both must stay free of imports. It also starts the built app.
 
-³ Also `components/draft/`, `lib/{auth,db,draft,messages}/` and `prisma/`.
+³ Also `components/draft/`, `hooks/`, `lib/{auth,db,draft,messages}/` and `prisma/`.
 
 ## Features
 In `components/draft/`, the files to open first.
