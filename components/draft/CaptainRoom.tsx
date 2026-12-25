@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { CaptainResult, CaptainView } from "@/lib/draft/captain";
 import { messages } from "@/lib/messages/messages";
 import { CaptainWays } from "./CaptainWays";
@@ -26,6 +27,18 @@ function reasonOf(view: CaptainView) {
   return view.kind === "not_over" ? messages.captain.notOver : null;
 }
 
+/** Left out when empty: an empty part would still take its gap. */
+function Notices(props: { message: ReactNode; reason: string | null }) {
+  const { message, reason } = props;
+  if (!message && !reason) return null;
+  return (
+    <div className={styles.part}>
+      {message}
+      {reason && <p>{reason}</p>}
+    </div>
+  );
+}
+
 /**
  * A year's captains page. It goes around every view of it, so that a message
  * outlives the names it was about.
@@ -45,10 +58,7 @@ export function CaptainRoom({ view, action }: Props) {
   return (
     <>
       <h1>{headingOf(view)}</h1>
-      <div className={styles.part}>
-        {atTop && message}
-        {reason && <p>{reason}</p>}
-      </div>
+      <Notices message={atTop && message} reason={reason} />
       {view.kind === "over" && (
         <div className={styles.draft}>
           {view.own && (
