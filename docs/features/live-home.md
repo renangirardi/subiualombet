@@ -218,7 +218,7 @@ Closest:
 **Decided by the developer on 2026-12-25**: the split from `live-draft-room`, and building this now,
 in parallel with `captain-choice`. The coordinator's plan is that this one merges to `main` first.
 
-**Herald's defaults, to be confirmed by the developer** at this Brief's Checkpoint:
+**Herald's defaults, all confirmed by the developer on 2026-12-25**, at this Brief's Checkpoint:
 1. **The route is `/api/home`**, one answer with all that `/` shows. Set aside: `GET /api/seasons`,
    whose name promises every year; asking `/api/seasons/[year]` for two years, which has neither who
    is missing nor which year to show.
