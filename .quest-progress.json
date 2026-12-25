@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T15:25:54Z",
+  "updatedAt": "2026-12-25T15:35:55Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -354,7 +354,7 @@
     {
       "slug": "pick-correction",
       "brief": "docs/features/pick-correction.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-25T13:19:12Z",
       "baseline": {
         "recordedAt": "2026-12-25T13:14:22Z",
@@ -376,18 +376,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "note": "Sentinel found one defect (useStalled in components/draft/ConfirmDialog.tsx was never reset, so a second correction after a slow failed one was not held); the developer chose to have it fixed before Warden, and it was, in 8497cd2. The Sentinel Checkpoint now covers the tests and that fix.",
-      "fixFindings": [
-        "F1 (Artificer): docs/codemap.md, `testing/` row omits its new dependency on components/draft/ (testing/correctionBoard.harness.tsx).",
-        "F2 (Artificer): record for live-draft-room, in the Brief: if the saved name changes under an open, untouched correction dialog, saving puts the old spelling back with no `changed`; that feature must follow the saved name while the field is untouched, or say `changed`. No code change now.",
-        "F3 (Sentinel): app/pickCorrectionRequests.db.test.ts:24-30, 39: unused saveCorrection mock with an untrue comment; use it to assert that a malformed request never reaches the save, or delete it.",
-        "F4 (Sentinel): testing/heldRequests.ts duplicates holdEach and inOrder of app/draftPickRace.db.test.ts and has unused options; move the older test onto the helper in its own commit, no assertion changed, and drop what stays unused.",
-        "F5 (Sentinel): components/draft/useCorrection.ts: no test fails without the open.current guard in back(), or without the inner startTransition around settle; cover them where jsdom can show the difference, otherwise say so.",
-        "F6 (Sentinel): the first test of components/draft/CorrectionDialog.test.tsx repeats the next three; the header of app/pickCorrectionRefusals.db.test.ts claims step 8, tested in app/pickCorrection.db.test.ts."
-      ]
+      "note": "Second review clean and approved by the developer, 2026-12-25; its one optional nit (testing/heldRequests.ts returning OLD for a DELETE) was fixed without another review pass, by the developer's choice. For live-draft-room: a saved name that changes under an open correction dialog (Brief, \"Out of scope\"). Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief."
     }
   ],
   "deploys": []
