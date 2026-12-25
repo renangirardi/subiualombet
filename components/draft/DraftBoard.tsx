@@ -2,6 +2,7 @@ import type { OrderPlayer } from "@/lib/draft/draftState";
 import { draftRounds, nextTurn } from "@/lib/draft/turnPosition";
 import { messages } from "@/lib/messages/messages";
 import { BackLink } from "./BackLink";
+import { CaptainLink } from "./CaptainLink";
 import { CorrectionDialog } from "./CorrectionDialog";
 import { CorrectionMessage } from "./CorrectionMessage";
 import styles from "./draft.module.css";
@@ -45,6 +46,7 @@ export function DraftBoard(props: Props) {
             number={turn.number}
           />
         )}
+        {!turn && <CaptainLink year={year} />}
         <BackLink />
       </div>
       <div className={styles.draft}>
