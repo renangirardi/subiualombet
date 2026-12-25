@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T00:25:41Z",
+  "updatedAt": "2026-12-25T01:38:29Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -260,6 +260,35 @@
         }
       },
       "note": "Re-review approved by the developer, 2026-12-25: its three documentation findings were fixed without another review pass, by the developer's choice. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. draft-undo should be ready before the first real draft."
+    },
+    {
+      "slug": "draft-undo",
+      "brief": "docs/features/draft-undo.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-25T01:38:29Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T01:33:30Z",
+        "passing": 731,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      }
     }
   ],
   "deploys": []

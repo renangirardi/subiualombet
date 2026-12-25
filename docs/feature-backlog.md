@@ -27,8 +27,8 @@ Each entry: one to two sentences, tagged with a status.
   year's draft from `/`. The app draws one random order, saves it and shows it to all four.
 - **draft-board** (`planned`): A page for the year's draft shows the five rounds, reversed each time
   (snake draft), and whose turn is first. It is linked from `/`.
-- **draft-undo** (`planned`): A draft started by mistake can be undone, after a confirmation, only
-  while it has no picks. It should be ready before the first real draft.
+- **draft-undo** (`in-progress`): A draft started by mistake can be undone, after a confirmation,
+  only while it has no picks. It should be ready before the first real draft.
 - **draft-picks** (`planned`): Friends take turns typing and confirming one famous name each until
   everyone has five, with no person picked twice. The author can fix a misspelled name afterwards.
 - **live-draft-room** (`planned`): Everyone follows the draft at the same time, with picks and

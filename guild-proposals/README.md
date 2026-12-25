@@ -63,3 +63,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — subiualombet, 2026-12-24
 - [Test a random draw by enumeration](2026-12-24-test-a-random-draw-by-enumeration.md)
   — Testing/QA — subiualombet, 2026-12-24
+- [A destructive request names what was seen](2026-12-25-destructive-request-names-what-was-seen.md)
+  — Data, Product/Ideation — subiualombet, 2026-12-25
