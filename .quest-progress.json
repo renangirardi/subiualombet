@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T13:53:09Z",
+  "updatedAt": "2026-12-25T14:21:33Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -379,7 +379,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Sentinel found one defect, so its Checkpoint waits for the developer: useStalled (components/draft/ConfirmDialog.tsx) is never reset, so after a correction of 10 s or more fails in the open dialog, the next save does not hold it. Failing test: components/draft/correctionPending.test.tsx, criterion 6."
+      "note": "Sentinel found one defect (useStalled in components/draft/ConfirmDialog.tsx was never reset, so a second correction after a slow failed one was not held); the developer chose to have it fixed before Warden, and it was, in 8497cd2. The Sentinel Checkpoint now covers the tests and that fix."
     }
   ],
   "deploys": []
