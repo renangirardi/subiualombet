@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T12:51:53Z",
+  "updatedAt": "2026-12-25T12:55:51Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -324,7 +324,7 @@
     {
       "slug": "draft-picks",
       "brief": "docs/features/draft-picks.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-25T10:55:05Z",
       "baseline": {
         "recordedAt": "2026-12-25T10:40:55Z",
@@ -346,42 +346,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        {
-          "file": "docs/codemap.md",
-          "rule": "Annex codemap.md: \"Features\" is required above 20 source files in a flat folder",
-          "guild": "Architecture",
-          "summary": "F1 (blocking): docs/codemap.md needs the \"Features\" section, since components/draft/ passed 20 source files (Architecture Guild, annex codemap.md): draft-order, draft-undo, draft-board, draft-picks and (shared), with their main files"
-        },
-        {
-          "file": "prisma/schema.prisma:76",
-          "rule": "Comments",
-          "guild": "Code Style",
-          "summary": "F2: prisma/schema.prisma:76 names lib/draft/cleanPickName, which does not exist; the function is in lib/draft/pickName.ts"
-        },
-        {
-          "file": "components/draft/TurnLine.tsx",
-          "rule": "stack/build.md, \"Naming\": one component per file",
-          "guild": "Code Style",
-          "summary": "F3: components/draft/TurnLine.tsx has two components; move Friend to its own file"
-        },
-        {
-          "file": "lib/draft/pickName.ts",
-          "rule": "Feature Brief, \"The record\", as changed on 2026-12-25",
-          "guild": "Product/Ideation",
-          "summary": "F4: apostrophes and hyphens of different kinds count as the same in normalized_name (Brief, \"The record\", changed on 2026-12-25)"
-        },
-        {
-          "file": "lib/draft/pickName.ts",
-          "rule": "Feature Brief, \"The record\", as changed on 2026-12-25",
-          "guild": "Product/Ideation",
-          "summary": "F5: a name of only invisible letters, such as U+3164, is accepted; remove default-ignorable characters too (Brief, \"The record\", changed on 2026-12-25)"
-        }
-      ],
-      "note": "Warden's first review, 2026-12-25: the developer chose to fix F1 to F5. Accepted as-is: the database does not tie a pick's player to its season; savePick reads both from one row. Keep in mind for season-history, which imports data."
+      "note": "Second review clean of blocking findings and approved by the developer, 2026-12-25; the Brief's note to Loremaster was corrected without another review pass, by the developer's choice. Accepted as-is: the database does not tie a pick's player to its season (savePick reads both from one row; keep in mind for season-history, which imports data); U+275F, U+05F3, U+07F4 and U+07F5 do not count as apostrophes. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief."
     }
   ],
   "deploys": []

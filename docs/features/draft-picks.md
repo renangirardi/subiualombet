@@ -283,5 +283,6 @@ For Sentinel: `stored()` in `testing/draft.harness.ts` is compared whole in many
 picks apart. `readBoard` reads friends' names only in turns without a pick.
 
 Owed to `docs/architecture.md` (Loremaster): "API" (a server action, not
-`POST /api/seasons/[year]/picks`), "Tables" (`name` is cleaned; deletion is restricted), "Draft
-integrity" (the undo race, the answers' names), and what earlier Briefs list at their ends.
+`POST /api/seasons/[year]/picks`), "Tables" (`name` is cleaned; `normalized_name`
+ignores the kind of apostrophe and hyphen; deletion is restricted), "Draft integrity" (the undo
+race, the answers' names), and what earlier Briefs list at their ends.
