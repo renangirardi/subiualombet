@@ -1,6 +1,7 @@
-// Criterion 4 of docs/features/pick-correction.md: steps 1 to 9 of "The
-// request" (step 2 is in pickCorrectionRequests.db.test.ts), saving nothing. The real sign-in, check, page,
-// action and database.
+// Criterion 4 of docs/features/pick-correction.md: steps 1, 3 to 7 and 9 of "The
+// request", saving nothing (step 2 is in pickCorrectionRequests.db.test.ts, step
+// 8 in pickCorrection.db.test.ts). The real sign-in, check, page, action and
+// database.
 import { revalidatePath } from "next/cache";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "@/lib/db/getDb";

@@ -3,7 +3,6 @@
 // database.
 import { revalidatePath } from "next/cache";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { saveCorrection } from "@/lib/db/picks";
 import type { DraftId } from "@/lib/draft/draftState";
 import { formOf } from "@/testing/draftPick.harness";
 import { useBrowser } from "@/testing/friendRecords.harness";
@@ -21,13 +20,6 @@ import { correctAction } from "./draftActions";
 vi.mock("next/headers", () => import("@/testing/fakeNextRequest"));
 vi.mock("next/headers.js", () => import("@/testing/fakeNextRequest"));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
-// The real queries: wrapped so that a test can act before a save.
-vi.mock("@/lib/db/picks", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/db/picks")>();
-  return { ...actual, saveCorrection: vi.fn(actual.saveCorrection) };
-});
-const { saveCorrection: save } =
-  await vi.importActual<typeof import("@/lib/db/picks")>("@/lib/db/picks");
 
 const FAILED = { problem: "failed" };
 
@@ -36,7 +28,6 @@ describe.skipIf(!testDatabaseUrl)("pick-correction: malformed requests", () => {
   setUpSignInWorld();
   beforeEach(() => {
     vi.setSystemTime(new Date("2027-06-15T12:00:00Z"));
-    vi.mocked(saveCorrection).mockReset().mockImplementation(save);
   });
 
   /** Caio's turn 1 is "Pele" and Ana's turn 2 is "Zico"; nothing else yet. */
