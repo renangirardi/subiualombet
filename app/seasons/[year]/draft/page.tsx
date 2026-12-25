@@ -3,9 +3,11 @@ import { redirect } from "next/navigation";
 import { NightView } from "@/components/auth/NightView";
 import { DraftBoard } from "@/components/draft/DraftBoard";
 import { NoDraft } from "@/components/draft/NoDraft";
+import { PickProvider } from "@/components/draft/PickProvider";
 import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
 import { messages } from "@/lib/messages/messages";
-import { readDraftOrder } from "../../../readDraftState";
+import { pickAction } from "../../../draftActions";
+import { readDraftBoard } from "../../../readDraftState";
 import { readFriend } from "../../../readFriend";
 import { unavailableView } from "../../../unavailableView";
 
@@ -20,15 +22,14 @@ export default async function DraftPage({ params }: Props) {
   if (!friend) redirect("/");
 
   const year = parseSeasonYear((await params).year);
-  const order = year === null ? null : await readDraftOrder(year);
-  if (order === "unavailable") return unavailableView();
+  const board = year === null ? null : await readDraftBoard(year, friend.email);
+  if (board === "unavailable") return unavailableView();
   return (
     <NightView>
-      {order ? (
-        <DraftBoard year={order.year} players={order.players} />
-      ) : (
-        <NoDraft year={year} />
-      )}
+      {/* Around both, so that it outlives a board that an undo removed. */}
+      <PickProvider action={pickAction}>
+        {board ? <DraftBoard {...board} /> : <NoDraft year={year} />}
+      </PickProvider>
     </NightView>
   );
 }

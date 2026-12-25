@@ -21,6 +21,7 @@ const ORDER = {
   year: 2027,
   startedAt: "2027-01-05T12:00:00.000Z",
   players: [{ position: 1, name: "Ana", imageUrl: null, listPosition: 0 }],
+  hasPicks: false,
 };
 
 const action = vi.fn<(data: FormData) => Promise<StartResult>>();

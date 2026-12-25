@@ -14,7 +14,12 @@ vi.mock("@/lib/db/seasons", () => ({
 }));
 
 const STARTED = "2026-06-01T12:00:00.000Z";
-const SEASON = { year: 2026, createdAt: new Date(STARTED), players: [] };
+const SEASON = {
+  year: 2026,
+  createdAt: new Date(STARTED),
+  players: [],
+  picks: [],
+};
 const down = Object.assign(new Error("ana@example.com: no connection"), {
   code: "ECONNREFUSED",
 });

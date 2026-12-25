@@ -52,15 +52,18 @@ describe.skipIf(!testDatabaseUrl)("draft-board", () => {
       for (const browser of browsers) {
         pages.push(await openBoard(browser, "2027"));
       }
-      expect(new Set(pages).size).toBe(1);
-      expect(readBoard(pages[0])).toEqual({
-        heading: "Draft de 2027",
-        starter: "Caio",
-        rounds: [1, 2, 3, 4, 5].map((n) => `Rodada ${n}`),
-        reversed: [false, true, false, true, false],
-        starts: [1, 5, 9, 13, 17],
-        names: [ORDER, BACKWARD, ORDER, BACKWARD, ORDER],
-      });
+      // Caio, third in `browsers` and on turn, also has the field.
+      expect(new Set(pages.filter((_, at) => at !== 2)).size).toBe(1);
+      for (const page of pages) {
+        expect(readBoard(page)).toEqual({
+          heading: "Draft de 2027",
+          starter: "Caio",
+          rounds: [1, 2, 3, 4, 5].map((n) => `Rodada ${n}`),
+          reversed: [false, true, false, true, false],
+          starts: [1, 5, 9, 13, 17],
+          names: [ORDER, BACKWARD, ORDER, BACKWARD, ORDER],
+        });
+      }
       expect(read(await load(browsers[0])).players).toEqual(ORDER);
     });
 

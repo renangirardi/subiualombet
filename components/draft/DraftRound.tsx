@@ -4,9 +4,9 @@ import { messages } from "@/lib/messages/messages";
 import styles from "./draft.module.css";
 import { PlayerIdentity } from "./PlayerIdentity";
 
-type Props = { round: Round; players: OrderPlayer[] };
+type Props = { round: Round; players: OrderPlayer[]; picks: string[] };
 
-export function DraftRound({ round, players }: Props) {
+export function DraftRound({ round, players, picks }: Props) {
   const titleId = `draft-round-${round.number}`;
   const first = round.turns[0].number;
   return (
@@ -26,6 +26,7 @@ export function DraftRound({ round, players }: Props) {
           <li key={number}>
             <PlayerIdentity
               player={players.find((each) => each.position === position)!}
+              pick={picks[number - 1]}
             />
           </li>
         ))}

@@ -11,7 +11,8 @@ export function useTestDatabase(): void {
   beforeEach(async () => {
     assertLocalDatabase(testDatabaseUrl ?? "");
     vi.stubEnv("DATABASE_URL", testDatabaseUrl!);
-    // Seasons first: they keep their users from being deleted.
+    // Picks, then seasons: each keeps the rows below it from being deleted.
+    await getDb().pick.deleteMany();
     await getDb().season.deleteMany();
     await getDb().user.deleteMany();
   });

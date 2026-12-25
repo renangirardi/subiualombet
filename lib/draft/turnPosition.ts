@@ -28,6 +28,14 @@ export function turnPosition(turn: number): number {
   return isReversed(round) ? PLAYER_COUNT + 1 - place : place;
 }
 
+/**
+ * The turn that follows `picked` saved picks, or null when the draft is over.
+ */
+export function nextTurn(picked: number): Turn | null {
+  if (picked >= TURN_COUNT) return null;
+  return { number: picked + 1, position: turnPosition(picked + 1) };
+}
+
 /** Every turn of a draft, round by round. */
 export function draftRounds(): Round[] {
   return Array.from({ length: ROUND_COUNT }, (_, index) => {

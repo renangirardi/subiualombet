@@ -20,7 +20,8 @@ export type DraftStart =
 export type DraftId = { year: number; startedAt: string };
 
 export type DraftState = {
-  order: (DraftId & { players: OrderPlayer[] }) | null;
+  /** With `hasPicks`, the draft can no longer be undone. */
+  order: (DraftId & { players: OrderPlayer[]; hasPicks: boolean }) | null;
   start: DraftStart | null;
 };
 
@@ -29,6 +30,15 @@ export type StartResult = { failed: boolean };
 
 /**
  * The answer to an undo. `replaced`: that draft was already undone and the year
- * has a newer one. `failed`: it was refused, or the database failed.
+ * has a newer one. `picked`: the draft has a pick. `failed`: it was refused, or
+ * the database failed.
  */
-export type UndoResult = { problem: "replaced" | "failed" | null };
+export type UndoResult = { problem: "replaced" | "picked" | "failed" | null };
+
+/**
+ * The answer to a pick; null when it is saved, now or by an earlier copy of the
+ * request. `undone`: that draft is gone. `turn_over`: the turn has passed.
+ */
+export type PickResult = {
+  problem: "name_taken" | "turn_over" | "undone" | "failed" | null;
+};

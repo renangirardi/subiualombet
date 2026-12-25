@@ -1,4 +1,11 @@
-import { ArrowLeft, Dices, ListOrdered, LogOut, Undo2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  Dices,
+  ListOrdered,
+  LogOut,
+  Undo2,
+} from "lucide-react";
 import { sizing } from "@/styles/tokens";
 import styles from "./Icon.module.css";
 
@@ -7,6 +14,7 @@ const ICONS = {
   back: ArrowLeft,
   board: ListOrdered,
   draw: Dices,
+  pick: Check,
   signOut: LogOut,
   undo: Undo2,
 };

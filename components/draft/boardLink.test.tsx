@@ -19,6 +19,7 @@ const order = (year: number) => ({
   year,
   startedAt: "2027-01-05T12:00:00.000Z",
   players,
+  hasPicks: false,
 });
 
 function draw(state: DraftState) {

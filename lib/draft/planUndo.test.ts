@@ -11,6 +11,7 @@ const NEWER = "2026-06-01T12:00:00.001Z";
 const draft = (year: number, createdAt = SAVED) => ({
   year,
   createdAt: new Date(createdAt),
+  picks: [],
 });
 const asked = (year: number, startedAt = SAVED) => ({ year, startedAt });
 

@@ -17,22 +17,23 @@ export function useDraftUndo(action: Action, shownYear: number | undefined) {
   // Set when a refused undo's order is no longer the one shown.
   const [offPage, setOffPage] = useState(false);
   const undone = outcome !== null && outcome.problem === null;
+  const picked = outcome?.problem === "picked";
 
-  // After an undo, the start's heading; after a refusal off the page, the shown
-  // order's, never its undo button; otherwise the undo button. Each has a
-  // stand-in for when it is not on the page.
+  // After an undo, the start's heading; after a refusal off the page or because
+  // of a pick, the shown order's, never its undo button; otherwise the undo
+  // button. Each has a stand-in for when it is not on the page.
   const focusOutcome = useCallback(
     (undoButton: HTMLButtonElement | null) => {
       const start = document.getElementById(START_TITLE_ID);
       const order = document.getElementById(ORDER_TITLE_ID);
       const target = undone
         ? (start ?? order ?? undoButton)
-        : offPage
+        : offPage || picked
           ? (order ?? start)
           : (undoButton ?? start ?? order);
       target?.focus();
     },
-    [undone, offPage],
+    [undone, offPage, picked],
   );
 
   const { button, ...call } = useConfirmedAction<DraftId, UndoResult>({

@@ -1,9 +1,20 @@
 import { FriendAvatar } from "@/components/art/FriendAvatar";
 import type { OrderPlayer } from "@/lib/draft/draftState";
 import { messages } from "@/lib/messages/messages";
+import styles from "./pick.module.css";
 
-/** A player's picture and name, side by side in whatever holds them. */
-export function PlayerIdentity({ player }: { player: OrderPlayer }) {
+type Props = {
+  player: OrderPlayer;
+  /** The name this player picked in the turn shown. */
+  pick?: string;
+};
+
+/**
+ * A player's picture and name, side by side in whatever holds them, and the
+ * picked name below the player's.
+ */
+export function PlayerIdentity({ player, pick }: Props) {
+  const name = player.name || messages.draft.nameless;
   return (
     <>
       <FriendAvatar
@@ -11,7 +22,14 @@ export function PlayerIdentity({ player }: { player: OrderPlayer }) {
         name={player.name}
         photoUrl={player.imageUrl}
       />
-      <span>{player.name || messages.draft.nameless}</span>
+      {pick === undefined ? (
+        <span>{name}</span>
+      ) : (
+        <span className={styles.said}>
+          <span className={styles.friend}>{name}</span>
+          <span className={styles.name}>{pick}</span>
+        </span>
+      )}
     </>
   );
 }

@@ -10,37 +10,47 @@ import { useDraftUndo } from "./useDraftUndo";
 type Props = {
   /** The draft whose order is on screen, or null. */
   draft: DraftId | null;
+  /** A draft with a pick has no undo button. */
+  hasPicks?: boolean;
   action: (formData: FormData) => Promise<UndoResult>;
 };
 
 /** The undo of the draft on screen: the button and the confirmation. */
-export function UndoDraft({ draft, action }: Props) {
+export function UndoDraft({ draft, hasPicks = false, action }: Props) {
   const { confirming, pending, problem, undoButton, ask, confirm, back } =
     useDraftUndo(action, draft?.year);
   const text = messages.draft;
+  const told = confirming === null ? problem : null;
+  const messageOf = {
+    replaced: text.replaced,
+    picked: text.undoPicked,
+    failed: text.undoFailed,
+  };
 
   return (
     <>
-      {draft && (
+      {draft && (told || !hasPicks) && (
         <div className={styles.part}>
-          {problem && confirming === null && (
+          {told && (
             <p role="alert" className={styles.message}>
-              {problem === "replaced" ? text.replaced : text.undoFailed}
+              {messageOf[told]}
             </p>
           )}
-          <button
-            // Another draft gets another button: focus never slides onto it.
-            key={draft.startedAt}
-            ref={undoButton}
-            type="button"
-            className={styles.secondary}
-            // Not `disabled`: a closing confirmation returns focus here.
-            aria-disabled={pending}
-            onClick={() => ask(draft)}
-          >
-            <Icon name="undo" />
-            {text.undo(draft.year)}
-          </button>
+          {!hasPicks && (
+            <button
+              // Another draft gets another button: focus never slides onto it.
+              key={draft.startedAt}
+              ref={undoButton}
+              type="button"
+              className={styles.secondary}
+              // Not `disabled`: a closing confirmation returns focus here.
+              aria-disabled={pending}
+              onClick={() => ask(draft)}
+            >
+              <Icon name="undo" />
+              {text.undo(draft.year)}
+            </button>
+          )}
         </div>
       )}
       {confirming !== null && (

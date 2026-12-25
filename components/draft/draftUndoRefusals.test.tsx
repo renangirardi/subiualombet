@@ -13,6 +13,7 @@ const order = (year: number, startedAt = `${year}-01-05T12:00:00.000Z`) => ({
   year,
   startedAt,
   players,
+  hasPicks: false,
 });
 const FIRST: DraftState = { order: order(2027), start: null };
 const OTHER_YEAR: DraftState = {

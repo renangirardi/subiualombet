@@ -13,7 +13,12 @@ import { DraftSection } from "./DraftSection";
 
 const STARTED = "2027-01-05T12:00:00.000Z";
 const players = [{ position: 1, name: "Ana", imageUrl: null, listPosition: 0 }];
-const order = (year: number) => ({ year, startedAt: STARTED, players });
+const order = (year: number) => ({
+  year,
+  startedAt: STARTED,
+  players,
+  hasPicks: false,
+});
 const ready = (...years: number[]) => ({ kind: "ready" as const, years });
 const waiting = { kind: "waiting" as const, names: [], missing: 4 };
 

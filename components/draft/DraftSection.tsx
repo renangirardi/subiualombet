@@ -25,6 +25,7 @@ export function DraftSection({ state, startAction, undoAction }: Props) {
         {order && <DraftOrder year={order.year} players={order.players} />}
         <UndoDraft
           draft={order && { year: order.year, startedAt: order.startedAt }}
+          hasPicks={order?.hasPicks}
           action={undoAction}
         />
       </div>

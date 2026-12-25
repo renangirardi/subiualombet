@@ -6,6 +6,7 @@ import type { DraftStart, DraftState } from "@/lib/draft/draftState";
 import { draftYears, openYears } from "@/lib/draft/draftYears";
 import { friendsIn } from "@/lib/draft/friendsIn";
 import { planDraft } from "@/lib/draft/planDraft";
+import { nextTurn } from "@/lib/draft/turnPosition";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
 
@@ -21,7 +22,8 @@ function toOrder(season: Season, listed: readonly string[]) {
       : null,
   }));
   const startedAt = season.createdAt.toISOString();
-  return { year: season.year, startedAt, players };
+  const hasPicks = season.picks.length > 0;
+  return { year: season.year, startedAt, players, hasPicks };
 }
 
 async function toStart(
@@ -40,17 +42,27 @@ function logReadFailure(error: unknown) {
   return "unavailable" as const;
 }
 
+/** A year's draft as its own page shows it to one friend. */
+function toBoard(season: Season, listed: readonly string[], email: string) {
+  const { year, startedAt, players } = toOrder(season, listed);
+  const turn = nextTurn(season.picks.length);
+  const onTurn = season.players.some(
+    ({ position, user }) => position === turn?.position && user.email === email,
+  );
+  const picks = season.picks.map((pick) => pick.name);
+  return { year, startedAt, players, picks, onTurn };
+}
+
 /**
- * One year's order, null without a draft, or "unavailable" when it cannot be
- * read. Call it only after the access check has passed.
+ * One year's board for the friend of this address, null without a draft, or
+ * "unavailable" when it cannot be read. Call it only after the access check has
+ * passed.
  */
-export async function readDraftOrder(
-  year: number,
-): Promise<DraftState["order"] | "unavailable"> {
+export async function readDraftBoard(year: number, email: string) {
   try {
     const listed = readAllowedEmails() ?? [];
     const [season] = await findSeasons([year]);
-    return season ? toOrder(season, listed) : null;
+    return season ? toBoard(season, listed, email) : null;
   } catch (error) {
     return logReadFailure(error);
   }
