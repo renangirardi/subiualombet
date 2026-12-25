@@ -1,5 +1,8 @@
 # Draft order
 
+Amended by `draft-undo`: see the table "Statements of `draft-order` this feature amends" in
+`docs/features/draft-undo.md`.
+
 ## Context
 The yearly draft starts with a random order of the four friends (`docs/quest-brief.md`,
 criterion 2). This feature draws and saves that order once per year and shows it on `/`. It touches
