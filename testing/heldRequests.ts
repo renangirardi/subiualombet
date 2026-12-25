@@ -35,6 +35,7 @@ export async function holdEach(moment: "BEFORE" | "AFTER", event: string) {
 export async function releaseHolds() {
   await sql("DROP TRIGGER IF EXISTS held ON picks");
   await sql("DROP TRIGGER IF EXISTS held ON seasons");
+  await sql("DROP TRIGGER IF EXISTS held ON season_players");
   await sql("DROP FUNCTION IF EXISTS held()");
 }
 
