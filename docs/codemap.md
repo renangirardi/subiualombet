@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-25 by Artificer (pick-correction).
+> of truth. Updated 2026-12-25 by Artificer (live-draft-room).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -11,17 +11,17 @@
 | `lib/logging/` | JSON log lines | — |
 | `lib/config/` | Validated environment variables | — |
 | `lib/draft/` | Draft rules as pure functions, names included, and the draft's types | — |
-| `lib/contracts/` (planned) | Zod schemas of the API | `lib/draft/` |
-| `lib/messages/` | Interface text in Portuguese | `lib/contracts/` |
+| `lib/contracts/` | Zod schemas of the API | `lib/draft/` |
+| `lib/messages/` | Interface text in Portuguese | — |
 | `lib/friends/` | Friends' initials, from their names | — |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
-| `hooks/` (planned) | Live season state by polling | `lib/contracts/` |
+| `hooks/` | Live season state by polling | `lib/contracts/`, `lib/draft/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
-| `components/draft/` | Draft UI: order to picks and their corrections | `components/art/`, see ¹ |
+| `components/draft/` | Draft UI: order to the live board | `components/art/`, `hooks/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
-| `app/api/` | HTTP routes | `lib/*` except `lib/messages/` |
+| `app/api/` | HTTP routes | `lib/*` except `lib/messages/`, `app/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
 | `testing/` | Test helpers and fakes | `app/`, see ³ |
 | `scripts/` | Project checks run by CI and the hooks | `lib/auth/`, `lib/messages/`, see ² |
@@ -46,6 +46,9 @@ In `components/draft/`, the files to open first.
 - `pick-correction` — `components/draft/CorrectionProvider.tsx`,
   `components/draft/useCorrection.ts`, `components/draft/CorrectionDialog.tsx`,
   `components/draft/TurnCorrection.tsx`
+- `live-draft-room` — `components/draft/LiveDraft.tsx`, `hooks/useLiveSeason.ts`,
+  `hooks/seasonPoller.ts`, `lib/draft/liveBoard.ts`, `components/draft/useLiveActions.ts`,
+  `components/draft/Announcer.tsx`, `components/draft/LiveNotice.tsx`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
 
@@ -60,9 +63,10 @@ In `components/draft/`, the files to open first.
   both pages
 - `app/icon.svg` — browser-tab icon, linked by Next.js on every page
 - `app/seasons/[year]/draft/page.tsx` — a year's draft turn by turn, where the friend on turn
-  picks; live with `live-draft-room`
+  picks; it follows the draft by itself
 - `app/seasons/[year]/page.tsx` (planned) — the four lists, with captain choice
-- `app/api/seasons/` (planned) — read a draft's state, set a captain
+- `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
+- `app/api/seasons/[year]/captain` (planned) — set a captain
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
 - `app/api/health/route.ts` — health check
 
