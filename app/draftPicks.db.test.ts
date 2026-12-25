@@ -128,6 +128,24 @@ describe.skipIf(!testDatabaseUrl)("draft-picks", () => {
       },
     );
 
+    it.each([
+      ["apostrophe", "O’Neil", "O'Neil"],
+      ["hyphen", "Jean\u2010Claude", "Jean-Claude"],
+    ])(
+      "answers name_taken to another kind of %s, showing the one typed first",
+      async (_, first, again) => {
+        const { friends, draft } = await draftOf2027();
+        await picks(friends, draft, [first]);
+        expect(await pick(friends.Ana, draft, 2, again)).toStrictEqual(TAKEN);
+        expect(await storedPicks()).toStrictEqual([
+          { number: 1, name: first, by: "Caio" },
+        ]);
+        const board = readTurns(await openBoard(friends.Ana, "2027"));
+        expect(board.turns[0]).toStrictEqual(["Caio", first]);
+        expect(board.turnLine).toContain("É a sua vez!");
+      },
+    );
+
     it("answers name_taken to the friend who saved the name, on a later turn", async () => {
       const { friends, draft } = await draftOf2027();
       await picks(friends, draft, ["Elis", "Ana Maria", "Cartola", "Pelé"]);
