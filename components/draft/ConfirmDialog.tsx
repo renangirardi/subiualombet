@@ -1,13 +1,7 @@
 "use client";
 
-import {
-  useEffect,
-  useId,
-  useState,
-  type ReactNode,
-  type RefObject,
-} from "react";
-import { messages } from "@/lib/messages/messages";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { ConfirmButtons } from "./ConfirmButtons";
 import styles from "./draft.module.css";
 import { useModal } from "./useModal";
 
@@ -42,45 +36,6 @@ type Props = ConfirmState & {
   confirmLabel: string;
   icon: ReactNode;
 };
-
-type ButtonsProps = Props & {
-  /** Closes the way back. */
-  held: boolean;
-  /** The button of the safe action, which takes the focus. */
-  safe: RefObject<HTMLButtonElement | null>;
-};
-
-/** Confirm, or go back. */
-function ConfirmButtons(props: ButtonsProps) {
-  const { confirmLabel, icon, pending, held, onConfirm, onBack } = props;
-  const { safe } = props;
-  return (
-    <div className={styles.actions}>
-      <button
-        type="button"
-        className={styles.button}
-        aria-disabled={pending}
-        onClick={() => {
-          if (!pending) onConfirm();
-        }}
-      >
-        {icon}
-        {confirmLabel}
-      </button>
-      <button
-        ref={safe}
-        type="button"
-        className={styles.secondary}
-        aria-disabled={held}
-        onClick={() => {
-          if (!held) onBack();
-        }}
-      >
-        {messages.draft.back}
-      </button>
-    </div>
-  );
-}
 
 /** A question before a change, in a native modal dialog. */
 export function ConfirmDialog(props: Props) {
