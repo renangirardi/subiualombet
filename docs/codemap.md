@@ -109,7 +109,8 @@ The files to open first.
 - `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
 - `app/deathActions.ts` — server actions that record a death and undo the record
   (`app/changeDeath.ts`)
-- `app/names/page.tsx` — the registered names, the field that adds them and the search that removes (`app/readNames.ts`)
+- `app/names/page.tsx` — the registered names, the field that adds them and the search that removes
+  (`app/readNames.ts`)
 - `app/nameActions.ts` — server actions that register names and remove one
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
 - `app/api/home/route.ts` — the draft as `/` shows it, asked every 2 seconds
