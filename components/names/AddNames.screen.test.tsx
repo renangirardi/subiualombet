@@ -48,7 +48,11 @@ function open() {
     fireEvent.click(button);
   };
   /** Once the answer is on the page, the field takes text again. */
-  const answered = () => waitFor(() => expect(field.readOnly).toBe(false));
+  const answered = async () => {
+    await waitFor(() => expect(field.readOnly).toBe(false));
+    // The focus moves in an effect, which `waitFor` does not wait for.
+    await act(async () => {});
+  };
   const reply = async (result: AddNamesResult) => {
     await act(async () => answer(result));
     await answered();

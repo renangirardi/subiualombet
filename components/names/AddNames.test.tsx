@@ -37,7 +37,8 @@ describe("AddNames", () => {
     expect(screen.getByRole("status").textContent).toBe(
       `${text.added(1)} ${text.invalid(1)}`,
     );
-    expect(document.activeElement).toBe(field);
+    // The focus moves in an effect, which `waitFor` does not wait for.
+    await waitFor(() => expect(document.activeElement).toBe(field));
   });
 
   it("keeps the text when the call never arrives", async () => {
