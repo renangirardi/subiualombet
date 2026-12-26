@@ -12,6 +12,12 @@ const NAME_PROBLEMS = {
   undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
 } as const;
 
+/** Names in a sentence: "Caio, Ana e Duda". */
+const together = (names: string[]) =>
+  names.length === 1
+    ? names[0]
+    : `${names.slice(0, -1).join(", ")} e ${names.at(-1)}`;
+
 // Said on the screen and read out as one.
 const DISCONNECTED = [
   "Sem conexão com o draft. Esta página pode estar desatualizada.",
@@ -211,6 +217,31 @@ export const messages = {
       recordFailed: "Não foi possível registrar a morte. Tente novamente.",
       undoFailed: "Não foi possível desfazer o registro. Tente novamente.",
     },
+  },
+  scoreboard: {
+    heading: "Placar",
+    rules: "Cada acerto vale 1 ponto. Se for o capitão, vale 2.",
+    rulesBeforeChoice:
+      "Por enquanto, cada acerto vale 1 ponto. O ponto extra dos capitães aparece depois que você escolher o seu.",
+    noDeath: "Ninguém pontuou ainda.",
+    noDeathOver: (year: number) =>
+      `Zero a zero! Ninguém pontuou em ${year}, então os quatro venceram.`,
+    ahead: (names: string[]) =>
+      names.length === 1
+        ? `Na frente: ${together(names)}.`
+        : `Empatados na frente: ${together(names)}.`,
+    aheadWithoutCaptains: (names: string[]) => {
+      const said = names.length === 1 ? "Na frente" : "Empatados na frente";
+      return `${said}, sem o ponto extra dos capitães: ${together(names)}.`;
+    },
+    won: (year: number, names: string[]) => {
+      const said = names.length === 1 ? "Venceu" : "Venceram";
+      return `${said} em ${year}: ${together(names)}.`;
+    },
+    chooseFirst: (year: number) =>
+      `Quem venceu em ${year} aparece depois que você escolher o seu capitão.`,
+    place: (place: number) => `${place}º lugar`,
+    points: (points: number) => (points === 1 ? "1 ponto" : `${points} pontos`),
   },
   live: {
     disconnected: DISCONNECTED,

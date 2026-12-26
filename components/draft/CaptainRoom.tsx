@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { CaptainResult, CaptainView, OverView } from "@/lib/draft/captain";
 import { messages } from "@/lib/messages/messages";
+import { Scoreboard } from "../lists/Scoreboard";
 import { SeasonLists } from "../lists/SeasonLists";
 import { CaptainWays } from "./CaptainWays";
 import { ConfirmCaptain } from "./ConfirmCaptain";
@@ -17,6 +18,8 @@ type Props = {
   action: (formData: FormData) => Promise<CaptainResult>;
   /** Without them, the lists only show. */
   deaths?: DeathActions;
+  /** Whether the lists' year has ended. Without it, there is no scoreboard. */
+  yearOver?: boolean;
 };
 
 function headingOf(view: CaptainView) {
@@ -53,17 +56,19 @@ function Notices(props: {
   );
 }
 
-/** Once the draft is over: one's own part, and the four lists below it. */
+/** Once the draft is over: one's own part, the scoreboard and the four lists. */
 function Over(props: {
   view: OverView;
   actions?: DeathActions;
   deaths: DeathControls;
+  yearOver?: boolean;
   children: ReactNode;
 }) {
-  const { view, actions, deaths, children } = props;
+  const { view, actions, deaths, yearOver, children } = props;
   return (
     <div className={styles.draft}>
       {children}
+      {yearOver !== undefined && <Scoreboard view={view} yearOver={yearOver} />}
       {actions ? (
         <DeathLists view={view} actions={actions} deaths={deaths} />
       ) : (
@@ -77,7 +82,8 @@ function Over(props: {
  * A year's lists and captains page. It goes around every view of it, so that a message
  * outlives the names it was about.
  */
-export function CaptainRoom({ view, action, deaths: actions }: Props) {
+export function CaptainRoom(props: Props) {
+  const { view, action, deaths: actions, yearOver } = props;
   const startedAt = "startedAt" in view ? view.startedAt : null;
   const { confirming, pending, problem, choose, confirm, back } =
     useCaptainChoice(action, startedAt);
@@ -101,7 +107,7 @@ export function CaptainRoom({ view, action, deaths: actions }: Props) {
       <h1>{headingOf(view)}</h1>
       <Notices message={atTop && message} replaced={replaced} reason={reason} />
       {view.kind === "over" && (
-        <Over view={view} actions={actions} deaths={deaths}>
+        <Over view={view} actions={actions} deaths={deaths} yearOver={yearOver}>
           {view.own && (
             <OwnCaptainSection
               own={view.own}
