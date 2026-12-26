@@ -474,7 +474,7 @@
     {
       "slug": "season-lists",
       "brief": "docs/features/season-lists.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T00:17:45Z",
       "baseline": {
         "recordedAt": "2026-12-26T00:13:40Z",
@@ -496,9 +496,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "First review clean of blocking findings, 2026-12-26; its two minor findings (the test of the wide page, a comment in components/draft/CaptainLink.tsx) were fixed without another review pass, by the developer's choice. The unused .said rule in components/draft/captain.module.css stays, because the Brief holds its test. scoreboard and season-history must keep the rule on who sees a captain (docs/features/captain-choice.md, \"What the page shows\"). Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": []
