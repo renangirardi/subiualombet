@@ -29,7 +29,6 @@ import {
   tick,
   turnLine,
   turnTab,
-  type,
   update,
   setUpFakeRoute,
 } from "@/testing/liveDraft.harness";
@@ -147,7 +146,6 @@ describe("live-draft-room criterion 2: the page that asks", () => {
   it("pauses at 30 minutes although the friend types and presses", async () => {
     drawLive(boardOf());
     for (let minute = 0; minute < 30; minute += 1) {
-      type(pickField()!, `Pelé ${minute}`);
       await choose(`Pelé ${minute}`);
       await press("Voltar");
       expect(onScreen(TEXTS.paused)).toBeNull();

@@ -28,9 +28,16 @@ import {
 } from "@/testing/correctionBoard.harness";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog } from "@/testing/fakeDialog";
+import {
+  chooseFromList,
+  openList,
+  searchField,
+  useFakeNames,
+} from "@/testing/pickList.harness";
 
 describe("pick-correction criterion 2: the dialog", () => {
   useFakeDialog();
+  useFakeNames();
   endOpenCalls();
 
   it("sends the correction on Salvar", async () => {
@@ -181,27 +188,25 @@ describe("pick-correction criterion 2: the dialog", () => {
     expect(dialog()).toBeNull();
   });
 
-  it("leaves the pick field's text and message as they were", async () => {
+  it("leaves the search text and the pick's message as they were", async () => {
     pickAction.mockReset().mockResolvedValue({ problem: "name_taken" });
     const own = { picks: ["A", "B", "C", "D", "E", "F", "G"], onTurn: true };
     const { show } = draw(answers(null), own);
-    const pickField = () =>
-      screen.getByLabelText<HTMLInputElement>("Nome da pessoa famosa");
-    fireEvent.change(pickField(), { target: { value: "Gal" } });
-    fireEvent.click(button("Escolher este nome"));
+    await chooseFromList("Gal");
     await act(async () => {
       fireEvent.click(button("Confirmar escolha"));
     });
     const pickMessage = alert()!.textContent;
     fireEvent.click(correct("A"));
-    expect(field().id).not.toBe(pickField().id);
+    expect(field().id).not.toBe(button("Escolher um nome").id);
     fireEvent.click(back());
     fireEvent.click(correct("A"));
     type("Á");
     await press(() =>
       show(board({ ...own, picks: ["Á", "B", "C", "D", "E", "F", "G"] })),
     );
-    expect(pickField().value).toBe("Gal");
     expect(alert()!.textContent).toBe(pickMessage);
+    await openList();
+    expect(searchField().value).toBe("Gal");
   });
 });

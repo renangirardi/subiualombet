@@ -1,0 +1,75 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { normalizePickName } from "@/lib/draft/pickName";
+import type { IndexedName } from "@/lib/names/searchNames";
+import type { RegisterName } from "./PickProvider";
+
+type Options = {
+  register: RegisterName;
+  /** Asks for the names again; null when they did not come. */
+  ask: () => Promise<IndexedName[] | null>;
+  /** The normalized names picked in the draft. */
+  picked: ReadonlySet<string>;
+  onChoose: (name: string) => void;
+  /** Called when the names were asked again and none could be chosen. */
+  onStay: () => void;
+};
+
+function send(name: string, register: RegisterName) {
+  const data = new FormData();
+  data.set("names", name);
+  // A call that never reaches the server is a failed one.
+  return register(data).catch(() => ({ problem: "failed" as const }));
+}
+
+/** Registering the searched name from the list, then choosing it. */
+export function useRegisterName(options: Options) {
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const busy = useRef(false);
+  const open = useRef(false);
+  // Read when the answer arrives, which may be renders later.
+  const latest = useRef(options);
+  useLayoutEffect(() => {
+    latest.current = options;
+  });
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+    };
+  }, []);
+
+  /** Someone registered it meanwhile: chosen with the spelling there is. */
+  async function chooseRegistered(name: string) {
+    const names = await latest.current.ask();
+    if (!open.current) return;
+    const normalized = normalizePickName(name);
+    const found = names?.find((each) => each.normalized === normalized);
+    const { picked, onChoose, onStay } = latest.current;
+    if (found && !picked.has(normalized)) onChoose(found.name);
+    else onStay();
+  }
+
+  async function run(name: string) {
+    if (busy.current) return;
+    busy.current = true;
+    setPending(true);
+    setFailed(false);
+    const answer = await send(name, latest.current.register);
+    if (answer.problem === "signed_out") return window.location.replace("/");
+    // A closed list opens nothing. The name stays registered.
+    if (!open.current) return;
+    if (answer.problem === null && answer.added === 1) {
+      latest.current.onChoose(name);
+    } else if (answer.problem === null && answer.repeated.length > 0) {
+      await chooseRegistered(name);
+    } else {
+      setFailed(true);
+    }
+    busy.current = false;
+    setPending(false);
+  }
+
+  const forget = () => setFailed(false);
+  return { pending, failed, run, forget };
+}

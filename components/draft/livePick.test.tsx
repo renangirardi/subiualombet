@@ -16,12 +16,15 @@ import {
   heading,
   holdAction,
   onScreen,
+  openList,
   pickAction,
   pickField,
   press,
   queryButton,
+  search,
+  searchField,
+  searchKept,
   turnLine,
-  type,
   update,
   setUpFakeRoute,
 } from "@/testing/liveDraft.harness";
@@ -82,9 +85,9 @@ describe("live-draft-room criterion 3: the confirmation stays open", () => {
     await choose("Pelé");
     await update(boardOf({ own: 4, picks: [...three, "Zico"] }));
     expect(dialog()).not.toBeNull();
-    expect(pickField()!.value).toBe("");
     await press("Voltar");
-    expect(focused()).toBe(button("Escolher este nome"));
+    expect(focused()).toBe(button("Escolher um nome"));
+    expect(await searchKept()).toBe("");
   });
 
   it("when another friend signs in on this browser, and sending gets `failed`", async () => {
@@ -99,16 +102,17 @@ describe("live-draft-room criterion 3: the confirmation stays open", () => {
   });
 });
 
-describe("live-draft-room criterion 3: the pick field", () => {
+describe("live-draft-room criterion 3: the search text", () => {
   it("keeps its text, caret and focus through updates of the same turn", async () => {
     drawLive(boardOf());
-    const field = pickField()!;
-    type(field, "Pelé Arantes");
+    await openList();
+    const field = searchField();
+    search("Pelé Arantes");
     field.focus();
     field.setSelectionRange(2, 4);
     await update(boardOf({ names: ["Caio S.", "Ana", "Duda", "Bia"] }));
     await update(boardOf({ names: ["Caio S.", "Ana B.", "Duda", "Bia"] }));
-    expect(pickField()).toBe(field);
+    expect(searchField()).toBe(field);
     expect(field.value).toBe("Pelé Arantes");
     expect([field.selectionStart, field.selectionEnd]).toEqual([2, 4]);
     expect(focused()).toBe(field);
@@ -120,24 +124,28 @@ describe("live-draft-room criterion 3: the pick field", () => {
     ["another friend signs in", boardOf({ own: 2 })],
   ])("goes, with its text, when %s", async (_, board) => {
     drawLive(boardOf());
-    type(pickField()!, "Pelé");
+    await openList();
+    search("Pelé");
+    await press("Voltar");
     await update(board);
     expect(pickField()).toBeNull();
     await update(boardOf({ startedAt: AGAIN }));
-    expect(pickField()!.value).toBe("");
+    expect(await searchKept()).toBe("");
   });
 
   it("appears, empty, for the friend who signs in on their turn", async () => {
     drawLive(boardOf({ own: 2 }));
     await update(boardOf({ own: 1 }));
-    expect(pickField()!.value).toBe("");
     expect(onScreen(TEXTS.yourTurn)).not.toBeNull();
-    expect(queryButton("Escolher este nome")).not.toBeNull();
+    expect(queryButton("Escolher um nome")).not.toBeNull();
+    expect(await searchKept()).toBe("");
   });
 });
 
 describe("live-draft-room criterion 3: the messages of a pick", () => {
-  async function refused(problem: "name_taken" | "turn_over" | "undone") {
+  async function refused(
+    problem: "name_taken" | "not_registered" | "turn_over" | "undone",
+  ) {
     const view = drawLive(boardOf());
     await choose("Pelé");
     const answer = holdAction(pickAction);
@@ -162,9 +170,12 @@ describe("live-draft-room criterion 3: the messages of a pick", () => {
     expect(alert()).toBeNull();
   });
 
-  it("about the typed text goes at the turn's change too", async () => {
-    drawLive(boardOf());
-    await choose("  ");
+  it("`not_registered` goes at the turn's change too", async () => {
+    await refused("not_registered");
+    expect(alert()).toBe(
+      "Este nome não está na lista. Escolha outro ou cadastre este.",
+    );
+    await update(rename);
     expect(alert()).not.toBeNull();
     await update(taken);
     expect(alert()).toBeNull();

@@ -46,7 +46,7 @@ const turns = () =>
     .getAllByRole("list")
     .flatMap((list) => within(list).getAllByRole("listitem"));
 
-const field = () => screen.queryByLabelText("Nome da pessoa famosa");
+const field = () => screen.queryByRole("button", { name: "Escolher um nome" });
 
 describe("draft-picks criterion 1: the board table", () => {
   it.each<[number, boolean, string[]]>([

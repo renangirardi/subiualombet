@@ -5,6 +5,7 @@ import { LiveDraft } from "@/components/draft/LiveDraft";
 import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
 import { messages } from "@/lib/messages/messages";
 import { correctAction, pickAction } from "../../../draftActions";
+import { addNamesAction } from "../../../nameActions";
 import { readDraftBoard } from "../../../readDraftState";
 import { readFriend } from "../../../readFriend";
 import { unavailableView } from "../../../unavailableView";
@@ -31,6 +32,7 @@ export default async function DraftPage({ params }: Props) {
         page={{ board }}
         pickAction={pickAction}
         correctAction={correctAction}
+        namesAction={addNamesAction}
       />
     </NightView>
   );

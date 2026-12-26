@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { CorrectionResult, PickResult } from "@/lib/draft/draftState";
 import { showsPick, type Shown } from "@/lib/draft/liveBoard";
+import type { AddNamesResult } from "@/lib/names/nameSaving";
 import type { CorrectionAnswer } from "./useCorrection";
 
 type Action<Result> = (formData: FormData) => Promise<Result>;
@@ -10,6 +11,7 @@ type Options = {
   duringCall: <Result>(call: () => Promise<Result>) => Promise<Result>;
   pickAction: Action<PickResult>;
   correctAction: Action<CorrectionResult>;
+  namesAction: Action<AddNamesResult>;
 };
 
 const read = (data: FormData) => ({
@@ -76,5 +78,9 @@ export function useLiveActions(options: Options) {
     return { problem, outdated };
   }
 
-  return { pick, correct, ownSave: ownSaves.has };
+  /** Registering from the list: its answer may bring a page too. */
+  const register = (data: FormData): Promise<AddNamesResult> =>
+    answerOf(options.namesAction, data);
+
+  return { pick, correct, register, ownSave: ownSaves.has };
 }

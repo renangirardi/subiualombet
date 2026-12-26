@@ -23,7 +23,7 @@ type Props = {
   ownPosition?: number | null;
 };
 
-/** A year's draft turn by turn, with the field of the friend on turn. */
+/** A year's draft turn by turn, with the button of the friend on turn. */
 export function DraftBoard(props: Props) {
   const { year, startedAt, players, picks, onTurn } = props;
   const { ownPosition = null } = props;
@@ -39,11 +39,12 @@ export function DraftBoard(props: Props) {
         {turn && <p>{messages.board.snake}</p>}
         {field && (
           <PickField
-            // Another turn or draft gets another, empty field.
+            // Another turn or draft gets another, with an empty search.
             key={`${startedAt} ${turn.number}`}
             year={year}
             startedAt={startedAt}
             number={turn.number}
+            picks={picks}
           />
         )}
         {!turn && <CaptainLink year={year} />}

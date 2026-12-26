@@ -94,8 +94,7 @@ export const messages = {
     noYear: "Este endereço não é de nenhum draft.",
   },
   pick: {
-    label: "Nome da pessoa famosa",
-    choose: "Escolher este nome",
+    choose: "Escolher um nome",
     confirmQuestion: "Confirmar esta escolha?",
     confirmHint: "Confira se está escrito certo.",
     confirm: "Confirmar escolha",
@@ -104,7 +103,29 @@ export const messages = {
       name_taken: "Este nome já foi escolhido neste draft. Escolha outro.",
       turn_over:
         "Essa vez já tinha um nome salvo. O draft abaixo está atualizado.",
+      not_registered:
+        "Este nome não está na lista. Escolha outro ou cadastre este.",
       failed: "Não foi possível salvar a escolha. Tente novamente.",
+    },
+    list: {
+      title: "Escolha um nome",
+      search: "Buscar um nome",
+      loading: "Carregando os nomes…",
+      total: (total: number) =>
+        total === 1 ? "1 nome" : `${count(total)} nomes`,
+      found: (found: number) => {
+        if (found === 0) return "Nenhum nome encontrado.";
+        if (found === 1) return "1 nome encontrado.";
+        return `${count(found)} nomes encontrados.`;
+      },
+      empty: "Ainda não há nomes cadastrados. Escreva um nome para cadastrar.",
+      picked: "Já escolhido",
+      loadFailed: "Não foi possível carregar os nomes.",
+      retry: "Tentar de novo",
+      register: (name: string) => `Cadastrar e escolher “${name}”`,
+      registerHint:
+        "Confira a grafia: ainda não dá para corrigir nem remover um nome da lista.",
+      registerFailed: "Não foi possível cadastrar o nome. Tente novamente.",
     },
   },
   correction: {
@@ -175,8 +196,7 @@ export const messages = {
   names: {
     title: "Nomes de famosos",
     tabTitle: "Nomes de famosos · subiualombet",
-    intro:
-      "Uma lista dos quatro. Por enquanto, no draft os nomes ainda são digitados.",
+    intro: "Uma lista dos quatro. É dela que saem os nomes do draft.",
     label: "Nomes para cadastrar",
     hint: "Escreva um nome por linha, sem números nem marcadores.",
     check: "Confira antes: ainda não dá para corrigir nem remover um nome.",

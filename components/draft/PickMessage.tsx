@@ -5,11 +5,11 @@ import styles from "./draft.module.css";
 import { usePickControls } from "./PickProvider";
 
 /** What went wrong with the last pick, if anything. */
-export function PickMessage({ id }: { id?: string }) {
+export function PickMessage() {
   const { problem } = usePickControls();
   if (!problem) return null;
   return (
-    <p id={id} role="alert" className={styles.message}>
+    <p role="alert" className={styles.message}>
       {messages.pick.problems[problem]}
     </p>
   );

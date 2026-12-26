@@ -11,6 +11,15 @@ import type {
 } from "@/lib/draft/draftState";
 import type { Shown } from "@/lib/draft/liveBoard";
 import { nextTurn } from "@/lib/draft/turnPosition";
+import type { AddNamesResult } from "@/lib/names/nameSaving";
+import {
+  chooseFromList,
+  forgetNames,
+  namesResponse,
+  searchField,
+} from "@/testing/pickList.harness";
+
+export { openList, search, searchField } from "@/testing/pickList.harness";
 
 export const STARTED = "2027-01-05T12:00:00.000Z";
 export const AGAIN = "2027-01-05T12:05:00.000Z";
@@ -72,6 +81,8 @@ export const onTheWay = () =>
   requests.filter((each) => !each.answered && !each.signal.aborted);
 
 function fakeFetch(url: string, init: RequestInit): Promise<unknown> {
+  // The list's names are answered at once, apart from the board's requests.
+  if (url === "/api/names") return namesResponse();
   return new Promise((resolve, reject) => {
     const held: Held = {
       url,
@@ -122,6 +133,7 @@ export function setUpFakeRoute(): void {
     vi.useFakeTimers();
     began = Date.now();
     requests.length = 0;
+    forgetNames();
     visibility = "visible";
     Object.defineProperty(document, "visibilityState", {
       configurable: true,
@@ -130,6 +142,7 @@ export function setUpFakeRoute(): void {
     vi.stubGlobal("fetch", vi.fn(fakeFetch));
     pickAction.mockReset().mockResolvedValue({ problem: null });
     correctAction.mockReset().mockResolvedValue({ problem: null });
+    namesAction.mockReset().mockResolvedValue({ problem: "failed" });
   });
   // React ties every later transition to one that never ends.
   afterEach(async () => {
@@ -144,6 +157,7 @@ export function setUpFakeRoute(): void {
 export const pickAction = vi.fn<(data: FormData) => Promise<PickResult>>();
 export const correctAction =
   vi.fn<(data: FormData) => Promise<CorrectionResult>>();
+export const namesAction = vi.fn<(data: FormData) => Promise<AddNamesResult>>();
 
 const open = new Set<() => void>();
 
@@ -176,6 +190,7 @@ export function drawLive(board: Shown, options: Options = {}) {
       page={{ board: shown }}
       pickAction={pickAction}
       correctAction={correctAction}
+      namesAction={namesAction}
     />
   );
   const view = render(tree(board), { reactStrictMode: strict });
@@ -205,8 +220,9 @@ export const alert = () => screen.queryByRole("alert")?.textContent ?? null;
 export const turnLine = () => document.getElementById(TURN_LINE_ID);
 export const heading = () => screen.getByRole("heading", { level: 1 });
 export const focused = () => document.activeElement;
+/** The button that opens the list, where the pick field was. */
 export const pickField = () =>
-  screen.queryByLabelText<HTMLInputElement>("Nome da pessoa famosa");
+  screen.queryByRole<HTMLButtonElement>("button", { name: "Escolher um nome" });
 export const correctionField = () =>
   screen.getByLabelText<HTMLInputElement>("Nome corrigido");
 
@@ -223,10 +239,15 @@ export async function press(name: string): Promise<void> {
   });
 }
 
-/** Opens the confirmation of a pick of this name. */
-export async function choose(name: string): Promise<void> {
-  type(pickField()!, name);
-  await press("Escolher este nome");
+/** Opens the confirmation of a pick of this name, chosen from the list. */
+export const choose = (name: string): Promise<void> => chooseFromList(name);
+
+/** The search text, read by opening the list and leaving it. */
+export async function searchKept(): Promise<string> {
+  await press("Escolher um nome");
+  const text = searchField().value;
+  await press("Voltar");
+  return text;
 }
 
 /** Opens the correction of this saved name, with this typed in it. */
