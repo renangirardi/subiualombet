@@ -90,6 +90,7 @@ describe("draft-picks: what follows a pick", () => {
     expect(screen.getByRole("alert").textContent).toBe(
       "Este nome já foi escolhido neste draft. Escolha outro.",
     );
+    expect(screen.getByRole("alert").nextElementSibling).toBe(choose());
     expect(focused()).toBe(choose());
     await expectNoA11yViolations(container);
     expect(await searchKept()).toBe("Pelé");
@@ -105,6 +106,19 @@ describe("draft-picks: what follows a pick", () => {
       "Não foi possível salvar a escolha. Tente novamente.",
     );
     expect(focused()).toBe(choose());
+    expect(await searchKept()).toBe("Pelé");
+  });
+
+  it("tells of a name not registered right before the button, which takes focus", async () => {
+    const { container } = draw(answers("not_registered"));
+    await pick();
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toBe(
+      "Este nome não está na lista. Escolha outro ou cadastre este.",
+    );
+    expect(alert.nextElementSibling).toBe(choose());
+    expect(focused()).toBe(choose());
+    await expectNoA11yViolations(container);
     expect(await searchKept()).toBe("Pelé");
   });
 

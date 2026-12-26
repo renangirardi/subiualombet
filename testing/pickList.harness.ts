@@ -54,3 +54,39 @@ export async function chooseFromList(name: string, text = name): Promise<void> {
     fireEvent.click(screen.getByRole("button", { name }));
   });
 }
+
+export type NamesRequest = {
+  init: RequestInit;
+  signal: AbortSignal;
+  /** Answers with these names, even once the request was abandoned. */
+  answer: (...names: string[]) => Promise<void>;
+  respond: (status: number, body?: unknown) => Promise<void>;
+  lose: () => Promise<void>;
+};
+
+/**
+ * From now on holds each request for the names, to be answered by the test, and
+ * returns those made. Any other address goes where it went before.
+ */
+export function holdNames(): NamesRequest[] {
+  const asked: NamesRequest[] = [];
+  const others = globalThis.fetch;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((url: string, init: RequestInit) => {
+      if (url !== "/api/names") return others(url, init);
+      return new Promise((resolve, reject) => {
+        const respond = (status: number, body?: unknown) =>
+          act(async () => resolve({ status, json: async () => body }));
+        asked.push({
+          init,
+          signal: init.signal!,
+          respond,
+          answer: (...names) => respond(200, { names }),
+          lose: () => act(async () => reject(new TypeError("Failed to fetch"))),
+        });
+      });
+    }),
+  );
+  return asked;
+}
