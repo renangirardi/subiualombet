@@ -56,7 +56,7 @@ Each entry: one to two sentences, tagged with a status.
 
 ### Later
 
-- **death-record** (`planned`): Any friend can confirm the death of a listed person. The date is
+- **death-record** (`in-progress`): Any friend can confirm the death of a listed person. The date is
   pre-filled with today and can be changed.
 - **unlisted-death** (`planned`): Friends can also record the death of someone who was not on the
   initial lists.
