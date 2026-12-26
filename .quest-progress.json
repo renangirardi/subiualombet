@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T23:42:00Z",
+  "updatedAt": "2026-12-26T23:41:29Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -757,18 +757,22 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "Minor: components/draft/Announcement.tsx:34-40, leaving the page with the dialog open runs giveFocusBack on the next page, whose h1 gets the focus. Give the focus back only while something of the draft page that outlives the dialog is still connected; test it by swapping LiveDraft for another page with an h1; correct the 'Back button' row and the paragraph below the table in docs/accessibility.md.",
+        "Minor: components/draft/useNewPicks.ts:19-32, the comment gives the wrong reason. The effect gives the order; the microtask is there only for the lint rule react-hooks/set-state-in-effect. Correct the comment, keep the code."
+      ]
     }
   ],
   "deploys": [
