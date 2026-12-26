@@ -189,7 +189,8 @@ stored records use the disposable Postgres. "By hand" results go in `docs/access
    Costa", not registered, is registered with one press and shown in the confirmation; confirming
    saves it, and after "Voltar" the list has it. When Bia registers "Pelé" after Caio opened the
    list and he registers "PELE", one row exists and his confirmation shows "Pelé". A second press
-   while one is on its way sends nothing. An answer after the dialog closed opens nothing.
+   while one is on its way sends nothing for 10 seconds, also after closing and reopening the list;
+   after that, only the last one sent counts. An answer after the dialog closed opens nothing.
 5. **Around the open list.** Each row of "What happens around the open list" holds, on a page whose
    updates are held. Focus on a name survives a correction that takes it. Nothing is announced while
    the list is open. No update calls for a scroll.
