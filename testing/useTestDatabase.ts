@@ -17,6 +17,7 @@ export function useTestDatabase(): void {
     await getDb().pick.deleteMany();
     await getDb().season.deleteMany();
     await getDb().user.deleteMany();
+    await getDb().famousName.deleteMany();
   });
   afterEach(() => vi.unstubAllEnvs());
   afterAll(async () => {
