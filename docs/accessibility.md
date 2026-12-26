@@ -371,3 +371,38 @@ made-up names and a local database, at 360 and 1280 px, on Node 24. Not repeated
 Not checked: a screen reader, so that the result is spoken is still to be heard; axe on the
 over-the-limit message; the built app, Safari, Firefox, a real phone, forced colors, 180 px wide and
 enlarged text.
+
+## Pick from a list, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/pick-from-list.md`, with
+two or more made-up friends, made-up names and a local database, on Node 24, at 360x740,
+360x360 and 1280x800. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| 1,000 names, one of 80 characters without spaces: the list and its count at 360 px, no sideways scroll | Pass |
+| The 80-character name in the list (360 and 1280 px), the confirmation and the register button (360 px): it wraps | Pass |
+| Typing with 1,000 names, processor slowed 4 times: 22 to 44 ms from a key to the next frame | Pass |
+| The same, deleting back to all 1,000 names: up to 326 ms | Noted |
+| Search by words, in any order, case, accents and spaces; none found; 81 characters | Pass |
+| 360x360, as under a phone's keyboard: the list scrolls to the last name | Pass |
+| 360x360 with the register button: the names keep two rows, and the dialog itself scrolls | Noted |
+| 360x360: a focused 80-character name is taller than the list, so its end is out of view | Noted |
+| By keyboard alone: open, search, Tab to a name, confirmation, "Voltar" and Escape, focus on the button | Pass |
+| Enter in the search chooses nothing; the kept text is selected on reopening; Escape twice closes | Pass |
+| Focus ring on the field, the names (drawn inside) and the buttons | Pass |
+| A picked name: "Já escolhido", it takes focus, pressing it does nothing | Pass |
+| Register and choose, also one another friend registered meanwhile, with their spelling | Pass |
+| Names not loaded (no network; no answer at 10 seconds): message, then "Tentar de novo" | Pass |
+| Registering fails: message, focus on the button; on its way: field read-only; after closing, nothing opens | Pass |
+| A name deleted from the database: `not_registered`, focus on "Escolher um nome" | Pass |
+| A correction takes the focused name: the mark appears and the focus stays | Pass |
+| The turn picked on another device, another friend's sign-in, an undo, a newer draft: list closes, message and focus of the Brief | Pass |
+| A lost session, on opening, with the list open and on registering: `/` | Pass |
+| axe (WCAG 2 A and AA): waiting, failed, names, none found with the button, too long, registering failed, the page with `not_registered` | No violations |
+| JavaScript off: the board shows; the button does nothing | Pass |
+
+Not checked: a screen reader, so that the count is spoken is still to be heard; a real phone, so
+neither its keyboard over the dialog nor the lag there; axe on the dialog with nothing registered;
+the disconnected and paused notices with the list open; the built app, Safari, Firefox, forced
+colors, 180 px wide and enlarged text.

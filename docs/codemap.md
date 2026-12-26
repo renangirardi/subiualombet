@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-26 by Artificer (name-register).
+> of truth. Updated 2026-12-26 by Artificer (pick-from-list).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -11,13 +11,13 @@
 | `lib/logging/` | JSON log lines | — |
 | `lib/config/` | Validated environment variables | — |
 | `lib/draft/` | Draft rules as pure functions, names included, and the draft's types | — |
-| `lib/names/` | The registered names: lines read, rows saved, order shown | `lib/draft/` |
+| `lib/names/` | The registered names: lines read, rows saved, order shown, search | `lib/draft/` |
 | `lib/contracts/` | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | — |
 | `lib/friends/` | Friends' initials, from their names | — |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/names/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
-| `hooks/` | Live season and `/` state by polling | `lib/contracts/`, `lib/draft/` |
+| `hooks/` | Live state by polling, the names asked, the visible viewport | `lib/{contracts,draft,names}/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
 | `components/draft/` | Draft UI: order to captains | `components/{art,lists}/`, `hooks/`, see ¹ |
@@ -28,13 +28,14 @@
 | `testing/` | Test helpers and fakes | `app/`, see ³ |
 | `scripts/` | Project checks run by CI and the hooks | `lib/auth/`, `lib/messages/`, see ² |
 
-¹ Also `lib/draft/`, `lib/contracts/`, `lib/messages/` and `styles/`; never `lib/db/`,
+¹ Also `lib/draft/`, `lib/contracts/`, `lib/messages/` and `styles/`, and `lib/names/` in
+`components/draft/`; never `lib/db/`,
 `lib/auth/` or `lib/config/`, which are server-only.
 
 ² `checkPublishedApp.mjs` loads `lib/auth/testCookie.ts` and `lib/messages/messages.ts` with plain
 Node, so both must stay free of imports. It also starts the built app.
 
-³ Also `components/draft/`, `hooks/`, `lib/{auth,db,draft,messages}/` and `prisma/`.
+³ Also `components/draft/`, `hooks/`, `lib/{auth,db,draft,messages,names}/` and `prisma/`.
 
 ⁴ Also `lib/messages/`, `lib/names/` and `styles/`; never the server-only folders of ¹.
 
@@ -66,6 +67,10 @@ The files to open first.
 - `name-register` — `components/names/NameRegister.tsx`, `components/names/useAddNames.ts`,
   `lib/names/readNameLines.ts`, `lib/names/nameSaving.ts`, `lib/db/names.ts`,
   `components/names/NamesLink.tsx` (the way in from `/`)
+- `pick-from-list` — `components/draft/PickList.tsx`, `components/draft/PickSearch.tsx`,
+  `components/draft/useRegisterName.ts`, `components/draft/usePickList.ts`,
+  `lib/names/searchNames.ts`, `lib/draft/listClosing.ts`, `hooks/useRegisteredNames.ts`,
+  `app/api/names/route.ts`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/BackLink.tsx`,
   `components/draft/draft.module.css`
@@ -89,6 +94,7 @@ The files to open first.
 - `app/nameActions.ts` — server action that registers names
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
 - `app/api/home/route.ts` — the draft as `/` shows it, asked every 2 seconds
+- `app/api/names/route.ts` — the registered names, asked as the list of a pick opens
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
 - `app/api/health/route.ts` — health check
 

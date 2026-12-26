@@ -368,6 +368,8 @@ A local restart does not sign you out: the session lives in the cookie, for 30 d
 
 The names to choose from are registered on the app's `/names` page, opened from **Nomes de
 famosos** on the first page. A new database has none.
+A draft accepts only registered names, so the list goes in before it; a missing name can be
+registered during one's turn, from the list the draft page opens.
 
 ### Paste the initial list
 
