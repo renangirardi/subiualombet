@@ -1,6 +1,12 @@
 // Criteria 5 and 6 of docs/features/name-register.md for the whole page: what is
 // on it, in which order, and its automated accessibility checks.
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { NightView } from "@/components/auth/NightView";
 import type { AddNamesResult } from "@/lib/names/nameSaving";
@@ -13,26 +19,31 @@ vi.mock("next/navigation", () => ({
 
 const INTRO = "Uma lista dos quatro. É dela que saem os nomes do draft.";
 const HINT =
-  "Escreva um nome por linha, sem números nem marcadores. Confira antes: ainda não dá para corrigir nem remover um nome.";
-const RELOAD = "Para ver nomes que os outros cadastraram, recarregue a página.";
+  "Escreva um nome por linha, sem números nem marcadores. Confira antes: para corrigir, só removendo e cadastrando.";
+const RELOAD =
+  "Para ver o que os outros cadastraram ou removeram, recarregue a página.";
 const NONE = "Ainda não há nomes cadastrados.";
 
 const page = (names: string[], result: AddNamesResult) => (
   <NightView>
-    <NameRegister names={names} action={async () => result} />
+    <NameRegister
+      names={names}
+      action={async () => result}
+      removeAction={async () => ({ problem: null })}
+    />
   </NightView>
 );
 
 const field = () => screen.getByRole<HTMLTextAreaElement>("textbox");
+// The form's own status: the page has a second one, below the search.
+const status = () => within(field().closest("form")!).getByRole("status");
 
 async function send(typed: string) {
   fireEvent.change(field(), { target: { value: typed } });
   fireEvent.click(screen.getByRole("button", { name: "Cadastrar" }));
   await waitFor(() => {
     expect(field().readOnly).toBe(false);
-    expect(
-      screen.queryByRole("alert") ?? screen.getByRole("status").firstChild,
-    ).not.toBeNull();
+    expect(screen.queryByRole("alert") ?? status().firstChild).not.toBeNull();
   });
 }
 
@@ -67,7 +78,7 @@ describe("name-register: the page", () => {
       screen.getByRole("heading", { level: 1, name: "Nomes de famosos" }),
       screen.getByText(INTRO),
       field(),
-      screen.getByRole("status"),
+      status(),
       screen.getByRole("button", { name: "Cadastrar" }),
       screen.getByRole("link"),
       screen.getByRole("heading", { level: 2, name: "2 nomes cadastrados" }),
@@ -106,8 +117,7 @@ describe("name-register: the page", () => {
       const { container } = render(page(["Bia Teste"], result));
       await send(typed);
       const message =
-        screen.queryByRole("alert")?.textContent ||
-        screen.getByRole("status").textContent;
+        screen.queryByRole("alert")?.textContent || status().textContent;
       expect(message).toBeTruthy();
       expect(described()).toEqual(tied ? [HINT, message] : [HINT]);
       expect(field().getAttribute("aria-invalid")).toBe(tied ? "true" : null);
@@ -119,7 +129,7 @@ describe("name-register: the page", () => {
     const { rerender } = render(page([], SAVED));
     await send("Ana Teste");
     rerender(page(["Ana Teste"], SAVED));
-    expect(screen.getByRole("status").textContent).toBe("1 nome cadastrado.");
+    expect(status().textContent).toBe("1 nome cadastrado.");
     expect(screen.getByRole("listitem").textContent).toBe("Ana Teste");
     expect(screen.getByText(INTRO)).toBeDefined();
   });
