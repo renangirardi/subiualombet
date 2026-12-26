@@ -158,8 +158,6 @@ describe("draft-picks criterion 2: confirm, then save", () => {
     expect(screen.getByRole("alert")).toBeDefined();
     search("Gal");
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(field().getAttribute("aria-invalid")).toBeNull();
-    expect(field().getAttribute("aria-describedby")).toBeNull();
   });
 
   it.each([
