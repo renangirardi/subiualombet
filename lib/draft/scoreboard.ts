@@ -58,15 +58,17 @@ export function scoreboard(view: OverView, yearOver: boolean): Scoreboard {
     player: friend.player,
     points: pointsOf(friend, dead),
   }));
+  // A new array, sorted in place: `toSorted` is missing from Firefox 111 to 114,
+  // which the build supports.
   const standings = scored
-    .toSorted((a, b) => b.points - a.points)
     .map((each) => ({
       ...each,
       place:
         dead.size === 0
           ? null
           : 1 + scored.filter((other) => other.points > each.points).length,
-    }));
+    }))
+    .sort((a, b) => b.points - a.points);
   return {
     standings,
     verdict: verdictOf(standings, choosing, yearOver),

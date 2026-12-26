@@ -169,7 +169,7 @@ describe("scoreboard criterion 6: what is read", () => {
 });
 
 describe("scoreboard: the highlighted friends", () => {
-  /** The names whose item is drawn unlike the last one, which never leads. */
+  /** The names whose item has the class `.first`. */
   function lit(view: ReturnType<typeof overOf>, yearOver: boolean) {
     const { container, unmount } = render(
       <Scoreboard view={view} yearOver={yearOver} />,
