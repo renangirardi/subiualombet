@@ -638,7 +638,7 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
           "status": "pending",
@@ -648,7 +648,8 @@
           "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "note": "Cancelled by the developer on 2026-12-26, during Sentinel's step, to think again about what the image should have. Not merged. Do not resume without a new Brief."
     }
   ],
   "deploys": [
