@@ -4,51 +4,11 @@ import { Icon } from "@/components/art/Icon";
 import { messages } from "@/lib/messages/messages";
 import styles from "../draft/draft.module.css";
 import own from "./names.module.css";
-import {
-  isAboutText,
-  useAddNames,
-  type AddNamesAction,
-  type Outcome,
-} from "./useAddNames";
+import { MESSAGE_ID, NamesMessage } from "./NamesMessage";
+import { isAboutText, useAddNames, type AddNamesAction } from "./useAddNames";
 
 const FIELD_ID = "names-field";
 const HINT_ID = "names-hint";
-const MESSAGE_ID = "names-message";
-
-/** Up to three sentences: added, then repeated and invalid when there are any. */
-function result({
-  added,
-  repeated,
-  invalid,
-}: Extract<Outcome, { problem: null }>) {
-  const text = messages.names;
-  return [
-    text.added(added),
-    repeated.length > 0 && text.repeated(repeated),
-    invalid.length > 0 && text.invalid(invalid.length),
-  ]
-    .filter(Boolean)
-    .join(" ");
-}
-
-/** The result of a sending, or what stopped it. */
-function Message({ outcome }: { outcome: Outcome | null }) {
-  return (
-    <div id={MESSAGE_ID}>
-      {/* On the page from the start, or its first text may not be read out. */}
-      <div role="status">
-        {outcome?.problem === null && (
-          <p className={own.message}>{result(outcome)}</p>
-        )}
-      </div>
-      {outcome && outcome.problem !== null && (
-        <p role="alert" className={own.message}>
-          {messages.names.problems[outcome.problem]}
-        </p>
-      )}
-    </div>
-  );
-}
 
 /** The field for new names, one per line, and its button. */
 export function AddNames({ action }: { action: AddNamesAction }) {
@@ -83,7 +43,7 @@ export function AddNames({ action }: { action: AddNamesAction }) {
         onChange={(event) => setTyped(event.target.value)}
       />
       <div className={own.send}>
-        <Message outcome={outcome} />
+        <NamesMessage outcome={outcome} />
         <button
           type="submit"
           className={styles.button}
