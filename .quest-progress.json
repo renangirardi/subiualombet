@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T18:58:45Z",
+  "updatedAt": "2026-12-26T19:04:46Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -654,7 +654,7 @@
     {
       "slug": "unlisted-death",
       "brief": "docs/features/unlisted-death.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T17:52:02Z",
       "baseline": {
         "recordedAt": "2026-12-26T17:50:02Z",
@@ -676,10 +676,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "note": "First review, 2026-12-26: nothing blocking, one minor finding (no test covers a record that comes back spelled differently). The interface text is in lib/messages/unlistedMessages.ts, not a group of messages.ts as the Brief's table of shared files says: that file is at its 300-line limit. A message is cleared only by the buttons of its own section; the developer was told and asked for no change. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
+      "note": "First review, 2026-12-26: nothing blocking, one minor finding (no test covered a record that comes back spelled differently), fixed without another review pass, by the developer's choice. The interface text is in lib/messages/unlistedMessages.ts, not a group of messages.ts as the Brief's table of shared files says: that file is at its 300-line limit. A message is cleared only by the buttons of its own section; the developer was told and asked for no change. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": [
