@@ -27,3 +27,5 @@ Format: `- [Title](file.md) — <affected area> — <Quest, date>`
   — agent workflow — subiualombet, 2026-12-23
 - [Component-test check fails early](2026-12-25-component-test-check-order.md)
   — agent workflow — subiualombet, 2026-12-25
+- [The accessibility gate has never run](2026-12-26-accessibility-workflow-never-ran.md)
+  — CI — subiualombet, 2026-12-26

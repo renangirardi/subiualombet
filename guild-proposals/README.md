@@ -71,3 +71,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — subiualombet, 2026-12-25
 - [Changes that arrive by themselves](2026-12-25-changes-that-arrive-by-themselves.md)
   — UX/Frontend — subiualombet, 2026-12-25
+- [A step applies owed design updates](2026-12-26-owed-design-updates-have-a-step.md)
+  — AI/Agents, Architecture — subiualombet, 2026-12-26
