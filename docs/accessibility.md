@@ -556,3 +556,25 @@ its neighbours; fixed before the images were taken again.
 
 Not checked: a screen reader, a real phone and its keyboard, the built app, Safari, Firefox, forced
 colors, 180 px wide and enlarged text; the date field typed by hand (the check set its value).
+
+## Current round first, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/current-round-first.md`, with
+made-up friends and names and a new local database, on Node 24, at 360 and 1280 px wide. The draft
+and the fourth pick were written to the database under the open page. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| 0, 4, 5, 19 and 20 picks, with 60-character friends' names and 80-character picks without spaces: no overlap, nothing past the edges, no horizontal scroll | Pass |
+| The current round is told by its 1 px `moon` border and its label; no border with 20 picks | Pass |
+| Tab goes down the page in the order seen, with 5 and 20 picks | Pass |
+| 3 to 4 picks, focus on "Corrigir" of turn 1: same button, now in the last round; no scroll call | Pass |
+| The same with the page at the top or part way: scroll position unchanged | Pass |
+| The same with the page at the bottom: it shifts by the height of the round that left, as it does with nothing focused (the browser's scroll anchoring) | Accepted by the Brief |
+| 3 to 4 picks with the correction open, searching or confirming: dialog and focus stay; "Voltar" and saving return to "Corrigir" of turn 1 | Pass |
+| Forced colors, dark and light: the border shows, thinner than the focus ring | Pass |
+
+Full-page captures with forced colors mixed both palettes, so the check used a tall window.
+
+Not checked: a screen reader, so that the current round's heading is still to be heard as the
+current one; a real phone, Safari, Firefox, the built app, 180 px wide and enlarged text.
