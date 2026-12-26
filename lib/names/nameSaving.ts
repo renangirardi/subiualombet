@@ -39,3 +39,6 @@ export function repeatedNames(names: string[], inserted: string[]): string[] {
   // The first of each inserted name is the one that counts as added.
   return names.filter((name) => !unmatched.delete(normalizePickName(name)));
 }
+
+/** What a removal came to (docs/features/name-removal.md). */
+export type RemoveNameResult = { problem: null | "signed_out" | "failed" };
