@@ -63,7 +63,7 @@ One request split in three, in this order; the developer approved the split on 2
 - **pick-from-list** (`done`): On the draft page, a friend chooses the pick from that list,
   with a search, instead of typing it. A missing name can be registered on the spot; the server
   refuses a name that is not registered.
-- **correction-from-list** (`in-progress`): Correcting a saved pick also uses the list, so that no
+- **correction-from-list** (`done`): Correcting a saved pick also uses the list, so that no
   typed name gets around it.
 
 ### Later

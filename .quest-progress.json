@@ -624,7 +624,7 @@
     {
       "slug": "correction-from-list",
       "brief": "docs/features/correction-from-list.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T14:56:00Z",
       "baseline": {
         "recordedAt": "2026-12-26T13:56:00Z",
@@ -646,10 +646,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "note": "On 2026-12-26 the developer approved fixing the focus defect Sentinel found and going on, up to the pull request, if the suite and the review are clean. First review, 2026-12-26: nothing blocking, four minor findings, all fixed by the developer's choice, who also approved opening the pull request if the second review is clean."
+      "note": "On 2026-12-26 the developer approved fixing the focus defect Sentinel found and going on, up to the pull request, if the suite and the review are clean. First review, 2026-12-26: nothing blocking, four minor findings, all fixed by the developer's choice, who also approved opening the pull request if the second review is clean. Second review clean, 2026-12-26. To publish together with pick-from-list, after the initial list is in and not during a draft. A corrected pick leaves the wrong spelling in the list until name-removal exists. Owed to Loremaster: docs/architecture.md, as the Brief says. Not checked: a real phone and its keyboard, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": [
