@@ -271,8 +271,9 @@ The closest that must hold unedited, and what each asks of the code:
   "pele" saves "Pelé", and a name not registered is not saved. That page does not know
   `not_registered`, so it may show an empty message or `failed`, or reload by itself (not verified
   here). The turn is kept, and a reload brings the list. If the answer to "pele" is lost and that
-  page sends it again, it gets `turn_over`, which is true: the turn has "Pelé". The list always
-  sends the registered spelling, so this does not happen to it.
+  page sends it again, it gets `turn_over`, which is true: the turn has "Pelé". The list sends the
+  spelling it was given, so this happens to it only if the name was registered again in other
+  letters meanwhile.
 - **A lost answer to registering**: the message shows, and sending again gets `repeated`.
 - **The same friend on two devices**: a pick made on one closes the list on the other.
 - **Text such as `<b>x</b>`** is shown as text, in the list, the button and its accessible name.

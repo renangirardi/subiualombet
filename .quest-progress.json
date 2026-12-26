@@ -564,7 +564,7 @@
     {
       "slug": "pick-from-list",
       "brief": "docs/features/pick-from-list.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T12:05:00Z",
       "baseline": {
         "recordedAt": "2026-12-26T11:47:00Z",
@@ -585,19 +585,11 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        "F1 (Artificer, then a test by Sentinel): components/draft/useRegisterName.ts: closing and reopening the list while a name is being registered allows a second send, against criterion 4; keep the pending state where it outlives the list, with a time limit for a call that hangs.",
-        "F2 (Brief): a page from before the release that retries another spelling gets turn_over, not null.",
-        "F3 (Sentinel): components/draft/PickField.test.tsx:161-162 can never fail; delete them.",
-        "F4 (Artificer): lib/names/searchNames.ts:38, stale comment.",
-        "F5 (Artificer): PickField, PICK_FIELD_ID, pickField and others still say field for a button; rename in a refactor commit, keeping the id's value.",
-        "F7 (backlog): Picks are still typed, stale."
-      ],
-      "note": "Not fixed by the developer's choice, 2026-12-26: components/draft/PickList.tsx is a fourth copy of the dialog shell, with ConfirmDialog, CorrectionDialog and RecordDeathDialog; left for the same later refactor. The developer approved the whole fix cycle at once, up to the pull request if the second review is clean."
+      "note": "Second review, 2026-12-26: nothing blocking. Accepted by the developer: a list opened again while a registration is on its way is held for up to 10 seconds without saying why. Also by their choice, components/draft/PickList.tsx is a fourth copy of the dialog shell, with ConfirmDialog, CorrectionDialog and RecordDeathDialog; left for the same later refactor. To publish together with correction-from-list, after the initial list is in and not during a draft (Brief, open question 5). Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone and its keyboard, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": [
