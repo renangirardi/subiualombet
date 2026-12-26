@@ -7,6 +7,8 @@
   fails that check.
 - **Why it wasn't escalated as a Guild proposal**: the rule exists (Testing/QA, "Reporting at the
   Checkpoint": one script keeps the list in step with CI). This Quest's script fell behind it.
-- **Suggested next step**: add the check to `checkCi.mjs`, and decide whether it ignores comment-only changes of the schema.
-- **In `name-removal`**: the comment was put back, and `unlisted-death` updates it with its migration.
+- **Suggested next step**: add the check to `checkCi.mjs`, and decide whether it
+  ignores comment-only changes of the schema.
+- **In `name-removal`**: the comment was put back, and `unlisted-death` updates it with its
+  migration.
 - **Status**: logged, not yet reviewed.

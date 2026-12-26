@@ -510,6 +510,14 @@ and 1280x800. Not repeated on the built app.
 | axe (WCAG 2 A and AA): plain list, names found, none found, confirmation, removed, `failed`, no name left | No violations |
 | 1,000 names, from a key press to the next frame, in development: up to about 180 ms when most names match, about 15 to 60 ms when few do | Noted |
 
+The focus rule for a registration came after this table. Warden checked it the same day in Chromium,
+on a scratch page with the real components and stubbed actions, not in the app:
+
+| Check | Result |
+| --- | --- |
+| A registration's page drops the focused "Remover": focus on the search, or on the heading with no name left | Pass |
+| The same after clicking away, or with the focus elsewhere: not moved | Pass |
+
 Not checked: a screen reader, so that the count, the name of each "Remover" and the result are still
 to be heard; a real phone and its keyboard, so "no noticeable wait" with 1,000 names is open; the
 built app, Safari, Firefox, forced colors, 180 px wide and enlarged text.

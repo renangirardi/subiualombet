@@ -675,11 +675,11 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         }
       },
-      "note": "On 2026-12-26 the developer approved fixing the two problems Sentinel found (focus lost when a registration's page drops the focused Remover; a schema comment that CI refuses without a migration) and going on, up to the pull request, if the suite and the review are clean. The comment of FamousName is updated by unlisted-death."
+      "note": "On 2026-12-26 the developer approved fixing the two problems Sentinel found (focus lost when a registration's page drops the focused Remover; a schema comment that CI refuses without a migration) and going on, up to the pull request, if the suite and the review are clean. The comment of FamousName is updated by unlisted-death. First review, 2026-12-26: two documentation-only findings (a line over the limit, a missing accessibility row), both fixed; code and tests sound."
     }
   ],
   "deploys": [
