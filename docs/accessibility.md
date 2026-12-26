@@ -386,7 +386,10 @@ two or more made-up friends, made-up names and a local database, on Node 24, at 
 | The same, deleting back to all 1,000 names: up to 326 ms | Noted |
 | Search by words, in any order, case, accents and spaces; none found; 81 characters | Pass |
 | 360x360, as under a phone's keyboard: the list scrolls to the last name | Pass |
-| 360x360 with the register button: the names keep two rows, and the dialog itself scrolls | Noted |
+| 360x360, no name found, with the register button above: the dialog itself scrolls | Noted |
+| Names found: the button and its hint follow the last one, secondary look; none found: above, main look (360, 360x360, 1280) | Pass |
+| The button after the names, by keyboard: Tab reaches it, ring whole, focus kept while sending and after a failure, message by it | Pass |
+| axe (WCAG 2 A and AA) with the button after the names, the same with the failure, and above | No violations |
 | 360x360: a focused 80-character name is taller than the list, so its end is out of view | Noted |
 | By keyboard alone: open, search, Tab to a name, confirmation, "Voltar" and Escape, focus on the button | Pass |
 | Enter in the search chooses nothing; the kept text is selected on reopening; Escape twice closes | Pass |

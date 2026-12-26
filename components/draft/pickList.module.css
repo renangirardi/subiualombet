@@ -41,9 +41,16 @@
   gap: var(--spacing-xs);
 }
 
+/* Among what scrolls, with room for the focus ring, which would be cut. */
+.end {
+  padding: var(--spacing-sm);
+}
+
 /* A name has up to 80 characters, and may have no space to wrap at. */
 .register {
   max-width: 100%;
+  /* Scrolled to, its focus ring is not cut. */
+  scroll-margin-block: var(--spacing-sm);
   overflow-wrap: anywhere;
 }
 

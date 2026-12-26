@@ -42,6 +42,18 @@ describe("pick-from-list: registering from the search", () => {
     expect(button("Confirmar escolha")).toBeDefined();
   });
 
+  it.each([
+    ["no name is found", "Gal Nunes", false],
+    ["names are found", "Gal", true],
+  ])("places the button when %s", async (_, text, afterNames) => {
+    register("Gal Costa");
+    await searching(text);
+    const offer = button(`Cadastrar e escolher “${text}”`);
+    const names = dialog()!.querySelector("ul")!;
+    const order = names.compareDocumentPosition(offer);
+    expect(!!(order & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(afterNames);
+  });
+
   it("asks with the spelling someone else registered meanwhile", async () => {
     namesAction.mockImplementation(async () => {
       register("Pelé");

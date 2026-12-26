@@ -1,12 +1,15 @@
 /* The registered names in the dialog of a pick: the one part that scrolls. */
-.list {
+.scroll {
   flex: 1 1 auto;
   align-self: stretch;
   /* Room for two names, whatever stays above them. */
   min-height: calc(2 * var(--sizing-touch-target));
+  overflow-y: auto;
+}
+
+.list {
   margin: 0;
   padding: 0;
-  overflow-y: auto;
   list-style: none;
 }
 
