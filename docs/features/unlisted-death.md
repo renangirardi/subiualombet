@@ -187,8 +187,8 @@ The closest that must hold unedited, and what each asks of the code:
   afterwards. Nothing else notices the table, and a season can still be deleted.
 
 ## Open questions / assumptions
-**Herald's defaults, all confirmed by the developer on 2026-12-26**, at this Brief's Checkpoint, most
-consequential first:
+**Herald's defaults, all confirmed by the developer on 2026-12-26**, at this Brief's
+Checkpoint, most consequential first:
 1. **A table of its own.** Set aside: `deaths` with an optional `pick_id`. Every reader of `deaths`,
    the scoreboard first, would have to leave these rows out, and each row would need a rule for
    being one kind or the other. With its own table, points and the previous version are safe.
