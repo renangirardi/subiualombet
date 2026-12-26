@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-26 by Artificer (scoreboard).
+> of truth. Updated 2026-12-26 by Artificer (correction-from-list).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -51,6 +51,10 @@ The files to open first.
 - `pick-correction` — `components/draft/CorrectionProvider.tsx`,
   `components/draft/useCorrection.ts`, `components/draft/CorrectionDialog.tsx`,
   `components/draft/TurnCorrection.tsx`
+- `correction-from-list` — `components/draft/CorrectionDialog.tsx`,
+  `components/draft/NameList.tsx`, `components/draft/ConfirmCorrection.tsx`,
+  `components/draft/useToldChange.ts`, `lib/names/searchNames.ts` (`offerForCorrection`),
+  `app/correctPick.ts`
 - `live-draft-room` — `components/draft/LiveDraft.tsx`, `hooks/useLiveSeason.ts`,
   `hooks/seasonPoller.ts`, `lib/draft/liveBoard.ts`, `components/draft/useLiveActions.ts`,
   `components/draft/Announcer.tsx`, `components/draft/LiveNotice.tsx`
@@ -73,13 +77,15 @@ The files to open first.
 - `name-register` — `components/names/NameRegister.tsx`, `components/names/useAddNames.ts`,
   `lib/names/readNameLines.ts`, `lib/names/nameSaving.ts`, `lib/db/names.ts`,
   `components/names/NamesLink.tsx` (the way in from `/`)
-- `pick-from-list` — `components/draft/PickList.tsx`, `components/draft/PickSearch.tsx`,
+- `pick-from-list` — `components/draft/PickList.tsx`, `components/draft/NameList.tsx` (the dialog,
+  shared with corrections), `components/draft/PickSearch.tsx`,
   `components/draft/useRegisterName.ts`, `components/draft/usePickList.ts`,
   `lib/names/searchNames.ts`, `lib/draft/listClosing.ts`, `hooks/useRegisteredNames.ts`,
   `app/api/names/route.ts`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/BackLink.tsx`,
   `components/draft/draft.module.css`, `components/draft/useFocusRequest.ts`,
+  `components/draft/useKeptFocus.ts`,
   `app/requestValues.ts` (checks of a request's fields)
 
 ## Entry points

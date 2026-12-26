@@ -386,7 +386,8 @@ The same works on your computer, with `npm run dev`, to have the names in the `d
 
 ### Delete one wrong name
 
-The app cannot fix or remove a name. Delete it by hand, in Neon:
+The app cannot fix or remove a name. Correcting a pick leaves the wrong spelling in the list, where
+it can be picked until it is deleted this way. Delete it by hand, in Neon:
 
 1. **Storage** > your database > **Open in Neon** > **SQL Editor**.
 2. Select the branch: the default one is production, `dev` is your computer's.

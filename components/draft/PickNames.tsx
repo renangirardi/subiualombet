@@ -9,6 +9,8 @@ type Props = {
   names: IndexedName[];
   /** The normalized names picked in the draft. */
   picked: ReadonlySet<string>;
+  /** For a correction: the saved name, marked where spelled exactly so. */
+  saved?: string;
   onChoose: (name: string) => void;
 };
 
@@ -17,25 +19,25 @@ type Props = {
  * typed draws the field before it filters up to a thousand of them.
  */
 export const PickNames = memo(function PickNames(props: Props) {
-  const { names, picked, onChoose } = props;
+  const { names, picked, saved, onChoose } = props;
   return (
     <ul className={own.list}>
       {names.map(({ name, normalized }) => {
-        const taken = picked.has(normalized);
+        const mark =
+          (name === saved && messages.correction.savedMark) ||
+          (picked.has(normalized) && messages.pick.list.picked);
         return (
           <li key={name} className={own.item}>
             <button
               type="button"
               className={own.name}
               // Not `disabled`: a focused name keeps the focus when picked.
-              aria-disabled={taken || undefined}
-              onClick={() => !taken && onChoose(name)}
+              aria-disabled={mark ? true : undefined}
+              onClick={() => !mark && onChoose(name)}
             >
               {name}
-              {taken && " "}
-              {taken && (
-                <span className={own.mark}>{messages.pick.list.picked}</span>
-              )}
+              {mark && " "}
+              {mark && <span className={own.mark}>{mark}</span>}
             </button>
           </li>
         );

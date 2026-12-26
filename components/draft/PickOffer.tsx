@@ -14,6 +14,8 @@ type Props = {
   /** After the last name found, scrolling with the names. */
   atEnd?: boolean;
   onRegister: (name: string) => void;
+  /** For a correction: takes the text as typed, another spelling. */
+  onUse?: (name: string) => void;
 };
 
 /** A message put above the button must not push it out of what scrolls. */
@@ -29,25 +31,27 @@ function useKeptInView(moved: boolean) {
   return { box, button };
 }
 
-/** Registering the searched name, or why it cannot be. */
+/** Registering the searched name, using its spelling, or why neither. */
 export function PickOffer(props: Props) {
-  const { offer, pending, failed, atEnd = false, onRegister } = props;
+  const { offer, pending, failed, atEnd = false, onRegister, onUse } = props;
   const hintId = useId();
   const { box, button } = useKeptInView(atEnd && failed);
   if (!offer) return null;
-  if (offer.kind !== "register") {
+  if (!("name" in offer)) {
     return (
       <p role="alert" className={styles.message}>
         {messages.pick.problems[offer.kind]}
       </p>
     );
   }
-  const text = messages.pick.list;
+  const { correction, pick } = messages;
+  const spelling = offer.kind === "spelling";
+  const label = spelling ? correction.useSpelling : pick.list.register;
   return (
     <div ref={box} className={`${own.offer} ${atEnd ? own.end : ""}`}>
       {failed && (
         <p role="alert" className={styles.message}>
-          {text.registerFailed}
+          {pick.list.registerFailed}
         </p>
       )}
       <button
@@ -58,13 +62,15 @@ export function PickOffer(props: Props) {
         // Not `disabled`: the button keeps the focus while it waits.
         aria-disabled={pending}
         aria-describedby={hintId}
-        onClick={() => onRegister(offer.name)}
+        onClick={() => (spelling ? onUse : onRegister)?.(offer.name)}
       >
-        <Icon name="add" />
-        <span>{text.register(offer.name)}</span>
+        {spelling ? <Icon name="correct" /> : <Icon name="add" />}
+        <span>{label(offer.name)}</span>
       </button>
       <p id={hintId} className={own.hint}>
-        {text.registerHint}
+        {spelling
+          ? correction.spellingHint(offer.listed)
+          : pick.list.registerHint}
       </p>
     </div>
   );

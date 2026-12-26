@@ -32,6 +32,8 @@ export function searchNames(
 export type Offer =
   | { kind: "register"; name: string }
   | { kind: "too_long" | "name_taken" }
+  /** For a correction: the saved name, spelled another way than the list's. */
+  | { kind: "spelling"; name: string; listed: string }
   | null;
 
 /**
@@ -50,4 +52,27 @@ export function offerFor(
   if (cleaned.problem !== null) return { kind: cleaned.problem };
   if (picked.has(normalized)) return { kind: "name_taken" };
   return { kind: "register", name: cleaned.name };
+}
+
+/**
+ * The same for the correction of `saved` (docs/features/correction-from-list.md,
+ * "What the text offers"). `picked` holds the draft's other picks.
+ */
+export function offerForCorrection(
+  text: string,
+  names: IndexedName[],
+  registered: ReadonlySet<string>,
+  picked: ReadonlySet<string>,
+  saved: string,
+): Offer {
+  const cleaned = cleanPickName(text);
+  if (cleaned.problem !== null) return offerFor(text, registered, picked);
+  const { name } = cleaned;
+  if (name === saved) return null;
+  const offer = offerFor(text, registered, picked);
+  const normalized = normalizePickName(name);
+  if (offer || normalized !== normalizePickName(saved)) return offer;
+  const listed = names.find((each) => each.normalized === normalized)?.name;
+  if (listed === undefined || listed === name) return null;
+  return { kind: "spelling", name, listed };
 }

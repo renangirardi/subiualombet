@@ -4,8 +4,11 @@
 import { expect } from "vitest";
 import { correctAction } from "@/app/draftActions";
 import { getDb } from "@/lib/db/getDb";
+import { insertNames } from "@/lib/db/names";
 import type { DraftId } from "@/lib/draft/draftState";
+import { cleanPickName } from "@/lib/draft/pickName";
 import { turnPosition } from "@/lib/draft/turnPosition";
+import { namesToSave } from "@/lib/names/nameSaving";
 import { openBoard } from "@/testing/draftBoard.harness";
 import {
   ORDER,
@@ -36,13 +39,18 @@ export function correctionForm(
   });
 }
 
-export function correct(
+/** Sends a correction to this name, registered first when it is a valid one. */
+export async function correct(
   browser: Browser,
   draft: DraftId,
   number: number,
   current: string,
   name: string,
 ) {
+  const cleaned = cleanPickName(name);
+  if (cleaned.problem === null) {
+    await insertNames(namesToSave([cleaned.name]));
+  }
   switchTo(browser);
   return correctAction(correctionForm(draft, number, current, name));
 }

@@ -12,6 +12,10 @@ const NAME_PROBLEMS = {
   undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
 } as const;
 
+// Said of a pick and of a correction.
+const NOT_REGISTERED =
+  "Este nome não está na lista. Escolha outro ou cadastre este.";
+
 /** Names in a sentence: "Caio, Ana e Duda". */
 const together = (names: string[]) =>
   names.length === 1
@@ -109,8 +113,7 @@ export const messages = {
       name_taken: "Este nome já foi escolhido neste draft. Escolha outro.",
       turn_over:
         "Essa vez já tinha um nome salvo. O draft abaixo está atualizado.",
-      not_registered:
-        "Este nome não está na lista. Escolha outro ou cadastre este.",
+      not_registered: NOT_REGISTERED,
       failed: "Não foi possível salvar a escolha. Tente novamente.",
     },
     list: {
@@ -140,10 +143,16 @@ export const messages = {
     title: "Corrigir a grafia",
     saved: "Nome salvo:",
     hint: "Corrija só a grafia. Trocar de pessoa não vale.",
-    label: "Nome corrigido",
+    savedMark: "Nome salvo",
+    useSpelling: (name: string) => `Usar a grafia “${name}”`,
+    spellingHint: (listed: string) =>
+      `Muda só esta escolha. Na lista, o nome continua “${listed}”.`,
+    confirmQuestion: "Salvar esta correção?",
+    newName: "Nome novo:",
     save: "Salvar correção",
     problems: {
-      ...NAME_PROBLEMS,
+      undone: NAME_PROBLEMS.undone,
+      not_registered: NOT_REGISTERED,
       name_taken:
         "Este nome já é de outra escolha deste draft. Confira a grafia.",
       changed:

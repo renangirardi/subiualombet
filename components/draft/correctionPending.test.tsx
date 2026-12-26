@@ -15,7 +15,6 @@ import {
   save,
   back,
   dialog,
-  field,
   alert,
   turnLine,
   focused,
@@ -26,10 +25,12 @@ import {
 } from "@/testing/correctionBoard.harness";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog } from "@/testing/fakeDialog";
+import { useFakeNames } from "@/testing/pickList.harness";
 import { NoDraft } from "./NoDraft";
 
 describe("pick-correction criterion 6: a correction on its way", () => {
   useFakeDialog();
+  useFakeNames();
   endOpenCalls();
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -51,9 +52,6 @@ describe("pick-correction criterion 6: a correction on its way", () => {
     draw(slow);
     await send();
     await press();
-    await act(async () => {
-      fireEvent.submit(field().form!);
-    });
     expect(action).toHaveBeenCalledTimes(1);
     expect(disabled(save())).toBe("true");
   });
@@ -149,6 +147,7 @@ describe("pick-correction criterion 6: a correction on its way", () => {
 // same dialog: it must be held as the first one was.
 describe("pick-correction criterion 6: a second save after a slow one", () => {
   useFakeDialog();
+  useFakeNames();
   endOpenCalls();
   afterEach(() => {
     vi.useRealTimers();

@@ -8,6 +8,7 @@ import { DraftBoard } from "@/components/draft/DraftBoard";
 import { PickProvider } from "@/components/draft/PickProvider";
 import { TURN_LINE_ID } from "@/components/draft/titleIds";
 import type { CorrectionResult, PickResult } from "@/lib/draft/draftState";
+import { register, searchField } from "@/testing/pickList.harness";
 
 const PLAYERS = ["Caio", "Ana", "Duda", "Bia"].map((name, index) => ({
   position: index + 1,
@@ -82,8 +83,11 @@ export const correct = (name = "Pele") => button(`Corrigir ${name}`);
 export const save = () => button("Salvar correção");
 export const back = () => button("Voltar");
 export const dialog = () => screen.queryByRole<HTMLDialogElement>("dialog");
-export const field = () =>
-  screen.getByLabelText<HTMLInputElement>("Nome corrigido");
+/** The search of the correction's list. */
+export const field = searchField;
+/** The name shown under "Nome novo:" in the confirmation. */
+export const newName = () =>
+  screen.getByText("Nome novo:").nextElementSibling?.textContent;
 export const alert = () => screen.queryByRole("alert");
 export const turnLine = () => document.getElementById(TURN_LINE_ID);
 export const focused = () => document.activeElement;
@@ -101,9 +105,24 @@ export async function press(meanwhile = () => {}) {
   });
 }
 
+/**
+ * Opens the list, searches and presses this name, which leaves the confirmation
+ * open. It is registered in the stand-in, so the test needs `useFakeNames`.
+ */
+export async function choose(value: string, saved = "Pele") {
+  const name = value.trim();
+  register(name);
+  await act(async () => {
+    fireEvent.click(correct(saved));
+  });
+  type(name);
+  await act(async () => {
+    fireEvent.click(button(name));
+  });
+}
+
 export async function send(value = "Edson", meanwhile = () => {}) {
-  fireEvent.click(correct());
-  type(value);
+  await choose(value);
   await press(meanwhile);
 }
 

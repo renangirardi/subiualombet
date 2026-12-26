@@ -11,11 +11,12 @@ import {
   endOpenCalls,
   board,
   draw,
+  back,
   correct,
   save,
   dialog,
-  field,
   alert,
+  newName,
   turnLine,
   focused,
   sent,
@@ -26,22 +27,24 @@ import {
 } from "@/testing/correctionBoard.harness";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog } from "@/testing/fakeDialog";
+import { useFakeNames } from "@/testing/pickList.harness";
 import { NoDraft } from "./NoDraft";
 
 describe("pick-correction: what follows each answer", () => {
   useFakeDialog();
+  useFakeNames();
   endOpenCalls();
 
   it.each(["name_taken", "changed"] as const)(
-    "stays with the text and says %s, with focus on the field",
+    "stays with the new name and says %s, with focus on Voltar",
     async (problem) => {
       const { container } = draw(answers(problem));
       await send();
       expect(alert()!.textContent).toBe(TEXTS[problem]);
       expect(dialog()!.contains(alert())).toBe(true);
       expect(alert()!.nextElementSibling!.contains(save())).toBe(true);
-      expect(field().value).toBe("Edson");
-      expect(focused()).toBe(field());
+      expect(newName()).toBe("Edson");
+      expect(focused()).toBe(back());
       await expectNoA11yViolations(container);
     },
   );
@@ -55,10 +58,8 @@ describe("pick-correction: what follows each answer", () => {
       const { container } = draw(reply);
       await send();
       expect(alert()!.textContent).toBe(TEXTS.failed);
-      expect(field().value).toBe("Edson");
+      expect(newName()).toBe("Edson");
       expect(focused()).toBe(save());
-      // It is not about the typed text.
-      expect(field().getAttribute("aria-invalid")).toBeNull();
       await expectNoA11yViolations(container);
     },
   );
@@ -67,7 +68,7 @@ describe("pick-correction: what follows each answer", () => {
     const { show } = draw(answers("changed"));
     await send("Pelê", () => show(board({ picks: ["Pelé", "Zico"] })));
     expect(dialog()!.textContent).toContain("Nome salvo:Pelé");
-    expect(field().value).toBe("Pelê");
+    expect(newName()).toBe("Pelê");
     action.mockResolvedValue({ problem: null });
     await press();
     expect(sent(1)).toMatchObject({ current: "Pelé", name: "Pelê" });

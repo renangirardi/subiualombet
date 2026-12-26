@@ -1,3 +1,4 @@
+import { findName } from "@/lib/db/names";
 import { saveCorrection } from "@/lib/db/picks";
 import { findSeasons } from "@/lib/db/seasons";
 import type { CorrectionResult } from "@/lib/draft/draftState";
@@ -63,6 +64,11 @@ export async function correctPick(
   const step = await decide(friend, asked);
   if (step !== "save") return answer(step, friend.id);
   const { year, number, name, current } = asked;
+  const normalizedName = normalizePickName(name);
+  // Any spelling of a registered name will do: the text sent is what is saved.
+  if ((await findName(normalizedName)) === null) {
+    return { problem: "not_registered" };
+  }
   let seasonId: string | null;
   try {
     seasonId = await saveCorrection({
@@ -72,7 +78,7 @@ export async function correctPick(
       number,
       current,
       name,
-      normalizedName: normalizePickName(name),
+      normalizedName,
     });
   } catch (error) {
     return afterRefusal(friend, asked, error);

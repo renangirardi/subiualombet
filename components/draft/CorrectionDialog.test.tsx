@@ -1,18 +1,18 @@
 // docs/features/pick-correction.md, criterion 2: the dialog and what it sends.
 import { act, fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   STARTED,
   AGAIN,
   action,
   pickAction,
   slow,
+  choose,
   endOpenCalls,
   board,
   draw,
   button,
   correct,
-  save,
   back,
   dialog,
   field,
@@ -31,6 +31,7 @@ import { useFakeDialog } from "@/testing/fakeDialog";
 import {
   chooseFromList,
   openList,
+  register,
   searchField,
   useFakeNames,
 } from "@/testing/pickList.harness";
@@ -70,15 +71,16 @@ describe("pick-correction criterion 2: the dialog", () => {
     await expectNoA11yViolations(container);
   });
 
-  it("saves on Enter, which submits the form of its own button", async () => {
+  it("chooses nothing on Enter, and saves by its own button", async () => {
     draw();
     fireEvent.click(correct());
     type("  Pelé ");
-    expect(save().getAttribute("type")).toBe("submit");
-    expect(field().form!.contains(save())).toBe(true);
-    await act(async () => {
-      fireEvent.submit(field().form!);
-    });
+    expect(field().form).toBeNull();
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(screen.queryByText("Salvar esta correção?")).toBeNull();
+    expect(action).not.toHaveBeenCalled();
+    fireEvent.click(back());
+    await send("  Pelé ");
     expect(sent()).toEqual({
       year: "2027",
       startedAt: STARTED,
@@ -128,30 +130,35 @@ describe("pick-correction criterion 2: the dialog", () => {
   it.each([
     ["the saved name", "Pele"],
     ["the saved name once cleaned", "  Pe\u200ble  "],
-  ])("closes and sends nothing for %s", async (_, typed) => {
+  ])("never sends %s", async (_, typed) => {
+    register("Pele");
     draw();
-    await send(typed);
-    expect(dialog()).toBeNull();
+    await act(async () => {
+      fireEvent.click(correct());
+    });
+    type(typed);
+    await act(async () => {
+      fireEvent.click(button("Pele Nome salvo"));
+    });
+    expect(screen.queryByText("Salvar esta correção?")).toBeNull();
     expect(action).not.toHaveBeenCalled();
-    expect(focused()).toBe(correct());
   });
 
   it.each([
-    ["an empty field", "", TEXTS.no_letter],
-    ["punctuation only", "...", TEXTS.no_letter],
+    ["an empty field", "", null],
+    ["punctuation only", "...", null],
     ["81 characters", "a".repeat(81), TEXTS.too_long],
   ])(
-    "says what is wrong with %s, in the dialog, and sends nothing",
+    "sends nothing for %s, and says only what cannot be registered",
     async (_, typed, message) => {
       const { container } = draw();
-      await send(typed);
-      expect(alert()!.textContent).toBe(message);
-      expect(dialog()!.contains(alert())).toBe(true);
-      // Right before the buttons.
-      expect(alert()!.nextElementSibling!.contains(save())).toBe(true);
+      await act(async () => {
+        fireEvent.click(correct());
+      });
+      type(typed);
+      expect(alert()?.textContent ?? null).toBe(message);
+      expect(screen.queryByRole("button", { name: /^Cadastrar/ })).toBeNull();
       expect(field().value).toBe(typed);
-      expect(field().getAttribute("aria-invalid")).toBe("true");
-      expect(field().getAttribute("aria-describedby")).toBe(alert()!.id);
       expect(action).not.toHaveBeenCalled();
       await expectNoA11yViolations(container);
     },
@@ -163,13 +170,12 @@ describe("pick-correction criterion 2: the dialog", () => {
     expect(sent().name).toBe("a".repeat(80));
   });
 
-  it("drops the message of the text once a good name is sent", async () => {
-    draw(slow);
-    await send("...");
-    type("Edson");
+  it("drops the message of an answer once a correction is sent", async () => {
+    draw(answers("failed"));
+    await send();
+    action.mockImplementation(slow);
     await press();
     expect(alert()).toBeNull();
-    expect(field().getAttribute("aria-invalid")).toBeNull();
   });
 
   it("opens without the message and text of the last time", async () => {
@@ -200,8 +206,7 @@ describe("pick-correction criterion 2: the dialog", () => {
     fireEvent.click(correct("A"));
     expect(field().id).not.toBe(button("Escolher um nome").id);
     fireEvent.click(back());
-    fireEvent.click(correct("A"));
-    type("Á");
+    await choose("Á", "A");
     await press(() =>
       show(board({ ...own, picks: ["Á", "B", "C", "D", "E", "F", "G"] })),
     );

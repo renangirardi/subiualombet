@@ -14,6 +14,8 @@ type Options = {
   ask: () => Promise<IndexedName[] | null>;
   /** The normalized names picked in the draft. */
   picked: ReadonlySet<string>;
+  /** The name a correction starts from, which cannot be chosen. */
+  saved?: string;
   onChoose: (name: string) => void;
   /** Called when the names were asked again and none could be chosen. */
   onStay: () => void;
@@ -26,24 +28,30 @@ function send(name: string, register: RegisterName) {
   return register(data).catch(() => ({ problem: "failed" as const }));
 }
 
-/** Registering the searched name from the list, then choosing it. */
-export function useRegisterName(options: Options) {
-  // The name that was not registered: its message goes with no other's button.
-  const [failed, setFailed] = useState<string | null>(null);
-  // A call that stopped holding, and then another: only the last one counts.
-  const last = useRef<() => void>(null);
+/** Whether the list is still there, for an answer that arrives later. */
+function useStillOpen() {
   const open = useRef(false);
-  // Read when the answer arrives, which may be renders later.
-  const latest = useRef(options);
-  useLayoutEffect(() => {
-    latest.current = options;
-  });
   useEffect(() => {
     open.current = true;
     return () => {
       open.current = false;
     };
   }, []);
+  return open;
+}
+
+/** Registering the searched name from the list, then choosing it. */
+export function useRegisterName(options: Options) {
+  // The name that was not registered: its message goes with no other's button.
+  const [failed, setFailed] = useState<string | null>(null);
+  // A call that stopped holding, and then another: only the last one counts.
+  const last = useRef<() => void>(null);
+  const open = useStillOpen();
+  // Read when the answer arrives, which may be renders later.
+  const latest = useRef(options);
+  useLayoutEffect(() => {
+    latest.current = options;
+  });
 
   /** Someone registered it meanwhile: chosen with the spelling there is. */
   async function chooseRegistered(name: string, end: () => void) {
@@ -52,8 +60,9 @@ export function useRegisterName(options: Options) {
     if (!open.current || last.current !== end) return;
     const normalized = normalizePickName(name);
     const found = names?.find((each) => each.normalized === normalized);
-    const { picked, onChoose, onStay } = latest.current;
-    if (found && !picked.has(normalized)) onChoose(found.name);
+    const { picked, saved, onChoose, onStay } = latest.current;
+    const free = found && found.name !== saved && !picked.has(normalized);
+    if (free) onChoose(found.name);
     else onStay();
   }
 

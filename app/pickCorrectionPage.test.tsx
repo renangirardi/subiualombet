@@ -7,6 +7,7 @@ import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
 import { findSeasons } from "@/lib/db/seasons";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog } from "@/testing/fakeDialog";
+import { register, useFakeNames } from "@/testing/pickList.harness";
 import { correctAction, pickAction } from "./draftActions";
 import DraftPage from "./seasons/[year]/draft/page";
 
@@ -53,14 +54,18 @@ const open = async () =>
 
 describe("pick-correction: the draft's page", () => {
   useFakeDialog();
+  useFakeNames();
 
   it("sends a correction to correctAction, and no pick", async () => {
     signedIn("Caio");
     const { container } = await open();
-    fireEvent.click(screen.getByRole("button", { name: "Corrigir Pele" }));
+    register("Pelé");
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Corrigir Pele" }));
+    });
     await expectNoA11yViolations(container);
-    fireEvent.change(screen.getByLabelText("Nome corrigido"), {
-      target: { value: "Pelé" },
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Pelé" }));
     });
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Salvar correção" }));
