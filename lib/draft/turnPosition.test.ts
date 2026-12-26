@@ -131,9 +131,7 @@ describe("current-round-first criterion 1: the order of the rounds", () => {
     const byNumber = [...rounds].sort(
       (one, other) => one.number - other.number,
     );
-    expect(byNumber.map(({ state: _, ...round }) => round)).toEqual(
-      draftRounds(),
-    );
+    expect(byNumber).toMatchObject(draftRounds());
   });
 });
 

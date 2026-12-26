@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { cssRules } from "@/testing/cssRules";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { CorrectionProvider } from "./CorrectionProvider";
+import styles from "./draft.module.css";
 import { DraftBoard } from "./DraftBoard";
 
 const PLAYERS = ["Caio", "Ana", "Duda", "Bia"].map((name, index) => ({
@@ -76,7 +77,6 @@ describe("current-round-first criterion 1: the order in the markup", () => {
 
   it("is not changed by the stylesheet", () => {
     const rules = cssRules("components/draft/draft.module.css");
-    expect(rules.has(".current")).toBe(true);
     for (const [selector, declarations] of rules) {
       expect(declarations, selector).not.toHaveProperty("order");
       expect(Object.values(declarations).join(), selector).not.toContain(
@@ -97,6 +97,12 @@ describe("current-round-first criterion 2: the state told in words", () => {
       expect(marked[0].getAttribute("aria-current")).toBe("true");
       expect(headings()[0].textContent).toBe(`Rodada ${current}`);
     }
+    // The class that draws the border, on the current round only.
+    expect(
+      headings().filter((each) =>
+        blockOf(each).classList.contains(styles.current),
+      ),
+    ).toEqual(current ? [headings()[0]] : []);
     // On its own line, above the heading, in the round it speaks of.
     for (const heading of headings()) {
       const round = Number(heading.textContent!.split(" ")[1]);
@@ -114,6 +120,13 @@ describe("current-round-first criterion 2: the state told in words", () => {
     );
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(headings()).toHaveLength(5);
+  });
+
+  it("borders the current round in the moon color", () => {
+    const rules = cssRules("components/draft/draft.module.css");
+    expect(rules.get(".current")?.border).toBe(
+      "var(--sizing-border) solid var(--color-moon)",
+    );
   });
 });
 
