@@ -452,3 +452,29 @@ repeated on the built app.
 
 Not checked: a screen reader, Safari (which may not announce a list without markers as a list),
 Firefox, a real phone, forced colors, 180 px wide and enlarged text.
+
+## Scoreboard image, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/scoreboard-image.md`, with
+made-up friends and a local database, at 360x740 and 1280x800, on Node 24. The server was set to
+15 January 2028 and the draft was written straight to the database. Photos came from a local
+server with and without CORS, and one that never answers. Sharing was a stand-in: this browser
+shares no files. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Dialog ready, with the note (360 and 1280) and without (360): nothing overlaps or scrolls sideways; all buttons in view | Pass |
+| Image, full and reduced, the Brief's example: read at 360 px wide | Pass |
+| Image with four 80-character names without spaces and emoji: a tie of four (full), and no death (reduced): all inside, nothing overlaps | Pass |
+| A photo without CORS, one that never answers and none: substitutes; no referrer, no cookie | Pass |
+| A host that allows CORS only when asked, after the page's own copy: substitute, as the Brief says | Noted |
+| Font files refused, and never answered: the image is made (the second after 5 seconds) | Pass |
+| Focus on "Voltar" while making and ready, and after "Tentar de novo"; Escape returns it to the button | Pass |
+| Two presses on "Compartilhar": one call, with the file alone, during the press; closed sheet says nothing | Pass |
+| Download saves `placar-2027.png`; nothing is sent to the app | Pass |
+| Closed while being made: nothing appears later; the object URL is revoked | Pass |
+| axe (WCAG 2 A and AA) on the dialog, ready and without sharing | No violations |
+
+Not checked: a screen reader, so that the state is spoken is still to be heard; a real Google photo;
+a real share sheet and WhatsApp on Android and iPhone; downloading on iOS; Safari, Firefox, a real
+phone, the built app, forced colors, 180 px wide and enlarged text.

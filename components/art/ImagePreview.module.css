@@ -1,0 +1,11 @@
+/* Whole, and short enough to leave the buttons in view on most screens. */
+.preview {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 55vh;
+  margin: var(--spacing-md) auto 0;
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-surface);
+}

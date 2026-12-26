@@ -1,0 +1,38 @@
+/* The dialog of the scoreboard image; the rest comes from draft.module.css. */
+.title {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: 700;
+}
+
+.state {
+  margin-top: var(--spacing-sm);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+.problem {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-surface);
+}
+
+.state .problem {
+  margin-top: 0;
+}
+
+/* Centered under the image. */
+.actions {
+  justify-content: center;
+  margin-top: var(--spacing-md);
+}
+
+.actions a:focus-visible {
+  outline: var(--sizing-focus-ring) solid var(--color-moon);
+  outline-offset: var(--sizing-focus-gap);
+}

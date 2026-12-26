@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-26 by Artificer (scoreboard).
+> of truth. Updated 2026-12-26 by Artificer (scoreboard-image).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -14,12 +14,12 @@
 | `lib/names/` | The registered names: lines read, rows saved, order shown, search | `lib/draft/` |
 | `lib/contracts/` | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | — |
-| `lib/friends/` | Friends' initials, from their names | — |
+| `lib/friends/` | What is taken from friends' names: initials, the short form | — |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/names/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` | Polled state, names asked, visible viewport | `lib/{contracts,draft,names}/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
-| `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
+| `components/art/` | Visuals: friend's picture, scoreboard image | `lib/friends/`, `styles/` |
 | `components/draft/` | Draft, captain and death UI | `components/{art,lists}/`, `hooks/`, see ¹ |
 | `components/lists/` | Scoreboard and four lists, captains and deaths | `components/art/`, see ¹ |
 | `components/names/` | Name register UI, way in included | `components/{art,draft}/`, see ⁴ |
@@ -70,6 +70,13 @@ The files to open first.
   `components/draft/ConfirmDeathUndo.tsx`
 - `scoreboard` — `lib/draft/scoreboard.ts`, `components/lists/Scoreboard.tsx`,
   `components/lists/scoreboard.module.css`
+- `scoreboard-image` — `lib/draft/scoreboardImage.ts`,
+  `components/draft/scoreboardImageContent.ts`, `components/draft/ScoreboardImageButton.tsx`,
+  `components/draft/ScoreboardImageDialog.tsx`, `components/draft/useScoreboardImage.ts`,
+  `components/draft/useShareFile.ts`, `components/art/makeScoreboardImage.ts`,
+  `components/art/drawScoreboard.ts`, `components/art/layoutScoreboard.ts`,
+  `components/art/loadImageAssets.ts`, `lib/friends/shortName.ts`,
+  `lib/messages/scoreboardImage.ts`
 - `name-register` — `components/names/NameRegister.tsx`, `components/names/useAddNames.ts`,
   `lib/names/readNameLines.ts`, `lib/names/nameSaving.ts`, `lib/db/names.ts`,
   `components/names/NamesLink.tsx` (the way in from `/`)

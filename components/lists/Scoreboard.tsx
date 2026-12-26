@@ -5,10 +5,11 @@ import { scoreboard, type Verdict } from "@/lib/draft/scoreboard";
 import { messages } from "@/lib/messages/messages";
 import styles from "./scoreboard.module.css";
 
-const nameOf = (player: OrderPlayer) => player.name || messages.draft.nameless;
+export const nameOf = (player: OrderPlayer) =>
+  player.name || messages.draft.nameless;
 
-/** The sentence on who is ahead, or who won. */
-function said(
+/** The sentence on who is ahead, or who won; the image says it too. */
+export function said(
   verdict: Verdict,
   year: number,
   yearOver: boolean,

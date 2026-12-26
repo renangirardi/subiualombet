@@ -10,6 +10,7 @@ import { ConfirmCaptain } from "./ConfirmCaptain";
 import { DeathLists } from "./DeathLists";
 import styles from "./draft.module.css";
 import { OwnCaptainSection } from "./OwnCaptainSection";
+import { ScoreboardImageButton } from "./ScoreboardImageButton";
 import { useCaptainChoice } from "./useCaptainChoice";
 import { useDeaths, type DeathActions, type DeathControls } from "./useDeaths";
 
@@ -20,6 +21,8 @@ type Props = {
   deaths?: DeathActions;
   /** Whether the lists' year has ended. Without it, there is no scoreboard. */
   yearOver?: boolean;
+  /** The day of the game. Without it, there is no image of the scoreboard. */
+  today?: string;
 };
 
 function headingOf(view: CaptainView) {
@@ -62,13 +65,17 @@ function Over(props: {
   actions?: DeathActions;
   deaths: DeathControls;
   yearOver?: boolean;
+  today?: string;
   children: ReactNode;
 }) {
-  const { view, actions, deaths, yearOver, children } = props;
+  const { view, actions, deaths, yearOver, today, children } = props;
   return (
     <div className={styles.draft}>
       {children}
       {yearOver !== undefined && <Scoreboard view={view} yearOver={yearOver} />}
+      {yearOver !== undefined && today !== undefined && (
+        <ScoreboardImageButton view={view} yearOver={yearOver} today={today} />
+      )}
       {actions ? (
         <DeathLists view={view} actions={actions} deaths={deaths} />
       ) : (
@@ -83,7 +90,7 @@ function Over(props: {
  * outlives the names it was about.
  */
 export function CaptainRoom(props: Props) {
-  const { view, action, deaths: actions, yearOver } = props;
+  const { view, action, deaths: actions, ...dated } = props;
   const startedAt = "startedAt" in view ? view.startedAt : null;
   const { confirming, pending, problem, choose, confirm, back } =
     useCaptainChoice(action, startedAt);
@@ -107,7 +114,7 @@ export function CaptainRoom(props: Props) {
       <h1>{headingOf(view)}</h1>
       <Notices message={atTop && message} replaced={replaced} reason={reason} />
       {view.kind === "over" && (
-        <Over view={view} actions={actions} deaths={deaths} yearOver={yearOver}>
+        <Over view={view} actions={actions} deaths={deaths} {...dated}>
           {view.own && (
             <OwnCaptainSection
               own={view.own}

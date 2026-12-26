@@ -43,6 +43,7 @@ export default async function SeasonPage({ params }: Props) {
         action={captainAction}
         deaths={deaths}
         yearOver={yearOver}
+        today={today}
       />
     </NightView>
   );
