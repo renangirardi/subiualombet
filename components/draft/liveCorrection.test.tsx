@@ -18,9 +18,11 @@ import {
   focused,
   heading,
   holdAction,
+  newName,
   onScreen,
   openCorrection,
   press,
+  queryButton,
   savedName,
   tick,
   turnLine,
@@ -58,9 +60,8 @@ describe("live-draft-room criterion 3: each row of the correction table", () => 
     expect(savedName()).toBe("Pelé");
     expect(correctionField().value).toBe("Pelé");
     expect(alert()).toBeNull();
-    await save();
+    expect(queryButton("Salvar correção")).toBeNull();
     expect(correctAction).not.toHaveBeenCalled();
-    expect(dialog()).toBeNull();
   });
 
   it("keeps other text, says `changed` at once, moving no focus, and sends the name shown", async () => {
@@ -68,7 +69,7 @@ describe("live-draft-room criterion 3: each row of the correction table", () => 
     const back = button("Voltar");
     back.focus();
     await update(named("Pelé"));
-    expect(correctionField().value).toBe("Edson");
+    expect(newName()).toBe("Edson");
     expect(savedName()).toBe("Pelé");
     expect(alert()).toBe(TEXTS.changed);
     expect(focused()).toBe(back);
@@ -108,12 +109,12 @@ describe("live-draft-room criterion 3: each row of the correction table", () => 
     await save();
     await update(named("Pelé"));
     expect(savedName()).toBe("Pelé");
-    expect(correctionField().value).toBe("Edson");
+    expect(newName()).toBe("Edson");
     expect(alert()).toBeNull();
   });
 
   it.each([
-    ["name_taken", () => correctionField()],
+    ["name_taken", () => button("Voltar")],
     ["failed", () => button("Salvar correção")],
   ] as const)(
     "says `changed` for `%s` after the name changed on the way, with that answer's focus",
@@ -152,7 +153,7 @@ describe("live-draft-room criterion 3: each row of the correction table", () => 
     await correcting();
     await update(named("Pelé"));
     await update(named("Edson Arantes"));
-    await save();
+    expect(correctionField().value).toBe("Edson Arantes");
     expect(correctAction).not.toHaveBeenCalled();
   });
 });
@@ -261,7 +262,7 @@ describe("live-draft-room criterion 3: what stays", () => {
   it("keeps the dialog when another friend signs in on this browser", async () => {
     await correcting("Edson");
     await update(boardOf({ picks: ["Pele"], own: 2 }));
-    expect(correctionField().value).toBe("Edson");
+    expect(newName()).toBe("Edson");
     const answer = holdAction(correctAction);
     await save();
     await answer("failed");
@@ -271,7 +272,7 @@ describe("live-draft-room criterion 3: what stays", () => {
   it("keeps the dialog and its text through the draft's other picks and the end", async () => {
     await correcting("Edson");
     await update(boardOf({ picks: ["Pele", ...TWENTY.slice(1)] }));
-    expect(correctionField().value).toBe("Edson");
+    expect(newName()).toBe("Edson");
     expect(onScreen("Nome 20")).not.toBeNull();
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
   });

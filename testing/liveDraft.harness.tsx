@@ -16,6 +16,7 @@ import {
   chooseFromList,
   forgetNames,
   namesResponse,
+  register,
   searchField,
 } from "@/testing/pickList.harness";
 
@@ -223,8 +224,8 @@ export const focused = () => document.activeElement;
 /** The button that opens the list of names. */
 export const pickButton = () =>
   screen.queryByRole<HTMLButtonElement>("button", { name: "Escolher um nome" });
-export const correctionField = () =>
-  screen.getByLabelText<HTMLInputElement>("Nome corrigido");
+/** The search of the correction's list. */
+export const correctionField = searchField;
 
 /** The element with this text on screen, leaving the announcer aside. */
 export const onScreen = (text: string | RegExp) =>
@@ -250,18 +251,29 @@ export async function searchKept(): Promise<string> {
   return text;
 }
 
-/** Opens the correction of this saved name, with this typed in it. */
+/**
+ * Opens the correction of this saved name. With another name, registered in the
+ * stand-in, chooses it, which leaves the confirmation open.
+ */
 export async function openCorrection(
   saved: string,
-  typed?: string,
+  chosen?: string,
 ): Promise<void> {
+  const name = chosen?.trim();
+  if (name !== undefined) register(name);
   await press(`Corrigir ${saved}`);
-  if (typed !== undefined) type(correctionField(), typed);
+  if (name === undefined) return;
+  type(correctionField(), name);
+  await press(name);
 }
 
 /** The name shown under "Nome salvo:" in the open dialog. */
 export const savedName = () =>
   screen.getByText("Nome salvo:").nextElementSibling?.textContent;
+
+/** The name shown under "Nome novo:" in the confirmation. */
+export const newName = () =>
+  screen.getByText("Nome novo:").nextElementSibling?.textContent;
 
 /** The hidden element that reads out changes. */
 export const announcer = () =>

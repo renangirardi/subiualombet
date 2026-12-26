@@ -3,7 +3,7 @@ export const START_TITLE_ID = "draft-start-title";
 export const TURN_LINE_ID = "draft-turn";
 /** The button that opens the list of names. */
 export const PICK_BUTTON_ID = "draft-pick-name";
-export const CORRECTION_FIELD_ID = "draft-correction-name";
+export const CORRECTION_BACK_ID = "draft-correction-back";
 export const CORRECTION_SAVE_ID = "draft-correction-save";
 export const correctButtonId = (turn: number) => `draft-correct-${turn}`;
 export const CAPTAIN_LINE_ID = "draft-captain";

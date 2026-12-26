@@ -39,6 +39,10 @@ type Props = ConfirmState & {
   children: ReactNode;
   confirmLabel: string;
   icon: ReactNode;
+  /** What is wrong, right before the buttons. */
+  message?: ReactNode;
+  confirmId?: string;
+  backId?: string;
 };
 
 /** A question before a change, in a native modal dialog. */
@@ -68,6 +72,7 @@ export function ConfirmDialog(props: Props) {
     >
       <p id={questionId}>{question}</p>
       <div id={detailId}>{children}</div>
+      {props.message}
       <ConfirmButtons {...props} held={held} safe={safe} />
     </dialog>
   );

@@ -1,8 +1,13 @@
-import { useLayoutEffect, useRef, useState, useTransition } from "react";
-import type { CorrectionResult, DraftId } from "@/lib/draft/draftState";
-import { cleanPickName } from "@/lib/draft/pickName";
 import {
-  CORRECTION_FIELD_ID,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
+import type { CorrectionResult, DraftId } from "@/lib/draft/draftState";
+import {
+  CORRECTION_BACK_ID,
   CORRECTION_SAVE_ID,
   correctButtonId,
   TURN_LINE_ID,
@@ -21,12 +26,17 @@ type Answered = NonNullable<CorrectionResult["problem"]>;
 
 /** The pick being corrected. */
 export type CorrectionTarget = DraftId & { number: number };
-export type CorrectionProblem = Answered | "no_letter" | "too_long";
+export type CorrectionProblem = Answered;
 /** What to tell outside the dialog, once it has closed. */
 export type CorrectionNotice = CorrectionTarget & { problem: Answered };
 
 /** The answers that keep an open dialog open. */
-const STAYS_OPEN: unknown[] = ["name_taken", "changed", "failed"];
+const STAYS_OPEN: unknown[] = [
+  "name_taken",
+  "changed",
+  "not_registered",
+  "failed",
+];
 
 type Focus = { id: string; onlyIfLost?: boolean; preventScroll?: boolean };
 /** What the page shows, on one that changes by itself. */
@@ -62,6 +72,8 @@ function focusAt({ id, onlyIfLost, preventScroll }: Focus): FocusRequest {
 /** What the dialog is about, what it says and what is left to say after it. */
 function useDialogState() {
   const [editing, setEditing] = useState<CorrectionTarget | null>(null);
+  // Null while the list is open; then the new name, which the confirmation asks.
+  const [chosen, setChosen] = useState<string | null>(null);
   const [problem, setProblem] = useState<CorrectionProblem | null>(null);
   const [notice, setNotice] = useState<CorrectionNotice | null>(null);
   const request = useFocusRequest();
@@ -76,17 +88,24 @@ function useDialogState() {
     latest.current = target;
     setNotice(null);
     setProblem(null);
+    setChosen(null);
     setEditing(target);
   }
 
   function hide() {
     open.current = false;
     setEditing(null);
+    setChosen(null);
     setProblem(null);
   }
 
-  const state = { editing, problem, setProblem, notice, setNotice };
-  return { ...state, focus, open, latest, show, hide };
+  // One function for good: the list of names is memoized with it.
+  const choose = useCallback((name: string) => {
+    if (open.current) setChosen(name);
+  }, []);
+
+  const state = { editing, chosen, problem, setProblem, notice, setNotice };
+  return { ...state, focus, open, latest, show, hide, choose };
 }
 
 /** The same, and what an answer or the page does to it. */
@@ -108,7 +127,7 @@ function useCorrectionState() {
     const stays = STAYS_OPEN.includes(result);
     if (stays && !late) {
       setProblem(said);
-      const id = result === "failed" ? CORRECTION_SAVE_ID : CORRECTION_FIELD_ID;
+      const id = result === "failed" ? CORRECTION_SAVE_ID : CORRECTION_BACK_ID;
       return focus({ id });
     }
     hide();
@@ -165,28 +184,26 @@ function useLeftPage(
 }
 
 /**
- * The correction of a pick's name, in a dialog that stays open on a problem. It
- * may be closed with the call still on its way: `pending` then stays true and
- * nothing else is opened or sent.
+ * The correction of a pick's name: the list, then the confirmation, which stays
+ * open on a problem. It may be closed with the call still on its way: `pending`
+ * then stays true and nothing else is opened or sent.
  */
 export function useCorrection(action: Action, shown?: LiveDraftShown) {
   const state = useCorrectionState();
-  const { editing, setProblem, show, settle, back } = state;
+  const { editing, chosen, setProblem, show, settle, back } = state;
   const [pending, startTransition] = useTransition();
 
   function open(target: CorrectionTarget) {
     if (!pending) show(target);
   }
 
-  /** `current` is the saved name on screen, and `typed` the field's text. */
-  function save(current: string, typed: string) {
-    if (pending || !editing) return;
-    const cleaned = cleanPickName(typed);
-    if (cleaned.problem !== null) return setProblem(cleaned.problem);
-    if (cleaned.name === current) return back();
+  /** `current` is the saved name on screen. */
+  function save(current: string) {
+    if (pending || !editing || chosen === null) return;
+    if (chosen === current) return back();
     setProblem(null);
     startTransition(async () => {
-      const answer = await send(editing, current, cleaned.name, action);
+      const answer = await send(editing, current, chosen, action);
       // Marked again, so that it lands with the page the action sent.
       startTransition(() => settle(editing, answer));
     });
@@ -194,10 +211,11 @@ export function useCorrection(action: Action, shown?: LiveDraftShown) {
 
   useLeftPage(state, shown);
 
-  const { problem, notice, setNotice } = state;
+  const { problem, notice, setNotice, choose } = state;
   // A late message below a corrected name stays; `undone` goes with the turn.
   const turn = shown && `${shown.startedAt} ${shown.picked}`;
   useMessageLife(notice?.problem === "undone", turn, () => setNotice(null));
 
-  return { editing, problem, setProblem, notice, pending, open, save, back };
+  const dialog = { editing, chosen, problem, setProblem, notice, pending };
+  return { ...dialog, open, choose, save, back };
 }

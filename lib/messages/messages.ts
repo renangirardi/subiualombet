@@ -137,13 +137,15 @@ export const messages = {
     title: "Corrigir a grafia",
     saved: "Nome salvo:",
     hint: "Corrija só a grafia. Trocar de pessoa não vale.",
-    label: "Nome corrigido",
+    savedMark: "Nome salvo",
     useSpelling: (name: string) => `Usar a grafia “${name}”`,
     spellingHint: (listed: string) =>
       `Muda só esta escolha. Na lista, o nome continua “${listed}”.`,
+    confirmQuestion: "Salvar esta correção?",
+    newName: "Nome novo:",
     save: "Salvar correção",
     problems: {
-      ...NAME_PROBLEMS,
+      undone: NAME_PROBLEMS.undone,
       not_registered: NOT_REGISTERED,
       name_taken:
         "Este nome já é de outra escolha deste draft. Confira a grafia.",

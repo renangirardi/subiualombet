@@ -12,11 +12,13 @@ type CorrectionControls = ReturnType<typeof useCorrection>;
 // Without a provider the board only shows.
 const CorrectionContext = createContext<CorrectionControls>({
   editing: null,
+  chosen: null,
   problem: null,
   setProblem: () => {},
   notice: null,
   pending: false,
   open: () => {},
+  choose: () => {},
   save: () => {},
   back: () => {},
 });

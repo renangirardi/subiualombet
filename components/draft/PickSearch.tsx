@@ -17,9 +17,11 @@ import { normalizePickName } from "@/lib/draft/pickName";
 import { messages } from "@/lib/messages/messages";
 import {
   offerFor,
+  offerForCorrection,
   searchNames,
   searchWords,
   type IndexedName,
+  type Offer,
 } from "@/lib/names/searchNames";
 import pick from "./pick.module.css";
 import own from "./pickList.module.css";
@@ -35,6 +37,8 @@ type Props = {
   search: string;
   onSearch: (text: string) => void;
   picks: string[];
+  /** For a correction: the name being corrected, which `picks` leaves out. */
+  saved?: string;
   onChoose: (name: string) => void;
 };
 
@@ -50,7 +54,8 @@ function statusText(names: RegisteredNames, found: number, searching: boolean) {
 }
 
 /** The names that came, filtered by the text, and what it offers. */
-function useSearch(names: RegisteredNames, search: string, picks: string[]) {
+function useSearch(names: RegisteredNames, props: Props) {
+  const { search, picks, saved } = props;
   const all = names.kind === "ready" ? names.names : NONE;
   const picked = useMemo(() => new Set(picks.map(normalizePickName)), [picks]);
   const registered = useMemo(
@@ -63,7 +68,11 @@ function useSearch(names: RegisteredNames, search: string, picks: string[]) {
   const shown = useMemo(() => searchNames(all, words), [all, words]);
   // Of the same text as the names, since their number says where it goes.
   const offer =
-    names.kind === "ready" ? offerFor(deferred, registered, picked) : null;
+    names.kind !== "ready"
+      ? null
+      : saved === undefined
+        ? offerFor(deferred, registered, picked)
+        : offerForCorrection(deferred, all, registered, picked, saved);
   return { picked, shown, offer, searching: words.length > 0 };
 }
 
@@ -98,6 +107,7 @@ function SearchField({ field, search, readOnly, onChange }: FieldProps) {
 function useRegistering(options: {
   ask: () => Promise<IndexedName[] | null>;
   picked: ReadonlySet<string>;
+  saved?: string;
   onChoose: (name: string) => void;
   onStay: () => void;
 }) {
@@ -111,6 +121,30 @@ function useRegistering(options: {
     [pending, onChoose],
   );
   return { ...registering, press };
+}
+
+/**
+ * What the text offers, and where: with names found, a button follows them.
+ * Messages do not.
+ */
+function offering(
+  offer: Offer,
+  found: number,
+  registering: ReturnType<typeof useRegistering>,
+) {
+  const button = offer?.kind === "register" || offer?.kind === "spelling";
+  const atEnd = button && found > 0;
+  const element = (
+    <PickOffer
+      offer={offer}
+      atEnd={atEnd}
+      pending={registering.pending}
+      failed={offer?.kind === "register" && registering.failed === offer.name}
+      onRegister={(name) => void registering.run(name)}
+      onUse={registering.press}
+    />
+  );
+  return { atEnd, element };
 }
 
 type FoundProps = ComponentProps<typeof PickNames> & { children: ReactNode };
@@ -127,27 +161,18 @@ function Found({ children, ...names }: FoundProps) {
 
 /** The search field, the status line, registering and the names. */
 export function PickSearch(props: Props) {
-  const { field, search, onSearch, picks, onChoose } = props;
+  const { field, search, onSearch, saved, onChoose } = props;
   const { state, ask, retry } = useRegisteredNames();
-  const { picked, shown, offer, searching } = useSearch(state, search, picks);
+  const { picked, shown, offer, searching } = useSearch(state, props);
   const focusField = () => field.current?.focus();
   const registering = useRegistering({
     ask,
     picked,
+    saved,
     onChoose,
     onStay: focusField,
   });
-  // With names found, the button to register follows them. Messages do not.
-  const atEnd = offer?.kind === "register" && shown.length > 0;
-  const offering = (
-    <PickOffer
-      offer={offer}
-      atEnd={atEnd}
-      pending={registering.pending}
-      failed={offer?.kind === "register" && registering.failed === offer.name}
-      onRegister={(name) => void registering.run(name)}
-    />
-  );
+  const { atEnd, element } = offering(offer, shown.length, registering);
 
   return (
     <>
@@ -163,7 +188,7 @@ export function PickSearch(props: Props) {
       <div role="status" className={own.status}>
         {statusText(state, shown.length, searching)}
       </div>
-      {!atEnd && offering}
+      {!atEnd && element}
       {state.kind === "failed" && (
         <PickLoadFailure
           onRetry={() => {
@@ -172,8 +197,13 @@ export function PickSearch(props: Props) {
           }}
         />
       )}
-      <Found names={shown} picked={picked} onChoose={registering.press}>
-        {atEnd && offering}
+      <Found
+        names={shown}
+        picked={picked}
+        saved={saved}
+        onChoose={registering.press}
+      >
+        {atEnd && element}
       </Found>
     </>
   );

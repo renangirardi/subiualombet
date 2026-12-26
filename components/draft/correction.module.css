@@ -9,6 +9,11 @@
   margin-top: var(--spacing-sm);
 }
 
+/* In the confirmation, apart from the reminder above. */
+.problem {
+  margin-top: var(--spacing-md);
+}
+
 /* Apart from the hint above. The element raises it over the field's own margin. */
 form.form {
   margin-top: var(--spacing-md);
