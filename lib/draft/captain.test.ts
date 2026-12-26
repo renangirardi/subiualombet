@@ -90,6 +90,28 @@ describe("captain-choice: who may see the captains", () => {
   });
 });
 
+describe("season-lists: each friend's names", () => {
+  const namesAt = (...turns: number[]) => turns.map((turn) => `Nome ${turn}`);
+
+  it.each<[string, number | null]>([
+    ["a player", 3],
+    ["someone who is not a player", null],
+  ])("are all 20 for %s, each friend's five in turn order", (_, place) => {
+    const view = overView(board(place), stored(8, null, null, null));
+    expect(view.friends.map((each) => each.names)).toStrictEqual([
+      namesAt(1, 8, 9, 16, 17),
+      namesAt(2, 7, 10, 15, 18),
+      namesAt(3, 6, 11, 14, 19),
+      namesAt(4, 5, 12, 13, 20),
+    ]);
+  });
+
+  it("do not put the captain first", () => {
+    const view = overView(board(null), stored(17, 18, 19, 20));
+    expect(view.friends[0].names).toStrictEqual(namesAt(1, 8, 9, 16, 17));
+  });
+});
+
 const EMAILS = NAMES.map((name) => `${name.toLowerCase()}@example.com`);
 const [CAIO, ANA] = EMAILS;
 
