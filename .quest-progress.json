@@ -642,13 +642,14 @@
         },
         "sentinel": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "warden": {
           "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "note": "On 2026-12-26 the developer approved fixing the focus defect Sentinel found and going on, up to the pull request, if the suite and the review are clean."
     }
   ],
   "deploys": [
