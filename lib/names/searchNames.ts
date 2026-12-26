@@ -35,8 +35,8 @@ export type Offer =
   | null;
 
 /**
- * What to show above the names for this text. `registered` and `picked` hold
- * normalized names.
+ * What this text offers beside the names found: registering it, or why it
+ * cannot be. `registered` and `picked` hold normalized names.
  */
 export function offerFor(
   text: string,
