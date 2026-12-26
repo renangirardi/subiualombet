@@ -66,6 +66,17 @@ One request split in three, in this order; the developer approved the split on 2
 - **correction-from-list** (`done`): Correcting a saved pick also uses the list, so that no
   typed name gets around it.
 
+### Up next: a better draft
+
+The developer asked for these on 2026-12-26, to be built before the entries in "Later". They are two
+entries because each one works on its own. The Brief of `pick-announcement` must settle how its
+dialog fits the rule of `live-draft-room` that an update disturbs nothing a friend has in hand.
+
+- **current-round-first** (`planned`): On the draft page, the round being played stands out at
+  the top of the list of rounds. The rounds already finished go to the bottom of the page.
+- **pick-announcement** (`planned`): Each time a friend picks a name, the other friends see a
+  dialog such as "Caio escolheu: Pelé", with a button to continue.
+
 ### Later
 
 - **name-removal** (`done`): A name registered by mistake can be removed from the shared
