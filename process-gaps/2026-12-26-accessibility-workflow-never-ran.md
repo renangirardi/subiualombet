@@ -8,4 +8,6 @@
   (`docs/accessibility.md`, "Gate verification"). What is left is this Quest's setup.
 - **Suggested next step**: confirm the cause and fix the workflow's trigger or the Vercel
   connection, before the next feature with a UI.
+- **More evidence (Scribe, second `/quest-ship`, 2026-12-26)**: still never run. Seven more features
+  with a UI shipped, audited only by hand on a local build.
 - **Status**: logged, not yet reviewed.
