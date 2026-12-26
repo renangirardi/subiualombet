@@ -234,3 +234,37 @@ describe("correction-from-list criterion 5: the list as the draft changes under 
     expect(heard()).toEqual(["2 novas escolhas. Agora é a vez de: Bia."]);
   });
 });
+
+// The dialog stays, so nothing moves focus
+// (docs/features/correction-from-list.md, "What happens around the open
+// dialog"). What the friend is on leaves the list as the saved name changes, and
+// focus is left on the document.
+describe("correction-from-list criterion 5: focus as the saved name changes", () => {
+  async function onList(saved: string) {
+    register("Pele", "Zico", "Edson");
+    drawLive(named(saved, "Zico"));
+    await press(`Corrigir ${saved}`);
+  }
+
+  it("keeps focus in the dialog when the search that follows drops the focused name", async () => {
+    await onList("Pele");
+    const name = button("Pele Nome salvo");
+    name.focus();
+    expect(focused()).toBe(name);
+    await update(named("Edson", "Zico"));
+    expect(correctionField().value).toBe("Edson");
+    expect(dialog()!.contains(focused())).toBe(true);
+  });
+
+  it("keeps focus in the dialog when the focused button to use a spelling goes", async () => {
+    await onList("Pele");
+    search("Pelé");
+    const use = button("Usar a grafia “Pelé”");
+    use.focus();
+    expect(focused()).toBe(use);
+    // Another tab saved the same spelling, so there is nothing left to use.
+    await update(named("Pelé", "Zico"));
+    expect(savedName()).toBe("Pelé");
+    expect(dialog()!.contains(focused())).toBe(true);
+  });
+});
