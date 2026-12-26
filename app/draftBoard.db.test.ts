@@ -52,7 +52,7 @@ describe.skipIf(!testDatabaseUrl)("draft-board", () => {
       for (const browser of browsers) {
         pages.push(await openBoard(browser, "2027"));
       }
-      // Caio, third in `browsers` and on turn, also has the field.
+      // Caio, third in `browsers` and on turn, also has the button.
       expect(new Set(pages.filter((_, at) => at !== 2)).size).toBe(1);
       for (const page of pages) {
         expect(readBoard(page)).toEqual({

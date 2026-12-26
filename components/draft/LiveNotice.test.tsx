@@ -101,7 +101,7 @@ describe("live-draft-room criterion 6: announced and usable", () => {
   it("keeps the board and its buttons while disconnected, and goes with the next update", async () => {
     drawLive(boardOf({ picks: [] }));
     await tick(6000);
-    expect(button("Escolher este nome")).toBeDefined();
+    expect(button("Escolher um nome")).toBeDefined();
     if (last().signal.aborted) await tick(2000);
     await answerNow(boardOf());
     expect(onScreen(SENTENCES[0])).toBeNull();

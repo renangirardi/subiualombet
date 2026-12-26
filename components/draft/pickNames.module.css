@@ -1,0 +1,55 @@
+/* The registered names in the dialog of a pick: the one part that scrolls. */
+.scroll {
+  flex: 1 1 auto;
+  align-self: stretch;
+  /* Room for two names, whatever stays above them. */
+  min-height: calc(2 * var(--sizing-touch-target));
+  overflow-y: auto;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A thousand names: those out of sight are not laid out. */
+.item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--sizing-touch-target);
+}
+
+/* A name has up to 80 characters, and may have no space to wrap at. */
+.name {
+  width: 100%;
+  min-height: var(--sizing-touch-target);
+  padding: var(--spacing-sm);
+  border: 0;
+  border-bottom: var(--sizing-border) solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Inside: the list's scrolling would cut a ring drawn outside. */
+.name:focus-visible {
+  outline: var(--sizing-focus-ring) solid var(--color-moon);
+  outline-offset: calc(-1 * var(--sizing-focus-ring));
+}
+
+.name[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Told by words and a frame, not by color. */
+.mark {
+  padding: 0 var(--spacing-sm);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  white-space: nowrap;
+}

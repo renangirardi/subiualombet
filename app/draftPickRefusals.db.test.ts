@@ -309,7 +309,7 @@ describe.skipIf(!testDatabaseUrl)("draft-picks criterion 4: refusals", () => {
     it("refuses a pick sent after another friend signed in on the same browser", async () => {
       const { friends } = await started();
       const board = await openBoard(friends.Ana, "2027");
-      expect(readTurns(board).field).toBe(true);
+      expect(readTurns(board).button).toBe(true);
       // Ana's page is still open; the browser's cookies are now Duda's.
       useBrowser(friends.Duda);
       const [season] = await getDb().season.findMany();

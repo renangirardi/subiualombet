@@ -1,23 +1,17 @@
 import { useCallback, useState } from "react";
 import type { PickResult } from "@/lib/draft/draftState";
-import { cleanPickName } from "@/lib/draft/pickName";
+import type { ListedTurn, ShownTurn } from "@/lib/draft/listClosing";
 import { focusTurnLine } from "./focusHeading";
-import { PICK_FIELD_ID } from "./titleIds";
 import { useConfirmedAction } from "./useConfirmedAction";
 import { useMessageLife } from "./useMessageLife";
+import { usePickList } from "./usePickList";
 
 type Action = (formData: FormData) => Promise<PickResult>;
 
 /** The pick asked about: its turn, and the name as it will be saved. */
-export type PickTarget = {
-  year: number;
-  startedAt: string;
-  number: number;
-  name: string;
-};
+export type PickTarget = ListedTurn & { name: string };
 
-export type PickProblem =
-  NonNullable<PickResult["problem"]> | "no_letter" | "too_long";
+export type PickProblem = NonNullable<PickResult["problem"]>;
 
 function send({ year, startedAt, number, name }: PickTarget, action: Action) {
   const data = new FormData();
@@ -29,27 +23,29 @@ function send({ year, startedAt, number, name }: PickTarget, action: Action) {
   return action(data).catch(() => ({ problem: "failed" as const }));
 }
 
-/**
- * A pick, confirmed first. `confirming` is the pick asked about, and `problem`
- * what to tell, or null. Where the page changes by itself, `turn` names the
- * draft and turn shown: a message goes when it changes.
- */
-export function useDraftPick(action: Action, turn?: string) {
-  const [answer, setAnswer] = useState<PickResult | null>(null);
-  const [invalid, setInvalid] = useState<PickProblem | null>(null);
+/** The answers that leave the friend to choose again, by the same button. */
+const AT_THE_BUTTON = ["failed", "name_taken", "not_registered"];
 
-  // Before any answer, the button that opened the question.
+/** Names the draft and turn shown: a message goes when it changes. */
+const turnShown = (shown: ShownTurn | undefined) =>
+  shown &&
+  (shown.startedAt === null ? "none" : `${shown.startedAt} ${shown.picked}`);
+
+/**
+ * A pick: chosen from the list, then confirmed. `listed` is the turn the open
+ * list is for, `confirming` the pick asked about, and `problem` what to tell,
+ * or null. `shown` is given where the page changes by itself.
+ */
+export function useDraftPick(action: Action, shown?: ShownTurn) {
+  const [answer, setAnswer] = useState<PickResult | null>(null);
+
+  // Before any answer, the button that opened the list.
   const focusOutcome = useCallback(
     (button: HTMLButtonElement | null) => {
       const problem = answer?.problem;
-      // A button or field that left the page gives way to the turn line.
-      const target =
-        !answer || problem === "failed"
-          ? button
-          : problem === "name_taken"
-            ? document.getElementById(PICK_FIELD_ID)
-            : null;
-      if (target) target.focus();
+      // A button that left the page gives way to the turn line.
+      const stays = !answer || (problem && AT_THE_BUTTON.includes(problem));
+      if (stays && button?.isConnected) button.focus();
       else focusTurnLine();
     },
     [answer],
@@ -62,20 +58,33 @@ export function useDraftPick(action: Action, turn?: string) {
     focusOutcome,
   });
 
-  /** Opens the confirmation for the typed text, or says what is wrong. */
-  function choose(turn: Omit<PickTarget, "name">, typed: string) {
-    if (call.pending) return;
-    const cleaned = cleanPickName(typed);
-    setInvalid(cleaned.problem);
-    if (cleaned.problem !== null) setAnswer(null);
-    else call.ask({ ...turn, name: cleaned.name });
-  }
-
-  const problem = invalid ?? answer?.problem ?? null;
-  useMessageLife(problem !== null, turn, () => {
-    setAnswer(null);
-    setInvalid(null);
+  const list = usePickList({
+    shown,
+    button: call.button,
+    tell: (problem) => setAnswer(problem ? { problem } : null),
   });
 
-  return { ...call, choose, problem };
+  function openList(turn: ListedTurn) {
+    if (call.pending) return;
+    setAnswer(null);
+    list.open(turn);
+  }
+
+  /** Closes the list and asks about this name, with no moment in between. */
+  function choose(turn: ListedTurn, name: string) {
+    list.close();
+    call.ask({ ...turn, name });
+  }
+
+  const problem = answer?.problem ?? null;
+  useMessageLife(problem !== null, turnShown(shown), () => setAnswer(null));
+
+  return {
+    ...call,
+    listed: list.listed,
+    openList,
+    closeList: list.back,
+    choose,
+    problem,
+  };
 }

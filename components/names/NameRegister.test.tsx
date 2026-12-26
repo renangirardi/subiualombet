@@ -11,8 +11,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn() }),
 }));
 
-const INTRO =
-  "Uma lista dos quatro. Por enquanto, no draft os nomes ainda são digitados.";
+const INTRO = "Uma lista dos quatro. É dela que saem os nomes do draft.";
 const HINT =
   "Escreva um nome por linha, sem números nem marcadores. Confira antes: ainda não dá para corrigir nem remover um nome.";
 const RELOAD = "Para ver nomes que os outros cadastraram, recarregue a página.";

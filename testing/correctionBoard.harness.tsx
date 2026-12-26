@@ -64,7 +64,12 @@ export function draw(
   action.mockReset().mockImplementation(answer);
   const page = (content: ReactNode) => (
     <CorrectionProvider action={action}>
-      <PickProvider action={pickAction}>{content}</PickProvider>
+      <PickProvider
+        action={pickAction}
+        addNames={async () => ({ problem: "failed" })}
+      >
+        {content}
+      </PickProvider>
     </CorrectionProvider>
   );
   const view = render(page(board(first)));

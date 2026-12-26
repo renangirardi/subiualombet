@@ -49,7 +49,7 @@ function expected(count: number, friend: string) {
         ];
   return {
     turnLine: line,
-    field: count < 20 && onTurn,
+    button: count < 20 && onTurn,
     explanation: count < 20,
     turns: OWNERS.map((owner, index) =>
       index < count ? [owner, FAMOUS[index]] : [owner],
@@ -123,7 +123,7 @@ describe.skipIf(!testDatabaseUrl)("draft-picks", () => {
         ]);
         const board = readTurns(await openBoard(friends.Ana, "2027"));
         expect(board.turnLine).toContain("É a sua vez!");
-        expect(board.field).toBe(true);
+        expect(board.button).toBe(true);
         expect(pickLogs()).toHaveLength(1); // Only the saved pick.
       },
     );
@@ -192,7 +192,7 @@ describe.skipIf(!testDatabaseUrl)("draft-picks", () => {
       for (const browser of [eva, friends.Caio]) {
         const board = readTurns(await openBoard(browser, "2027"));
         expect(board.turnLine).toEqual(["Agora é a vez de: Bia"]);
-        expect(board.field).toBe(false);
+        expect(board.button).toBe(false);
       }
       expect(await pick(eva, draft, 4, "Gal")).toStrictEqual({
         problem: "failed",

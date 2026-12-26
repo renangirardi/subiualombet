@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { testDatabaseUrl, useTestDatabase } from "@/testing/useTestDatabase";
-import { findNames, insertNames } from "./names";
+import { findName, findNames, insertNames } from "./names";
 
 const row = (name: string) => ({ name, normalizedName: name.toLowerCase() });
 
@@ -18,5 +18,12 @@ describe.skipIf(!testDatabaseUrl)("famous names", () => {
     const rows = [row("Ana Teste"), row("a".repeat(81))];
     await expect(insertNames(rows)).rejects.toThrow();
     expect(await findNames()).toEqual([]);
+  });
+
+  it("gives the registered spelling of a normalized name, or null", async () => {
+    await insertNames([{ name: "Zélia Teste", normalizedName: "zelia teste" }]);
+    expect(await findName("zelia teste")).toBe("Zélia Teste");
+    expect(await findName("zelia")).toBeNull();
+    expect(await findName("Zélia Teste")).toBeNull();
   });
 });

@@ -1,0 +1,64 @@
+/*
+ * The dialog that chooses a name: what stays in view above the names, which
+ * alone scroll. It is at the top of what can be seen, so that the search field
+ * does not move as the list shrinks, nor hide behind a phone's keyboard.
+ */
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  max-height: calc(var(--view-height, 100dvh) - 2 * var(--spacing-md));
+  margin-top: calc(var(--view-top, 0%) + var(--spacing-md));
+  padding: var(--spacing-sm) var(--spacing-md);
+  overflow-y: auto;
+}
+
+.title,
+.hint {
+  margin: 0;
+}
+
+.title {
+  font-weight: 700;
+}
+
+/* Only the list of names gives way. */
+.title,
+.back,
+.search,
+.status,
+.offer {
+  flex-shrink: 0;
+}
+
+.search,
+.offer {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+}
+
+/* Among what scrolls, with room for the focus ring, which would be cut. */
+.end {
+  padding: var(--spacing-sm);
+}
+
+/* A name has up to 80 characters, and may have no space to wrap at. */
+.register {
+  max-width: 100%;
+  /* Scrolled to, its focus ring is not cut. */
+  scroll-margin-block: var(--spacing-sm);
+  overflow-wrap: anywhere;
+}
+
+.register span {
+  min-width: 0;
+}
+
+.hint {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}

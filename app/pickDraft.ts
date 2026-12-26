@@ -1,3 +1,4 @@
+import { findName } from "@/lib/db/names";
 import { savePick } from "@/lib/db/picks";
 import { findSeasons } from "@/lib/db/seasons";
 import type { PickResult } from "@/lib/draft/draftState";
@@ -54,7 +55,11 @@ export async function pickDraft(
 ): Promise<PickResult> {
   const step = await decide(friend, asked);
   if (step !== "save") return answer(step, friend.id);
-  const { year, number, name } = asked;
+  const { year, number } = asked;
+  const normalizedName = normalizePickName(asked.name);
+  // The pick keeps its own copy of the registered spelling.
+  const name = await findName(normalizedName);
+  if (name === null) return { problem: "not_registered" };
   let seasonId: string | null;
   try {
     seasonId = await savePick({
@@ -63,7 +68,7 @@ export async function pickDraft(
       position: turnPosition(number),
       number,
       name,
-      normalizedName: normalizePickName(name),
+      normalizedName,
     });
   } catch (error) {
     return afterRefusal(friend, asked, error);
