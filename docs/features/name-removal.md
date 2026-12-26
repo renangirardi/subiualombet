@@ -206,7 +206,7 @@ The closest that must hold unedited, and what each asks of the code:
 **Decided by the developer on 2026-12-26**: to build this now, in parallel with `unlisted-death`,
 and publish both together.
 
-**Herald's defaults, to confirm at this Brief's Checkpoint**, most consequential first:
+**Approved by the developer with this Brief on 2026-12-26**, each on its default:
 1. **Any friend can remove any name**, as any can register, and the others are not told who did it.
    Set aside: only who registered it, which is not stored; or showing the author.
 2. **A picked name can be removed, with no special warning.** The most common wrong name is the one
