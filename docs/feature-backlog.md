@@ -42,7 +42,7 @@ Each entry: one to two sentences, tagged with a status.
   in `docs/features/live-draft-room.md`.
 - **captain-choice** (`done`): After the draft, each friend names one of their five picks as
   captain, which is worth double. The choice is confirmed first and cannot be changed.
-- **season-lists** (`planned`): A page shows all four lists side by side with captains marked,
+- **season-lists** (`in-progress`): A page shows all four lists side by side with captains marked,
   replacing the WhatsApp group description.
 - **visual-theme** (`done`): The app gets its own colors and heading font, a cartoon
   cemetery at night, and the entry page gets its final look. A rich look is a main reason for
