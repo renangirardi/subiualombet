@@ -269,7 +269,8 @@ The closest that must hold unedited, and what each asks of the code:
   afterwards. Drafts and captains still work.
 
 ## Open questions / assumptions
-**Herald's defaults, awaiting confirmation at this Brief's Checkpoint**, most consequential first:
+**Herald's defaults, all confirmed by the developer on 2026-12-26**, at this Brief's Checkpoint, most
+consequential first:
 1. **Someone recorded as dead can still be chosen as captain.** Default: yes, as the Quest Brief
    says "from their own five names"; the lists show the death to everyone, and the friends judge.
    So a friend who has not chosen yet can take a sure 2 points. Set aside: refusing that choice. It
@@ -288,7 +289,7 @@ The closest that must hold unedited, and what each asks of the code:
    Set aside: players only.
 7. **Only once the draft is over**, where the lists are. Set aside: also on the draft page.
 
-**Smaller defaults, also for the Checkpoint:**
+**Smaller defaults, confirmed with them:**
 
 8. **One button and a list of names.** Set aside: a button beside each of the 20 names.
 9. **One dialog, with no second question.** Set aside: "Confirmar a morte de Pelé?" after it.
