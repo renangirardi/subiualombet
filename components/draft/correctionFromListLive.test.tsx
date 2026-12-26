@@ -235,10 +235,9 @@ describe("correction-from-list criterion 5: the list as the draft changes under 
   });
 });
 
-// The dialog stays, so nothing moves focus
-// (docs/features/correction-from-list.md, "What happens around the open
-// dialog"). What the friend is on leaves the list as the saved name changes, and
-// focus is left on the document.
+// The exception of 2026-12-26 in docs/features/correction-from-list.md, "What
+// happens around the open dialog": when what the friend is on leaves the list as
+// the saved name changes, focus goes to the search.
 describe("correction-from-list criterion 5: focus as the saved name changes", () => {
   async function onList(saved: string) {
     register("Pele", "Zico", "Edson");
@@ -246,17 +245,40 @@ describe("correction-from-list criterion 5: focus as the saved name changes", ()
     await press(`Corrigir ${saved}`);
   }
 
-  it("keeps focus in the dialog when the search that follows drops the focused name", async () => {
+  it("focuses the search when the text that follows drops the focused name", async () => {
     await onList("Pele");
     const name = button("Pele Nome salvo");
     name.focus();
     expect(focused()).toBe(name);
     await update(named("Edson", "Zico"));
     expect(correctionField().value).toBe("Edson");
-    expect(dialog()!.contains(focused())).toBe(true);
+    expect(focused()).toBe(correctionField());
   });
 
-  it("keeps focus in the dialog when the focused button to use a spelling goes", async () => {
+  it("focuses the search too when another window was the active one", async () => {
+    await onList("Pele");
+    const name = button("Pele Nome salvo");
+    name.focus();
+    // The browser says focus left, though the page still has it on the name.
+    fireEvent.focusOut(name);
+    expect(focused()).toBe(name);
+    await update(named("Edson", "Zico"));
+    expect(name.isConnected).toBe(false);
+    expect(focused()).toBe(correctionField());
+  });
+
+  it("does not take focus back once the friend has left the name", async () => {
+    await onList("Pele");
+    const name = button("Pele Nome salvo");
+    name.focus();
+    // As a click on an empty part of the dialog does.
+    act(() => name.blur());
+    await update(named("Edson", "Zico"));
+    expect(name.isConnected).toBe(false);
+    expect(focused()).toBe(document.body);
+  });
+
+  it("focuses the search when the focused button to use a spelling goes", async () => {
     await onList("Pele");
     search("Pelé");
     const use = button("Usar a grafia “Pelé”");
@@ -265,6 +287,6 @@ describe("correction-from-list criterion 5: focus as the saved name changes", ()
     // Another tab saved the same spelling, so there is nothing left to use.
     await update(named("Pelé", "Zico"));
     expect(savedName()).toBe("Pelé");
-    expect(dialog()!.contains(focused())).toBe(true);
+    expect(focused()).toBe(correctionField());
   });
 });

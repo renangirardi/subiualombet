@@ -14,11 +14,13 @@ export function useKeptFocus(field: RefObject<HTMLInputElement | null>) {
     const hold = (event: FocusEvent) => {
       held.current = event.target as Node;
     };
-    // Left by the friend if it is still there afterwards; a removal is not.
+    // Left by the friend if it is still there afterwards, without the focus. A
+    // removal is not, nor is the whole window losing it to another one.
     const leave = (event: FocusEvent) => {
       const left = event.target as Node;
       queueMicrotask(() => {
-        if (left.isConnected && held.current === left) held.current = null;
+        const moved = left.isConnected && document.activeElement !== left;
+        if (moved && held.current === left) held.current = null;
       });
     };
     box.addEventListener("focusin", hold);
