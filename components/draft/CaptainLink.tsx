@@ -9,7 +9,7 @@ type Props = {
   secondary?: boolean;
 };
 
-/** The way to a year's lists and captains, from its draft. */
+/** The way to a year's lists and captains: on its draft's page, and on `/`. */
 export function CaptainLink({ year, secondary = false }: Props) {
   return (
     <Link

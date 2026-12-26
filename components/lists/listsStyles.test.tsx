@@ -49,6 +49,10 @@ describe("season-lists criterion 4: side by side", () => {
   it("widens the page to 1120 px, and keeps the choice at the column's", () => {
     const view = cssRules("components/draft/captain.module.css");
     expect(view.get(".section")!["max-width"]).toBe("var(--sizing-column)");
+    const page = cssRules("components/auth/authViews.module.css");
+    expect(page.get(".wide")!["padding-inline"]).toBe(
+      "max(var(--spacing-md), (100% - var(--sizing-wide)) / 2)",
+    );
     expect(cssVariables()).toContain("--sizing-wide: 1120px;");
     expect(cssVariables()).toContain("--sizing-column: 480px;");
   });
