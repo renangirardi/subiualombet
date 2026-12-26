@@ -27,11 +27,14 @@ export default async function SeasonPage({ params }: Props) {
       ? ({ kind: "no_year" } as const)
       : await readCaptainView(year, friend.email);
   if (view === "unavailable") return unavailableView();
+  const today = todayOfGame(new Date());
   const deaths = {
     record: recordDeathAction,
     remove: removeDeathAction,
-    open: year !== null && datesOpen(year, todayOfGame(new Date())),
+    open: year !== null && datesOpen(year, today),
   };
+  // A year is over once the dates of the next one are open.
+  const yearOver = year !== null && datesOpen(year + 1, today);
   return (
     <NightView wide={view.kind === "over"}>
       <CaptainRoom
@@ -39,6 +42,7 @@ export default async function SeasonPage({ params }: Props) {
         view={view}
         action={captainAction}
         deaths={deaths}
+        yearOver={yearOver}
       />
     </NightView>
   );

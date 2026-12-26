@@ -393,3 +393,23 @@ The draft of 2026 was written straight to the database. Not repeated on the buil
 
 Not checked: the built app, Safari, Firefox, a real phone (their date and list pickers), a screen
 reader, forced colors, 180 px wide, enlarged text and a date typed only in part.
+
+## Scoreboard, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/scoreboard.md`, with made-up
+friends and a local database, at 360 and 1280 px, on Node 24. Server and browser were set to 28 July
+2027; 2025 stood for a year that is over. The drafts were written straight to the database. Not
+repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Before and after one's choice, a tie, no death, the year over: no overlap or sideways scroll | Pass |
+| Four 80-character friends' names without spaces, in the sentences too: the same | Pass |
+| axe (WCAG 2 A and AA) on those views | No violations |
+| Accessibility tree: level 2 heading, then an ordered list reading name, place and points | Pass |
+| Record, undo and choice: new scoreboard with no reload; message and focus as before | Pass |
+| Another friend sees a recorded death on reload | Pass |
+| JavaScript off: the scoreboard can be read | Pass |
+
+Not checked: a screen reader, Safari (which may not announce a list without markers as a list),
+Firefox, a real phone, forced colors, 180 px wide and enlarged text.
