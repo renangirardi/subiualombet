@@ -467,7 +467,7 @@ shares no files. Not repeated on the built app.
 | Image, full and reduced, the Brief's example: read at 360 px wide | Pass |
 | Image with four 80-character names without spaces and emoji: a tie of four (full), and no death (reduced): all inside, nothing overlaps | Pass |
 | A photo without CORS, one that never answers and none: substitutes; no referrer, no cookie | Pass |
-| A host that allows CORS only when asked, after the page's own copy: substitute, as the Brief says | Noted |
+| A host that allows CORS only when asked, after the page's own copy: the photo, asked for afresh | Pass |
 | Font files refused, and never answered: the image is made (the second after 5 seconds) | Pass |
 | Focus on "Voltar" while making and ready, and after "Tentar de novo"; Escape returns it to the button | Pass |
 | Two presses on "Compartilhar": one call, with the file alone, during the press; closed sheet says nothing | Pass |

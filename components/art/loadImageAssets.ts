@@ -9,17 +9,30 @@ const SAMPLE_SIZE = 90;
 
 /**
  * A photo the canvas may use: asked for with CORS and no cookies, so that only
- * one whose host allows it loads, and with no referrer. Null when refused.
+ * one whose host allows it loads, and with no referrer. Asked for afresh, since
+ * the browser may hold the page's copy, which came without that permission.
+ * Null when refused.
  */
-function loadPhoto(url: string): Promise<HTMLImageElement | null> {
-  return new Promise((resolve) => {
+async function loadPhoto(url: string): Promise<HTMLImageElement | null> {
+  let local: string | undefined;
+  try {
+    const answer = await fetch(url, {
+      mode: "cors",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      cache: "reload",
+    });
+    if (!answer.ok) return null;
+    local = URL.createObjectURL(await answer.blob());
     const photo = new Image();
-    photo.crossOrigin = "anonymous";
-    photo.referrerPolicy = "no-referrer";
-    photo.onload = () => resolve(photo.naturalWidth > 0 ? photo : null);
-    photo.onerror = () => resolve(null);
-    photo.src = url;
-  });
+    photo.src = local;
+    await photo.decode();
+    return photo.naturalWidth > 0 ? photo : null;
+  } catch {
+    return null;
+  } finally {
+    if (local) URL.revokeObjectURL(local);
+  }
 }
 
 /** `next/font` gives the family a name of its own, in this CSS variable. */
