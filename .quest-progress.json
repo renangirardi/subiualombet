@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T10:05:17Z",
+  "updatedAt": "2026-12-26T13:07:36Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -560,6 +560,35 @@
         }
       },
       "note": "Second review, 2026-12-26: nothing blocking; its one finding (a proposal's title) was fixed without another review pass, by the developer's choice. Left for a later refactor, also the developer's choice: the shell repeated in ConfirmDialog, CorrectionDialog and RecordDeathDialog (components/draft/). A person recorded as dead can still be chosen as captain (Brief, open question 1): scoreboard should bear it in mind. Every recorded date is in the draft's year, so scoreboard can count them all. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
+    },
+    {
+      "slug": "scoreboard",
+      "brief": "docs/features/scoreboard.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-26T13:07:36Z",
+      "baseline": {
+        "recordedAt": "2026-12-26T13:07:36Z",
+        "passing": 2714,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      }
     }
   ],
   "deploys": [
