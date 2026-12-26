@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-25 by Artificer (live-home).
+> of truth. Updated 2026-12-25 by Artificer (captain-choice).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -19,7 +19,7 @@
 | `hooks/` | Live season and `/` state by polling | `lib/contracts/`, `lib/draft/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
-| `components/draft/` | Draft UI: order to the live board | `components/art/`, `hooks/`, see ¹ |
+| `components/draft/` | Draft UI: order to captains | `components/art/`, `hooks/`, see ¹ |
 | `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/`, `app/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
@@ -52,6 +52,10 @@ In `components/draft/`, the files to open first.
 - `live-home` — `components/draft/LiveHome.tsx`, `hooks/useLiveHome.ts`,
   `hooks/useLivePolled.ts`, `hooks/poller.ts`, `lib/draft/liveHome.ts`,
   `components/draft/useHomeActions.ts`, `components/draft/HomeAnnouncer.tsx`
+- `captain-choice` — `components/draft/CaptainRoom.tsx`,
+  `components/draft/OwnCaptainSection.tsx`, `components/draft/FriendCaptains.tsx`,
+  `components/draft/useCaptainChoice.ts`, `lib/draft/captain.ts`, `lib/db/captains.ts`,
+  `components/draft/captain.module.css`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
 
@@ -63,14 +67,15 @@ In `components/draft/`, the files to open first.
   (`app/undoDraft.ts`), save a pick (`app/pickDraft.ts`) and correct one (`app/correctPick.ts`)
 - `app/readDraftState.ts` — the draft as `/` shows it, and one year's board for a friend
 - `app/readFriend.ts`, `app/unavailableView.tsx` — the access check and the no-database view of
-  both pages
+  the pages
 - `app/icon.svg` — browser-tab icon, linked by Next.js on every page
 - `app/seasons/[year]/draft/page.tsx` — a year's draft turn by turn, where the friend on turn
   picks; it follows the draft by itself
-- `app/seasons/[year]/page.tsx` (planned) — the four lists, with captain choice
+- `app/seasons/[year]/page.tsx` — a year's captains (`app/readCaptainView.ts`): the friend
+  chooses one and sees the friends'
+- `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
 - `app/api/home/route.ts` — the draft as `/` shows it, asked every 2 seconds
-- `app/api/seasons/[year]/captain` (planned) — set a captain
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
 - `app/api/health/route.ts` — health check
 

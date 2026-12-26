@@ -119,6 +119,33 @@ export const messages = {
       failed: "Não foi possível salvar a correção. Tente novamente.",
     },
   },
+  captain: {
+    tabTitle: "Capitães · subiualombet",
+    heading: (year: number) => `Capitães de ${year}`,
+    noYearHeading: "Capitães",
+    notOver:
+      "O draft ainda não terminou. Os capitães são escolhidos depois do último nome.",
+    ownHeading: "Seu capitão",
+    intro:
+      "Escolha um dos seus cinco nomes. O capitão vale 2 pontos em vez de 1.",
+    final: "A escolha é definitiva.",
+    choose: "Escolher",
+    chooseName: (name: string) => `Escolher ${name} como capitão`,
+    confirmQuestion: "Confirmar seu capitão?",
+    confirmWarning: "Depois de confirmar, não dá para trocar.",
+    confirm: "Confirmar capitão",
+    friendsHeading: "Capitães dos quatro",
+    chosen: "Já escolheu",
+    notChosen: "Ainda não escolheu",
+    hidden: "Os capitães dos outros aparecem depois que você escolher o seu.",
+    reload: "Para ver novas escolhas, recarregue a página.",
+    problems: {
+      already_chosen:
+        "Você já tinha escolhido seu capitão, e a escolha é definitiva.",
+      undone: NAME_PROBLEMS.undone,
+      failed: "Não foi possível salvar o capitão. Tente novamente.",
+    },
+  },
   live: {
     disconnected: DISCONNECTED,
     paused:

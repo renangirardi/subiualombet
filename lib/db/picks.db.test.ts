@@ -8,7 +8,7 @@ import { getDb } from "./getDb";
 import { saveCorrection, savePick } from "./picks";
 import { deleteSeason, findSeasons } from "./seasons";
 
-/** The two statements a developer runs, in the order of the guide. */
+/** The DELETEs among the statements a developer runs, in the guide's order. */
 function guideDeletes(): string[] {
   const guide = readFileSync("docs/setup-guide.md", "utf8");
   return [...guide.matchAll(/DELETE FROM (?:picks|seasons)\b[^;]*;/g)].map(
@@ -232,7 +232,7 @@ describe.skipIf(!testDatabaseUrl)("draft-picks: stored picks", () => {
     });
   });
 
-  describe("criterion 5: the setup guide's two statements", () => {
+  describe("criterion 5: the setup guide's two DELETE statements", () => {
     it("are the picks' first, then the season's", () => {
       expect(guideDeletes().map((each) => each.split(/\s+/)[2])).toEqual([
         "picks",

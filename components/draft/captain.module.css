@@ -1,0 +1,80 @@
+/* The captains of a year: one's own part, and the four friends. */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-md);
+}
+
+.section h2,
+.section p {
+  margin: 0;
+}
+
+.section h2 {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A name to choose, or a friend and their captain. */
+.list li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* The name takes the room and wraps; its button keeps its size. */
+.list li > .name {
+  flex: 1;
+}
+
+.list li > button {
+  flex-shrink: 0;
+}
+
+.said {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.friend {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+/* A name has up to 80 characters, and may have no space to wrap at. */
+.name,
+.chosen {
+  min-width: 0;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* One's own captain, where focus lands once it is chosen. */
+.own {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}
+
+.own:focus-visible {
+  outline: var(--sizing-focus-ring) solid var(--color-moon);
+  outline-offset: var(--sizing-focus-gap);
+}

@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   Check,
+  Crown,
   Dices,
   ListOrdered,
   LogOut,
@@ -15,6 +16,7 @@ import styles from "./Icon.module.css";
 const ICONS = {
   back: ArrowLeft,
   board: ListOrdered,
+  captain: Crown,
   correct: Pencil,
   draw: Dices,
   pick: Check,

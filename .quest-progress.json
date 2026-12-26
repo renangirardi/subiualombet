@@ -440,6 +440,36 @@
         }
       },
       "note": "Second review clean of blocking findings and approved by the developer, 2026-12-25; its one wording finding was fixed without another review pass, by the developer's choice. Accepted as-is by the developer at the first Warden Checkpoint, 2026-12-25: one's own start is announced when its call stalls, its question is left and an update shows the order first; \"Falta 1 amigo.\" is also said when there was no start before, which the Brief's table does not list. Owed to Loremaster: docs/architecture.md, the points at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
+    },
+    {
+      "slug": "captain-choice",
+      "brief": "docs/features/captain-choice.md",
+      "status": "done",
+      "forgedAt": "2026-12-25T20:06:03Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T20:02:28Z",
+        "passing": 1776,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Second review clean and approved by the developer, 2026-12-25; a comment in app/captainPageYear.test.tsx was corrected without another review pass, by the developer's choice. Accepted as-is: Notices is a second, private component in components/draft/CaptainRoom.tsx. season-lists must keep the rule on who sees a captain (Brief, \"What the page shows\"). Built in parallel with live-home, which merges first; this branch then takes main in and runs the full suite again. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": []

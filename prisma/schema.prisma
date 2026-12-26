@@ -51,12 +51,16 @@ model SeasonPlayer {
   seasonId  String   @map("season_id") @db.Uuid
   userId    String   @map("user_id") @db.Uuid
   position  Int
+  /// The pick named captain, worth double: empty until chosen, then never
+  /// changed. It is paired with `id`, so that only an own pick fits.
+  captainPickId String? @map("captain_pick_id") @db.Uuid
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  season Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
-  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
-  picks  Pick[]
+  season      Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  user        User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  picks       Pick[]
+  captainPick Pick?  @relation("captain", fields: [captainPickId, id], references: [id, seasonPlayerId], onDelete: Restrict, onUpdate: Restrict)
 
   @@unique([seasonId, userId])
   @@unique([seasonId, position])
@@ -84,7 +88,10 @@ model Pick {
   // undo then lock the rows in the same order.
   season       Season       @relation(fields: [seasonId], references: [id], onDelete: Restrict)
   seasonPlayer SeasonPlayer @relation(fields: [seasonPlayerId], references: [id], onDelete: Restrict)
+  /// At most its own player, by the pair that the captain's key refers to.
+  captainOf    SeasonPlayer[] @relation("captain")
 
+  @@unique([id, seasonPlayerId])
   @@unique([seasonId, number])
   @@unique([seasonId, normalizedName])
   @@map("picks")

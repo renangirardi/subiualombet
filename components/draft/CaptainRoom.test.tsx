@@ -1,0 +1,153 @@
+// Criteria 1, 4 and 6 of docs/features/captain-choice.md: what each view of the
+// captains' page says, and the automated accessibility checks on each.
+import { screen, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import {
+  alert,
+  buttons,
+  chooseButton,
+  confirmName,
+  dialog,
+  drawRoom,
+  heading,
+  holdAction,
+  overOf,
+  press,
+  setUpHeldAction,
+  STARTED,
+  TEXTS,
+} from "@/testing/captainRoom.harness";
+import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
+import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
+
+setUpFakeDialog();
+setUpHeldAction();
+
+const HIDDEN =
+  "Os capitães dos outros aparecem depois que você escolher o seu.";
+const RELOAD = "Para ver novas escolhas, recarregue a página.";
+
+const links = () =>
+  screen
+    .queryAllByRole("link")
+    .map((link) => [link.textContent, link.getAttribute("href")]);
+const BACK = ["Voltar ao início", "/"];
+const BOARD = ["Abrir o draft de 2027", "/seasons/2027/draft"];
+
+const friends = () =>
+  within(
+    screen.getByRole("heading", { name: "Capitães dos quatro" }).parentElement!,
+  ).getAllByRole("listitem");
+
+describe("captain-choice criterion 1: the views with no captain to show", () => {
+  it.each([
+    [
+      { kind: "no_year" },
+      "Capitães",
+      "Este endereço não é de nenhum draft.",
+      [BACK],
+    ],
+    [
+      { kind: "no_draft", year: 2028 },
+      "Capitães de 2028",
+      "Não há ordem sorteada para 2028.",
+      [BACK],
+    ],
+    [
+      { kind: "not_over", year: 2027, startedAt: STARTED },
+      "Capitães de 2027",
+      "O draft ainda não terminou. Os capitães são escolhidos depois do último nome.",
+      [BOARD, BACK],
+    ],
+  ] as const)("shows %j", async (view, title, reason, ways) => {
+    const { container } = drawRoom(view);
+    expect(heading().textContent).toBe(title);
+    expect(screen.getByText(reason)).toBeDefined();
+    expect(links()).toEqual(ways);
+    expect(buttons()).toEqual([]);
+    expect(screen.queryByRole("list")).toBeNull();
+    expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("captain-choice: the views of a draft that is over", () => {
+  it("shows a player with no captain their names, then the four, hidden", async () => {
+    const { container } = drawRoom(overOf({ captains: [null, 2] }));
+    expect(heading().textContent).toBe("Capitães de 2027");
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
+    ).toEqual(["Seu capitão", "Capitães dos quatro"]);
+    expect(screen.getByText(HIDDEN)).toBeDefined();
+    expect(screen.getByText(RELOAD)).toBeDefined();
+    expect(friends().map((each) => each.textContent)).toEqual([
+      expect.stringMatching(/CaioAinda não escolheu$/),
+      expect.stringMatching(/AnaJá escolheu$/),
+      expect.stringMatching(/DudaAinda não escolheu$/),
+      expect.stringMatching(/BiaAinda não escolheu$/),
+    ]);
+    expect(container.textContent).not.toContain("Famoso 2");
+    expect(links()).toEqual([BOARD, BACK]);
+    await expectNoA11yViolations(container);
+  });
+
+  it("names the captains to a player who has one, with no button", async () => {
+    const { container } = drawRoom(overOf({ captains: [1, 2] }));
+    expect(screen.queryByText(HIDDEN)).toBeNull();
+    expect(buttons()).toEqual([]);
+    expect(friends()[1].textContent).toMatch(/AnaFamoso 2$/);
+    expect(friends()[2].textContent).toMatch(/DudaAinda não escolheu$/);
+    expect(screen.getByText(RELOAD)).toBeDefined();
+    await expectNoA11yViolations(container);
+  });
+
+  it("shows someone who is not a player only the four", async () => {
+    const { container } = drawRoom(overOf({ own: null, captains: [1] }));
+    expect(screen.queryByRole("heading", { name: "Seu capitão" })).toBeNull();
+    expect(screen.queryByText(HIDDEN)).toBeNull();
+    expect(buttons()).toEqual([]);
+    expect(friends()[0].textContent).toMatch(/CaioFamoso 1$/);
+    await expectNoA11yViolations(container);
+  });
+
+  it("puts no empty element under the heading with nothing to tell", () => {
+    drawRoom();
+    expect(alert()).toBeNull();
+    expect(heading().nextElementSibling!.textContent).not.toBe("");
+  });
+
+  it("does not ask to reload once no other friend is missing", () => {
+    drawRoom(overOf({ captains: [1, 2, 3, 4] }));
+    expect(screen.queryByText(RELOAD)).toBeNull();
+  });
+
+  it("shows markup in names as text, and calls a friend with no name so", () => {
+    const picks = ["<b>x</b>", ...Array(19).fill("Outro")];
+    drawRoom(overOf({ picks, names: ["", "", "Duda", "Bia"] }));
+    expect(chooseButton("<b>x</b>")).toBeDefined();
+    expect(document.querySelector("b")).toBeNull();
+    expect(screen.getAllByText("Amigo sem nome")).toHaveLength(2);
+  });
+});
+
+describe("captain-choice criterion 6: the confirmation and the messages", () => {
+  it("has no violation with the confirmation open", async () => {
+    const { container } = drawRoom();
+    await press(chooseButton("Famoso 1"));
+    expect(dialog()).not.toBeNull();
+    await expectNoA11yViolations(container);
+  });
+
+  it.each([
+    ["failed", TEXTS.failed, overOf()],
+    ["already_chosen", TEXTS.alreadyChosen, overOf({ captains: [8] })],
+    ["undone", TEXTS.undone, overOf({ startedAt: "2027-02-01T00:00:00.000Z" })],
+  ] as const)("has no violation with %s", async (problem, text, after) => {
+    const { container, page } = drawRoom();
+    const answer = holdAction();
+    await confirmName("Famoso 1");
+    await answer(problem, () => page(after));
+    expect(alert()).toBe(text);
+    await expectNoA11yViolations(container);
+  });
+});

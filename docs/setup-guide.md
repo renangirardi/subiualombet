@@ -296,7 +296,20 @@ such as one of an earlier year, is deleted from the `dev` database by hand, with
    **Stop unless the address of the year you want to draw again ends in `@example.com`.** Any other
    address is a real account: you may be on the production branch.
 
-4. Delete that year's picks, here 2027, if it has any. They keep the season from being deleted:
+4. Empty that year's captains, here 2027, if it has any. A captain keeps its pick from being
+   deleted:
+
+   ```sql
+   UPDATE season_players
+   SET captain_pick_id = NULL
+   WHERE season_id IN (
+     SELECT id FROM seasons
+     WHERE year = 2027
+       AND started_by_user_id IN (SELECT id FROM users WHERE email LIKE '%@example.com')
+   );
+   ```
+
+5. Delete that year's picks, if it has any. They keep the season from being deleted:
 
    ```sql
    DELETE FROM picks
@@ -307,7 +320,7 @@ such as one of an earlier year, is deleted from the `dev` database by hand, with
    );
    ```
 
-5. Delete that year's season. Its four players go with it:
+6. Delete that year's season. Its four players go with it:
 
    ```sql
    DELETE FROM seasons
@@ -315,11 +328,11 @@ such as one of an earlier year, is deleted from the `dev` database by hand, with
      AND started_by_user_id IN (SELECT id FROM users WHERE email LIKE '%@example.com');
    ```
 
-   Both statements touch only a season that a made-up friend started. If the second reports no row
-   deleted, check the branch and the year. A season you started in `dev` with a real Google account is
-   spared, with its picks: these steps cannot delete it.
+   All three statements touch only a season that a made-up friend started. If the last one reports
+   no row deleted, check the branch and the year. A season you started in `dev` with a real Google
+   account is spared, with its picks and captains: these steps cannot delete it.
 
-6. Reload <http://localhost:3000>.
+7. Reload <http://localhost:3000>.
 
 **A deleted real draft cannot be drawn again in the same order.** Never remove the address
 condition, and check the branch before running anything.
