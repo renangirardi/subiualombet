@@ -1,9 +1,11 @@
-/* The captains of a year: one's own part, and the four friends. */
+/* The choice of captain: one's own part of the season's page. */
 .section {
   display: flex;
   flex-direction: column;
   align-self: stretch;
   gap: var(--spacing-md);
+  /* It keeps the column's width on the wide page of the lists. */
+  max-width: var(--sizing-column);
 }
 
 .section h2,
@@ -25,7 +27,7 @@
   list-style: none;
 }
 
-/* A name to choose, or a friend and their captain. */
+/* A name to choose. */
 .list li {
   display: flex;
   align-items: center;
@@ -46,11 +48,6 @@
   flex-direction: column;
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.friend {
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-sm);
 }
 
 /* A name has up to 80 characters, and may have no space to wrap at. */

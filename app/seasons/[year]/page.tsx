@@ -26,7 +26,7 @@ export default async function SeasonPage({ params }: Props) {
       : await readCaptainView(year, friend.email);
   if (view === "unavailable") return unavailableView();
   return (
-    <NightView>
+    <NightView wide={view.kind === "over"}>
       <CaptainRoom key={year} view={view} action={captainAction} />
     </NightView>
   );

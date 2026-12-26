@@ -120,9 +120,9 @@ export const messages = {
     },
   },
   captain: {
-    tabTitle: "Capitães · subiualombet",
-    heading: (year: number) => `Capitães de ${year}`,
-    noYearHeading: "Capitães",
+    tabTitle: "Listas e capitães · subiualombet",
+    heading: (year: number) => `Listas e capitães de ${year}`,
+    noYearHeading: "Listas e capitães",
     notOver:
       "O draft ainda não terminou. Os capitães são escolhidos depois do último nome.",
     ownHeading: "Seu capitão",
@@ -134,7 +134,9 @@ export const messages = {
     confirmQuestion: "Confirmar seu capitão?",
     confirmWarning: "Depois de confirmar, não dá para trocar.",
     confirm: "Confirmar capitão",
-    friendsHeading: "Capitães dos quatro",
+    listsHeading: "As quatro listas",
+    label: "Capitão:",
+    mark: "Capitão",
     chosen: "Já escolheu",
     notChosen: "Ainda não escolheu",
     hidden: "Os capitães dos outros aparecem depois que você escolher o seu.",

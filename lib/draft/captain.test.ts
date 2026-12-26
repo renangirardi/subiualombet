@@ -56,9 +56,7 @@ describe("captain-choice: a player who has not chosen", () => {
       ["Bia", false, null],
     ]);
     // Nothing anywhere in the view tells which pick another friend chose.
-    const sent = JSON.stringify({ ...view, own: null });
-    expect(sent).not.toContain("Nome 7");
-    expect(sent).not.toContain("Nome 3");
+    expect(overView(board(1), stored(null, 18, 19, null))).toStrictEqual(view);
   });
 });
 

@@ -60,6 +60,9 @@ export const radius = {
 export const sizing = {
   touchTarget: 48,
   column: 480,
+  // The season lists side by side: the page with them, and each one at least.
+  wide: 1120,
+  list: 240,
   moon: 80,
   hill: 160,
   // The drawing on the hill; it shrinks with a narrower column.

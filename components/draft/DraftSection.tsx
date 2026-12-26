@@ -22,7 +22,13 @@ export function DraftSection({ state, startAction, undoAction }: Props) {
     <div className={styles.draft}>
       {/* The undo is always here, so that it outlives the undo it makes. */}
       <div className={styles.ordered}>
-        {order && <DraftOrder year={order.year} players={order.players} />}
+        {order && (
+          <DraftOrder
+            year={order.year}
+            players={order.players}
+            hasPicks={order.hasPicks}
+          />
+        )}
         <UndoDraft
           draft={order && { year: order.year, startedAt: order.startedAt }}
           hasPicks={order?.hasPicks}

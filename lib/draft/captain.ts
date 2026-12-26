@@ -14,6 +14,8 @@ export type OwnCaptain = { captain: string } | { names: OwnName[] };
 
 export type FriendCaptain = {
   player: OrderPlayer;
+  /** The friend's five names, in turn order. */
+  names: string[];
   chosen: boolean;
   /** Null when there is none, and while the friend looking may not see it. */
   captain: string | null;
@@ -31,7 +33,7 @@ export type OverView = {
   waiting: boolean;
 };
 
-/** A year's captains page as one friend sees it. */
+/** A year's lists and captains page as one friend sees it. */
 export type CaptainView =
   | { kind: "no_year" }
   | { kind: "no_draft"; year: number }
@@ -59,23 +61,24 @@ export function overView(
   const turnOf = (position: number) =>
     stored.find((each) => each.position === position)?.number ?? null;
   const nameOf = (number: number) => picks[number - 1];
+  // The turn goes with the name here: a friend is offered theirs to choose by it.
+  const turnsOf = (position: number | null) =>
+    picks
+      .map((name, index) => ({ number: index + 1, name }))
+      .filter(({ number }) => turnPosition(number) === position);
 
   const ownTurn = ownPosition === null ? null : turnOf(ownPosition);
   const choosing = ownPosition !== null && ownTurn === null;
   const friends = players.map((player) => {
     const number = turnOf(player.position);
     const captain = number === null || choosing ? null : nameOf(number);
-    return { player, chosen: number !== null, captain };
+    const names = turnsOf(player.position).map(({ name }) => name);
+    return { player, names, chosen: number !== null, captain };
   });
 
   let own: OwnCaptain | null = null;
   if (ownTurn !== null) own = { captain: nameOf(ownTurn) };
-  else if (choosing) {
-    const names = picks
-      .map((name, index) => ({ number: index + 1, name }))
-      .filter(({ number }) => turnPosition(number) === ownPosition);
-    own = { names };
-  }
+  else if (choosing) own = { names: turnsOf(ownPosition) };
   const waiting = friends.some(
     ({ chosen, player }) => !chosen && player.position !== ownPosition,
   );

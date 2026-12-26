@@ -152,9 +152,25 @@ const textOf = (markup: string) =>
     .split("|")
     .filter((part) => part.trim() !== "");
 
-/** What the captains' page says to the one who loaded it. */
+/** The four lists of the page: whose each is, the state said, and the names. */
+export function readLists(html: string) {
+  const section =
+    /As quatro listas<\/h2>(.*?)<\/section>/.exec(html)?.[1] ?? "";
+  return section
+    .split(/<h3[^>]*>/)
+    .slice(1)
+    .map((list) => ({
+      friend: list.slice(0, list.indexOf("</h3>")),
+      state: /<p>Capitão: ([^<]*)<\/p>/.exec(list)?.[1] ?? null,
+      names: [...list.matchAll(/<li>(.*?)<\/li>/g)].map((m) => {
+        const [name, mark] = textOf(m[1]);
+        return { name, captain: mark === "Capitão" };
+      }),
+    }));
+}
+
+/** What the page says of the captains to the one who loaded it. */
 export function readCaptains(html: string) {
-  const friends = /Capitães dos quatro<\/h2>.*?<ul[^>]*>(.*?)<\/ul>/.exec(html);
   return {
     headings: [...html.matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map((m) => m[1]),
     own: /<p id="draft-captain"[^>]*>(.*?)<\/p>/.exec(html)?.[1] ?? null,
@@ -162,10 +178,11 @@ export function readCaptains(html: string) {
     buttons: [...html.matchAll(/id="draft-captain-(\d+)"/g)].map((m) =>
       Number(m[1]),
     ),
-    /** Each friend, and what is said of their captain. */
-    friends: [...(friends?.[1] ?? "").matchAll(/<li>(.*?)<\/li>/g)].map((m) =>
-      textOf(m[1]),
-    ),
+    /** Each friend, and their captain's name or the state. */
+    friends: readLists(html).map(({ friend, state, names }) => [
+      friend,
+      names.find((each) => each.captain)?.name ?? state,
+    ]),
     links: [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1]),
   };
 }

@@ -15,7 +15,8 @@ import {
 setUpFakeDialog();
 setUpFakeRoute();
 
-const link = () => screen.queryByRole("link", { name: "Capitães de 2027" });
+const link = () =>
+  screen.queryByRole("link", { name: "Listas e capitães de 2027" });
 const nineteen = TWENTY.slice(0, 19);
 
 describe("captain-choice criterion 1: the draft page's link", () => {

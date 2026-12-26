@@ -316,3 +316,24 @@ Drafts were written straight to the database. Not repeated on the built app.
 
 Not checked: the built app, Safari, Firefox, a real phone, a screen reader, forced colors, 180 px
 wide, text-only enlargement and the browser's back button onto an old page.
+
+## Season lists, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/season-lists.md`, with
+made-up friends and a local database, with two 80-character names without spaces. The draft was
+written straight to the database. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| The page before and after one's own choice: one column at 360 px, two at 640, four at 1280 | Pass |
+| Those views and `/` with both links, at 360, 640 and 1280 px: no overlap, no sideways scroll | Pass |
+| An 80-character friend's name, at 360 and 1280 px: no sideways scroll | Pass |
+| A long captain's name: it breaks inside its list, with the mark below it | Pass |
+| "Seu capitão" stays 480 px wide on the wide page; "no draft" keeps the 480 px column | Pass |
+| axe (WCAG 2 A and AA) on the page before and after the choice, "no draft" and `/`, 360 and 1280 px | No violations |
+| Keyboard: the two links on `/` and the draft page's link show the focus ring; Enter follows | Pass |
+| Confirming a choice: focus on the captain's line, and the lists show the marks with no reload | Pass |
+| JavaScript off: the four lists show | Pass |
+
+Not checked: someone who is not a player in a browser (automated tests only), the built app,
+Safari, Firefox, a real phone, a screen reader, forced colors, 180 px wide and enlarged text.

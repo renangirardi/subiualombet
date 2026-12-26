@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-25 by Artificer (captain-choice).
+> of truth. Updated 2026-12-26 by Artificer (season-lists).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -19,8 +19,8 @@
 | `hooks/` | Live season and `/` state by polling | `lib/contracts/`, `lib/draft/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
-| `components/draft/` | Draft UI: order to captains | `components/art/`, `hooks/`, see ¹ |
-| `components/lists/` (planned) | Season lists UI | `components/art/`, see ¹ |
+| `components/draft/` | Draft UI: order to captains | `components/{art,lists}/`, `hooks/`, see ¹ |
+| `components/lists/` | The four lists side by side, captains marked | `components/art/`, see ¹ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/`, `app/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
 | `testing/` | Test helpers and fakes | `app/`, see ³ |
@@ -35,7 +35,7 @@ Node, so both must stay free of imports. It also starts the built app.
 ³ Also `components/draft/`, `hooks/`, `lib/{auth,db,draft,messages}/` and `prisma/`.
 
 ## Features
-In `components/draft/`, the files to open first.
+The files to open first.
 - `draft-order` — `components/draft/DraftSection.tsx`, `components/draft/DraftOrder.tsx`,
   `components/draft/StartDraft.tsx`, `components/draft/useDraftStart.ts`
 - `draft-undo` — `components/draft/UndoDraft.tsx`, `components/draft/useDraftUndo.ts`
@@ -53,9 +53,12 @@ In `components/draft/`, the files to open first.
   `hooks/useLivePolled.ts`, `hooks/poller.ts`, `lib/draft/liveHome.ts`,
   `components/draft/useHomeActions.ts`, `components/draft/HomeAnnouncer.tsx`
 - `captain-choice` — `components/draft/CaptainRoom.tsx`,
-  `components/draft/OwnCaptainSection.tsx`, `components/draft/FriendCaptains.tsx`,
+  `components/draft/OwnCaptainSection.tsx`,
   `components/draft/useCaptainChoice.ts`, `lib/draft/captain.ts`, `lib/db/captains.ts`,
   `components/draft/captain.module.css`
+- `season-lists` — `components/lists/SeasonLists.tsx`, `components/lists/lists.module.css`,
+  `lib/draft/captain.ts` (`overView`), `components/draft/CaptainLink.tsx` (the way in from `/`),
+  `components/auth/NightView.tsx` (the wide page)
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
 
@@ -71,8 +74,8 @@ In `components/draft/`, the files to open first.
 - `app/icon.svg` — browser-tab icon, linked by Next.js on every page
 - `app/seasons/[year]/draft/page.tsx` — a year's draft turn by turn, where the friend on turn
   picks; it follows the draft by itself
-- `app/seasons/[year]/page.tsx` — a year's captains (`app/readCaptainView.ts`): the friend
-  chooses one and sees the friends'
+- `app/seasons/[year]/page.tsx` — a year's four lists and captains (`app/readCaptainView.ts`):
+  the friend chooses one and sees everyone's names
 - `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
 - `app/api/home/route.ts` — the draft as `/` shows it, asked every 2 seconds

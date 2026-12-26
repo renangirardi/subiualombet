@@ -1,0 +1,82 @@
+/* The four lists of a season, side by side where the page is wide enough. */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-md);
+}
+
+.section h2,
+.section h3,
+.section p {
+  margin: 0;
+}
+
+.section h2,
+.section h3 {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+}
+
+/*
+ * As many equal columns as fit. `min` lets the only column of a very narrow
+ * screen, or of enlarged text, shrink below the least width.
+ */
+.lists {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--sizing-list)), 1fr)
+  );
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding: var(--spacing-md);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}
+
+.friend {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The mark goes below a name that leaves no room beside it. */
+.names li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--spacing-sm);
+}
+
+/* A name has up to 80 characters, and may have no space to wrap at. */
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: 700;
+}

@@ -49,7 +49,7 @@ describe("captain-choice: from one year's captains page to another's", () => {
     expect(alert()).toBe(TEXTS.failed);
 
     await go("2028");
-    expect(heading().textContent).toBe("Capitães de 2028");
+    expect(heading().textContent).toBe("Listas e capitães de 2028");
     expect(alert()).toBeNull();
   });
 
@@ -60,7 +60,7 @@ describe("captain-choice: from one year's captains page to another's", () => {
     expect(dialog()).not.toBeNull();
 
     await go("2028");
-    expect(heading().textContent).toBe("Capitães de 2028");
+    expect(heading().textContent).toBe("Listas e capitães de 2028");
     expect(dialog()).toBeNull();
   });
 });

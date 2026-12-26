@@ -28,7 +28,7 @@ describe("captain-choice criterion 1: the friend cannot be read", () => {
       );
       const html = await page(year);
       expect(html).toContain(UNAVAILABLE);
-      expect(html).not.toContain("Capitães");
+      expect(html).not.toContain("Listas e capitães");
       expect(findSeasons).not.toHaveBeenCalled();
       expect(findCaptainSeason).not.toHaveBeenCalled();
     },
@@ -42,6 +42,6 @@ describe("captain-choice criterion 1: the friend cannot be read", () => {
 
 describe("captain-choice: the captains' page's tab title", () => {
   it("names the browser tab the same for every address", () => {
-    expect(metadata.title).toBe("Capitães · subiualombet");
+    expect(metadata.title).toBe("Listas e capitães · subiualombet");
   });
 });

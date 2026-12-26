@@ -2,13 +2,19 @@ import { Icon } from "@/components/art/Icon";
 import Link from "next/link";
 import type { OrderPlayer } from "@/lib/draft/draftState";
 import { messages } from "@/lib/messages/messages";
+import { CaptainLink } from "./CaptainLink";
 import styles from "./draft.module.css";
 import { PlayerIdentity } from "./PlayerIdentity";
 import { ORDER_TITLE_ID } from "./titleIds";
 
-type Props = { year: number; players: OrderPlayer[] };
+type Props = {
+  year: number;
+  players: OrderPlayer[];
+  /** Whether the draft has a pick, and so lists to go to. */
+  hasPicks: boolean;
+};
 
-export function DraftOrder({ year, players }: Props) {
+export function DraftOrder({ year, players, hasPicks }: Props) {
   return (
     <section className={styles.part} aria-labelledby={ORDER_TITLE_ID}>
       {/* Focusable by script: focus lands here after a start. */}
@@ -31,6 +37,7 @@ export function DraftOrder({ year, players }: Props) {
         <Icon name="board" />
         {messages.draft.openBoard(year)}
       </Link>
+      {hasPicks && <CaptainLink year={year} secondary />}
     </section>
   );
 }

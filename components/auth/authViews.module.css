@@ -1,7 +1,7 @@
 /*
  * The views of `/`, and of the draft's and captains' pages through `NightView`:
  * one centered column under a moon, over a hill. The view spans the page, so the
- * hill reaches both edges.
+ * hill reaches both edges. The page of the season lists takes the wide form.
  */
 .view {
   position: relative;
@@ -15,6 +15,10 @@
   min-height: 100dvh;
   padding-inline: max(var(--spacing-md), (100% - var(--sizing-column)) / 2);
   overflow-wrap: anywhere;
+}
+
+.wide {
+  padding-inline: max(var(--spacing-md), (100% - var(--sizing-wide)) / 2);
 }
 
 /* The moon takes its own room in the column, so nothing can overlap it. */
