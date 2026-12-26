@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T19:20:07Z",
+  "updatedAt": "2026-12-26T19:44:57Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -746,6 +746,30 @@
         "season-lists"
       ],
       "note": "First deploy. Promoted by the developer in the Vercel dashboard; deployedAt is when they reported it, and production was confirmed right after. The Accessibility workflow never ran: Lighthouse scored 100 on production, signed out, and on a local build, signed in."
+    },
+    {
+      "deployedAt": null,
+      "checkpoint": "approved",
+      "steps": {
+        "quartermaster": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "scribe": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "commit": null,
+      "featuresIncluded": [
+        "name-register",
+        "death-record",
+        "pick-from-list",
+        "scoreboard",
+        "correction-from-list",
+        "name-removal",
+        "unlisted-death"
+      ]
     }
   ]
 }
