@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T19:44:57Z",
+  "updatedAt": "2026-12-26T20:19:30Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -748,11 +748,11 @@
       "note": "First deploy. Promoted by the developer in the Vercel dashboard; deployedAt is when they reported it, and production was confirmed right after. The Accessibility workflow never ran: Lighthouse scored 100 on production, signed out, and on a local build, signed in."
     },
     {
-      "deployedAt": null,
+      "deployedAt": "2026-12-26T20:18:36Z",
       "checkpoint": "approved",
       "steps": {
         "quartermaster": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "scribe": {
@@ -760,7 +760,7 @@
           "checkpoint": "pending"
         }
       },
-      "commit": null,
+      "commit": "1bf5a1cdea7267a4eda0bc3833c80fc21f648239",
       "featuresIncluded": [
         "name-register",
         "death-record",
@@ -769,7 +769,8 @@
         "correction-from-list",
         "name-removal",
         "unlisted-death"
-      ]
+      ],
+      "note": "Promoted by the developer in the Vercel dashboard; deployedAt is when they reported it, and production was confirmed right after. The Accessibility workflow still never runs: Lighthouse and axe were run by hand on a local build."
     }
   ]
 }
