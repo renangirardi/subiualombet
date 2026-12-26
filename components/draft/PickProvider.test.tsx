@@ -159,7 +159,7 @@ describe("draft-picks: a newer draft, the next turn and a late answer", () => {
     await expectNoA11yViolations(container);
   });
 
-  it("tells of a newer draft before the button of an empty field, for who is on turn in it", async () => {
+  it("tells of a newer draft before the button, with an empty search, for who is on turn in it", async () => {
     const { show, container } = draw(answers("undone"));
     await pick(() => show(board(true, [], AGAIN)));
     const alert = screen.getByRole("alert");
@@ -170,7 +170,7 @@ describe("draft-picks: a newer draft, the next turn and a late answer", () => {
     expect(await searchKept()).toBe("");
   });
 
-  it("gives an empty field to a friend who also has the next turn", async () => {
+  it("gives an empty search to a friend who also has the next turn", async () => {
     const { show } = draw(answers(null));
     show(board(true, ["A", "B", "C"]));
     await pick(() => show(board(true, ["A", "B", "C", "Pelé"])));
@@ -221,7 +221,7 @@ describe("draft-picks: a newer draft, the next turn and a late answer", () => {
       await pick();
       await act(async () => vi.advanceTimersByTime(10_000));
       fireEvent.click(button("Voltar"));
-      // The focused button goes with its field, as the saved pick arrives.
+      // The focused button goes with its turn, as the saved pick arrives.
       await act(async () => {
         show(board(false, ["Pelé"]));
         answer({ problem: null });

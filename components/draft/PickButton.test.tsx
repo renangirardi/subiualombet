@@ -15,7 +15,7 @@ import {
   searchField as field,
   useFakeNames,
 } from "@/testing/pickList.harness";
-import { PickField } from "./PickField";
+import { PickButton } from "./PickButton";
 import { PickProvider } from "./PickProvider";
 
 const STARTED = "2027-01-05T12:00:00.000Z";
@@ -32,7 +32,7 @@ function draw() {
   action.mockReset().mockResolvedValue({ problem: null });
   return render(
     <PickProvider action={action} addNames={vi.fn()}>
-      <PickField year={2027} startedAt={STARTED} number={3} picks={[]} />
+      <PickButton year={2027} startedAt={STARTED} number={3} picks={[]} />
     </PickProvider>,
   );
 }

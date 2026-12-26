@@ -8,7 +8,7 @@ import own from "./pick.module.css";
 import { PickList } from "./PickList";
 import { PickMessage } from "./PickMessage";
 import { usePickControls } from "./PickProvider";
-import { PICK_FIELD_ID } from "./titleIds";
+import { PICK_BUTTON_ID } from "./titleIds";
 
 type Props = {
   year: number;
@@ -22,7 +22,7 @@ type Props = {
  * The choosing of one turn's name. The board gives each turn a new one, with an
  * empty search.
  */
-export function PickField({ picks, ...turn }: Props) {
+export function PickButton({ picks, ...turn }: Props) {
   const [search, setSearch] = useState("");
   const { listed, openList, pending, button } = usePickControls();
   const open =
@@ -33,7 +33,7 @@ export function PickField({ picks, ...turn }: Props) {
       <PickMessage />
       <button
         ref={button}
-        id={PICK_FIELD_ID}
+        id={PICK_BUTTON_ID}
         type="button"
         className={styles.button}
         // Not `disabled`: a closing confirmation returns focus here.

@@ -23,7 +23,7 @@ import {
   onTheWay,
   openCorrection,
   pickAction,
-  pickField,
+  pickButton,
   press,
   requests,
   tick,
@@ -76,7 +76,7 @@ function server(first: Shown) {
 const text = (value: string) => () => onScreen(value) !== null;
 
 describe("live-draft-room criterion 1: within 5 seconds", () => {
-  it("shows Caio's pick on Ana's page, with her turn and field", async () => {
+  it("shows Caio's pick on Ana's page, with her turn and button", async () => {
     const ana = boardOf({ own: 2 });
     drawLive(ana);
     const route = server(ana);
@@ -84,7 +84,7 @@ describe("live-draft-room criterion 1: within 5 seconds", () => {
     const delay = await route.delayOf(picked, text("Pelé"));
     expect(delay).toBeLessThanOrEqual(5000);
     expect(screen.getByText(TEXTS.yourTurn)).toBeDefined();
-    expect(pickField()).not.toBeNull();
+    expect(pickButton()).not.toBeNull();
   });
 
   it("shows a correction", async () => {

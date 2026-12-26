@@ -13,7 +13,7 @@ import {
   search,
   useFakeNames as setUpFakeNames,
 } from "@/testing/pickList.harness";
-import { PickField } from "./PickField";
+import { PickButton } from "./PickButton";
 import { PickProvider } from "./PickProvider";
 
 const action = vi.fn<(data: FormData) => Promise<PickResult>>();
@@ -22,7 +22,7 @@ const button = (name: string | RegExp) => screen.getByRole("button", { name });
 function draw(picks: string[] = []) {
   return render(
     <PickProvider action={action} addNames={vi.fn()}>
-      <PickField
+      <PickButton
         year={2027}
         startedAt="2027-01-05T12:00:00.000Z"
         number={1}

@@ -46,7 +46,8 @@ const turns = () =>
     .getAllByRole("list")
     .flatMap((list) => within(list).getAllByRole("listitem"));
 
-const field = () => screen.queryByRole("button", { name: "Escolher um nome" });
+const pickButton = () =>
+  screen.queryByRole("button", { name: "Escolher um nome" });
 
 describe("draft-picks criterion 1: the board table", () => {
   it.each<[number, boolean, string[]]>([
@@ -62,7 +63,7 @@ describe("draft-picks criterion 1: the board table", () => {
   ])("with %i picks, on turn: %s", (count, onTurn, line) => {
     draw(count, onTurn);
     expect(turnLine()).toEqual(line);
-    expect(field() !== null).toBe(onTurn && count < 20);
+    expect(pickButton() !== null).toBe(onTurn && count < 20);
     expect(screen.queryByText(/Cada um escolhe/) !== null).toBe(count < 20);
   });
 

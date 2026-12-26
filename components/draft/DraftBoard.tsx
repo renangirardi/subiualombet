@@ -7,7 +7,7 @@ import { CorrectionDialog } from "./CorrectionDialog";
 import { CorrectionMessage } from "./CorrectionMessage";
 import styles from "./draft.module.css";
 import { DraftRound } from "./DraftRound";
-import { PickField } from "./PickField";
+import { PickButton } from "./PickButton";
 import { PickMessage } from "./PickMessage";
 import { TurnLine } from "./TurnLine";
 
@@ -28,17 +28,17 @@ export function DraftBoard(props: Props) {
   const { year, startedAt, players, picks, onTurn } = props;
   const { ownPosition = null } = props;
   const turn = nextTurn(picks.length);
-  const field = onTurn && turn !== null;
+  const picking = onTurn && turn !== null;
   return (
     <>
       <h1>{messages.board.heading(year)}</h1>
       <div className={styles.part}>
         <TurnLine players={players} picked={picks.length} onTurn={onTurn} />
         <CorrectionMessage startedAt={startedAt} />
-        {!field && <PickMessage />}
+        {!picking && <PickMessage />}
         {turn && <p>{messages.board.snake}</p>}
-        {field && (
-          <PickField
+        {picking && (
+          <PickButton
             // Another turn or draft gets another, with an empty search.
             key={`${startedAt} ${turn.number}`}
             year={year}

@@ -19,7 +19,7 @@ import {
   listen,
   onScreen,
   openList,
-  pickField,
+  pickButton,
   press,
   search,
   searchField,
@@ -185,7 +185,7 @@ describe("pick-from-list criterion 5: notices and the session", () => {
       expect(heard()).toEqual([]);
       await press("Voltar");
       expect(heard()).toEqual([sentence]);
-      expect(focused()).toBe(pickField());
+      expect(focused()).toBe(pickButton());
     },
   );
 

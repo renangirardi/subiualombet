@@ -13,7 +13,7 @@ import {
   focused,
   heading,
   openCorrection,
-  pickField,
+  pickButton,
   press,
   tick,
   turnLine,
@@ -46,7 +46,7 @@ afterEach(() => {
 
 describe("live-draft-room criterion 3: focus and scroll on an update", () => {
   it.each([
-    ["the pick field", () => pickField()!, taken, () => turnLine()],
+    ["the pick button", () => pickButton()!, taken, () => turnLine()],
     [
       "a correction button",
       () => button("Corrigir a"),
@@ -132,11 +132,11 @@ describe("live-draft-room criterion 3: focus and scroll on an update", () => {
 
   it("moves no focus as the disconnected notice comes and goes", async () => {
     drawLive(boardOf());
-    pickField()!.focus();
-    const field = focused();
+    pickButton()!.focus();
+    const button = focused();
     await tick(6000);
     await update(boardOf());
-    expect(focused()).toBe(field);
+    expect(focused()).toBe(button);
   });
 
   // "An update moves it only if the focused element left the page": picks may

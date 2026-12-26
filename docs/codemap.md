@@ -47,7 +47,7 @@ The files to open first.
 - `draft-board` — `components/draft/DraftBoard.tsx`, `components/draft/DraftRound.tsx`,
   `components/draft/NoDraft.tsx`
 - `draft-picks` — `components/draft/PickProvider.tsx`, `components/draft/useDraftPick.ts`,
-  `components/draft/PickField.tsx`, `components/draft/TurnLine.tsx`
+  `components/draft/PickButton.tsx`, `components/draft/TurnLine.tsx`
 - `pick-correction` — `components/draft/CorrectionProvider.tsx`,
   `components/draft/useCorrection.ts`, `components/draft/CorrectionDialog.tsx`,
   `components/draft/TurnCorrection.tsx`

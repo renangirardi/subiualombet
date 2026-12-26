@@ -119,7 +119,7 @@ export function readTurns(html: string) {
     turnLine: [...(line ?? "").matchAll(/<p[^>]*>(.*?)<\/p>/g)].map((match) =>
       textOf(match[1]),
     ),
-    field: html.includes('id="draft-pick-name"'),
+    button: html.includes('id="draft-pick-name"'),
     explanation: html.includes("Cada um escolhe um nome por vez"),
     /** Turn by turn: the friend, and the picked name after it, if any. */
     turns: [...html.matchAll(/<li>(.*?)<\/li>/g)].map(([, item]) =>

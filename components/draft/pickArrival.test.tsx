@@ -10,7 +10,7 @@ import {
   searchField,
   useFakeNames as setUpFakeNames,
 } from "@/testing/pickList.harness";
-import { PickField } from "./PickField";
+import { PickButton } from "./PickButton";
 import { PickProvider } from "./PickProvider";
 
 const replace = vi.fn();
@@ -34,7 +34,7 @@ function draw() {
   vi.stubGlobal("location", { replace });
   return render(
     <PickProvider action={vi.fn()} addNames={addNames}>
-      <PickField
+      <PickButton
         year={2027}
         startedAt="2027-01-05T12:00:00.000Z"
         number={1}

@@ -220,8 +220,8 @@ export const alert = () => screen.queryByRole("alert")?.textContent ?? null;
 export const turnLine = () => document.getElementById(TURN_LINE_ID);
 export const heading = () => screen.getByRole("heading", { level: 1 });
 export const focused = () => document.activeElement;
-/** The button that opens the list, where the pick field was. */
-export const pickField = () =>
+/** The button that opens the list of names. */
+export const pickButton = () =>
   screen.queryByRole<HTMLButtonElement>("button", { name: "Escolher um nome" });
 export const correctionField = () =>
   screen.getByLabelText<HTMLInputElement>("Nome corrigido");

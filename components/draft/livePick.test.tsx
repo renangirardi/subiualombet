@@ -18,7 +18,7 @@ import {
   onScreen,
   openList,
   pickAction,
-  pickField,
+  pickButton,
   press,
   queryButton,
   search,
@@ -79,7 +79,7 @@ describe("live-draft-room criterion 3: the confirmation stays open", () => {
     },
   );
 
-  it("on a turn taken elsewhere, with two turns in a row: an empty field, and 'Voltar' returns to its button", async () => {
+  it("on a turn taken elsewhere, with two turns in a row: an empty search, and 'Voltar' returns to its button", async () => {
     const three = ["a", "b", "c"];
     drawLive(boardOf({ own: 4, picks: three }));
     await choose("Pelé");
@@ -128,7 +128,7 @@ describe("live-draft-room criterion 3: the search text", () => {
     search("Pelé");
     await press("Voltar");
     await update(board);
-    expect(pickField()).toBeNull();
+    expect(pickButton()).toBeNull();
     await update(boardOf({ startedAt: AGAIN }));
     expect(await searchKept()).toBe("");
   });
