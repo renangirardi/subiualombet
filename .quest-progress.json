@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T09:59:00Z",
+  "updatedAt": "2026-12-26T10:03:02Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -509,10 +509,10 @@
       "steps": {
         "quartermaster": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "scribe": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         }
       },
