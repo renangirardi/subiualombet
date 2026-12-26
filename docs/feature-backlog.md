@@ -68,8 +68,8 @@ One request split in three, in this order; the developer approved the split on 2
 
 ### Later
 
-- **name-removal** (`planned`): A name registered by mistake can be removed from the shared list,
-  after a confirmation. Picks already saved keep their name.
+- **name-removal** (`in-progress`): A name registered by mistake can be removed from the shared
+  list, after a confirmation. Picks already saved keep their name.
 - **death-record** (`done`): Any friend can confirm the death of a listed person. The date is
   pre-filled with today and can be changed.
 - **unlisted-death** (`planned`): Friends can also record the death of someone who was not on the
