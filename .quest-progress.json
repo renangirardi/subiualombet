@@ -654,7 +654,7 @@
     {
       "slug": "name-removal",
       "brief": "docs/features/name-removal.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T17:48:00Z",
       "baseline": {
         "recordedAt": "2026-12-26T17:32:00Z",
@@ -676,10 +676,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "note": "On 2026-12-26 the developer approved fixing the two problems Sentinel found (focus lost when a registration's page drops the focused Remover; a schema comment that CI refuses without a migration) and going on, up to the pull request, if the suite and the review are clean. The comment of FamousName is updated by unlisted-death. First review, 2026-12-26: two documentation-only findings (a line over the limit, a missing accessibility row), both fixed; code and tests sound."
+      "note": "On 2026-12-26 the developer approved fixing the two problems Sentinel found (focus lost when a registration's page drops the focused Remover; a schema comment that CI refuses without a migration) and going on, up to the pull request, if the suite and the review are clean. The comment of FamousName is updated by unlisted-death. First review, 2026-12-26: two documentation-only findings (a line over the limit, a missing accessibility row), both fixed; code and tests sound. The developer approved the pull request without a second review pass. Owed to Loremaster: docs/architecture.md, as the Brief says. Not checked: a real phone, 1,000 names on a phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": [
