@@ -39,8 +39,8 @@ setUpFakeRoute();
 const QUESTION = "Salvar esta correção?";
 const confirmation = () => screen.queryByRole("dialog", { name: QUESTION });
 const list = () => screen.queryByRole("dialog", { name: "Corrigir a grafia" });
-const usar = (name: string) => `Usar a grafia “${name}”`;
-const cadastrar = (name: string) => `Cadastrar e escolher “${name}”`;
+const spellingLabel = (name: string) => `Usar a grafia “${name}”`;
+const registerLabel = (name: string) => `Cadastrar e escolher “${name}”`;
 const escape = () =>
   act(async () => {
     fireEvent(dialog()!, new Event("cancel", { cancelable: true }));
@@ -68,7 +68,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     namesAction.mockImplementation(async () => added1());
     await correcting(["Pelle"]);
     search("Gal Costa");
-    await press(cadastrar("Gal Costa"));
+    await press(registerLabel("Gal Costa"));
     expect(sent()).toEqual([[["names", "Gal Costa"]]]);
     expect(newName()).toBe("Gal Costa");
     expect(correctAction).not.toHaveBeenCalled();
@@ -85,7 +85,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     expect(offered()).toBeNull();
     search("Pelé");
     expect(offer("Pelé")).toBeDefined();
-    expect(queryButton(usar("Pelé"))).toBeNull();
+    expect(queryButton(spellingLabel("Pelé"))).toBeNull();
   });
 
   it("confirms the registered spelling after `repeated`", async () => {
@@ -93,7 +93,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     await correcting([]);
     search("PELE");
     register("Pelé");
-    await press(cadastrar("PELE"));
+    await press(registerLabel("PELE"));
     expect(newName()).toBe("Pelé");
   });
 
@@ -102,7 +102,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     await correcting([], picked("Pelé"));
     search("PELE");
     register("Pelé");
-    await press(cadastrar("PELE"));
+    await press(registerLabel("PELE"));
     expect(confirmation()).toBeNull();
     expect(listed()).toEqual(["Pelé Nome salvo"]);
     expect(focused()).toBe(correctionField());
@@ -114,7 +114,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     const view = await correcting([]);
     search("PELE");
     register("Pelé");
-    await press(cadastrar("PELE"));
+    await press(registerLabel("PELE"));
     view.page(picked("Pelle", "Pelé"));
     await answer.answer(repeated("PELE"));
     expect(confirmation()).toBeNull();
@@ -127,7 +127,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     await correcting([]);
     search("Gal");
     const asked = holdNames();
-    await press(cadastrar("Gal"));
+    await press(registerLabel("Gal"));
     await asked[0].respond(503, { error: "UNAVAILABLE" });
     expect(alert()).toBe("Não foi possível carregar os nomes.");
     expect(confirmation()).toBeNull();
@@ -137,7 +137,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     namesAction.mockResolvedValue({ problem: "failed" });
     await correcting([]);
     search("Gal");
-    await press(cadastrar("Gal"));
+    await press(registerLabel("Gal"));
     expect(alert()).toBe(FAILED);
     expect(list()).not.toBeNull();
     expect(confirmation()).toBeNull();
@@ -150,7 +150,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     const answer = held();
     await correcting([]);
     search("Gal");
-    await press(cadastrar("Gal"));
+    await press(registerLabel("Gal"));
     await leave();
     await answer.answer(added);
     expect(dialog()).toBeNull();
@@ -182,12 +182,12 @@ describe("correction-from-list criterion 4: register the right one", () => {
       drawLive(onTurn());
       await press(first);
       search("Gal");
-      await press(cadastrar("Gal"));
+      await press(registerLabel("Gal"));
       await press("Voltar");
       await press(second);
       search("Gal");
       expect(unavailable()).toBe(true);
-      await press(cadastrar("Gal"));
+      await press(registerLabel("Gal"));
       expect(namesAction).toHaveBeenCalledOnce();
       await tick(9999);
       expect(unavailable()).toBe(true);
@@ -200,11 +200,11 @@ describe("correction-from-list criterion 4: register the right one", () => {
     held();
     await correcting(["Pele", "Nara"], picked("Pele"));
     search("Gal");
-    await press(cadastrar("Gal"));
+    await press(registerLabel("Gal"));
     await press("Voltar");
     await press("Corrigir Pele");
     search("Pelé");
-    await press(usar("Pelé"));
+    await press(spellingLabel("Pelé"));
     search("");
     await press("Nara");
     expect(confirmation()).toBeNull();
@@ -217,7 +217,7 @@ describe("correction-from-list criterion 4: register the right one", () => {
     drawLive(onTurn());
     await openList();
     search("Gal");
-    await press(cadastrar("Gal"));
+    await press(registerLabel("Gal"));
     await press("Voltar");
     await press("Corrigir Pelle");
     await answer.answer(added);

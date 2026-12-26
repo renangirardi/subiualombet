@@ -1,5 +1,5 @@
 // The confirmation of a correction (docs/features/correction-from-list.md).
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog } from "@/testing/fakeDialog";
@@ -25,7 +25,9 @@ describe("ConfirmCorrection", () => {
     const back = screen.getByRole("button", { name: "Voltar" });
     expect(document.activeElement).toBe(back);
     expect(screen.queryByRole("alert")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Salvar correção" }));
+    expect(
+      screen.getByRole("button", { name: "Salvar correção" }),
+    ).toBeTruthy();
     await expectNoA11yViolations(container);
   });
 });

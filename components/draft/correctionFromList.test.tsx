@@ -30,7 +30,7 @@ setUpFakeRoute();
 const QUESTION = "Salvar esta correção?";
 const confirmation = () => screen.queryByRole("dialog", { name: QUESTION });
 const list = () => screen.queryByRole("dialog", { name: "Corrigir a grafia" });
-const usar = (name: string) => `Usar a grafia “${name}”`;
+const spellingLabel = (name: string) => `Usar a grafia “${name}”`;
 const escape = () =>
   act(async () => {
     fireEvent(dialog()!, new Event("cancel", { cancelable: true }));
@@ -166,12 +166,14 @@ describe("correction-from-list criterion 2: another spelling", () => {
     async (saved, typed) => {
       await correcting([saved], picked(saved));
       search(typed);
-      const hint = button(usar(typed)).getAttribute("aria-describedby")!;
+      const hint = button(spellingLabel(typed)).getAttribute(
+        "aria-describedby",
+      )!;
       expect(document.getElementById(hint)!.textContent).toBe(
         `Muda só esta escolha. Na lista, o nome continua “${saved}”.`,
       );
       expect(offered()).toBeNull();
-      await press(usar(typed));
+      await press(spellingLabel(typed));
       expect(savedName()).toBe(saved);
       expect(newName()).toBe(typed);
       await press("Salvar correção");
@@ -186,7 +188,7 @@ describe("correction-from-list criterion 2: another spelling", () => {
     const names = within(dialog()!).getByRole("list");
     expect(listed()).toEqual(["Pele Nome salvo", "Pele Junior"]);
     expect(
-      names.compareDocumentPosition(button(usar("Pelé"))) &
+      names.compareDocumentPosition(button(spellingLabel("Pelé"))) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
@@ -206,7 +208,7 @@ describe("correction-from-list criterion 2: another spelling", () => {
   ])("offers no button for a text that is %s", async (_, typed) => {
     await correcting(["Pele", "Zico"], picked("Pele"));
     search(typed);
-    expect(queryButton(usar(typed))).toBeNull();
+    expect(queryButton(spellingLabel(typed))).toBeNull();
     expect(offered()).toBeNull();
     expect(alert()).toBeNull();
   });
