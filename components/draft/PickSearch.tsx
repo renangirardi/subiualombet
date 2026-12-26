@@ -30,6 +30,7 @@ import { PickNames } from "./PickNames";
 import { PickLoadFailure } from "./PickLoadFailure";
 import { PickOffer } from "./PickOffer";
 import { usePickControls } from "./PickProvider";
+import { useKeptFocus } from "./useKeptFocus";
 import { useRegisterName } from "./useRegisterName";
 
 type Props = {
@@ -165,6 +166,7 @@ export function PickSearch(props: Props) {
   const { state, ask, retry } = useRegisteredNames();
   const { picked, shown, offer, searching } = useSearch(state, props);
   const focusField = () => field.current?.focus();
+  useKeptFocus(field);
   const registering = useRegistering({
     ask,
     picked,
