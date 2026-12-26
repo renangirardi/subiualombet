@@ -1,6 +1,7 @@
 // The captain of each friend: what one friend may see of the four, and what to
 // do about a choice. Like draftState.ts, the views hold no email and no record
 // id: all of them may reach the browser.
+import type { Death } from "./death";
 import type { BoardView, OrderPlayer } from "./draftState";
 import { TURN_COUNT, turnPosition } from "./turnPosition";
 
@@ -31,6 +32,8 @@ export type OverView = {
   friends: FriendCaptain[];
   /** Whether another friend has no captain yet. */
   waiting: boolean;
+  /** The recorded deaths. Their turns are no secret: the draft page has them. */
+  deaths: readonly Death[];
 };
 
 /** A year's lists and captains page as one friend sees it. */
@@ -56,6 +59,7 @@ export type CaptainResult = {
 export function overView(
   board: BoardView,
   stored: readonly StoredCaptain[],
+  deaths: readonly Death[] = [],
 ): OverView {
   const { year, startedAt, players, picks, ownPosition } = board;
   const turnOf = (position: number) =>
@@ -82,7 +86,7 @@ export function overView(
   const waiting = friends.some(
     ({ chosen, player }) => !chosen && player.position !== ownPosition,
   );
-  return { kind: "over", year, startedAt, own, friends, waiting };
+  return { kind: "over", year, startedAt, own, friends, waiting, deaths };
 }
 
 export type CaptainStep =

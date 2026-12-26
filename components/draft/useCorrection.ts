@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useTransition,
-} from "react";
+import { useLayoutEffect, useRef, useState, useTransition } from "react";
 import type { CorrectionResult, DraftId } from "@/lib/draft/draftState";
 import { cleanPickName } from "@/lib/draft/pickName";
 import {
@@ -14,6 +8,7 @@ import {
   TURN_LINE_ID,
 } from "./titleIds";
 import { focusTurnLine } from "./focusHeading";
+import { useFocusRequest, type FocusRequest } from "./useFocusRequest";
 import { useMessageLife } from "./useMessageLife";
 
 /**
@@ -53,19 +48,15 @@ function send(
   return action(data).catch((): CorrectionAnswer => ({ problem: "failed" }));
 }
 
-/** Moves focus once the render that asked for it is on the page. */
-function useFocusRequest() {
-  const [request, setRequest] = useState<Focus | null>(null);
-  useEffect(() => {
-    if (!request) return;
-    if (request.onlyIfLost && document.activeElement !== document.body) return;
-    const options = { preventScroll: request.preventScroll };
-    const target = document.getElementById(request.id);
+function focusAt({ id, onlyIfLost, preventScroll }: Focus): FocusRequest {
+  const move = () => {
+    const options = { preventScroll };
+    const target = document.getElementById(id);
     // A button that left the page gives way to the turn line.
     if (target) target.focus(options);
     else focusTurnLine(options);
-  }, [request]);
-  return setRequest;
+  };
+  return { move, onlyIfLost };
 }
 
 /** What the dialog is about, what it says and what is left to say after it. */
@@ -73,7 +64,8 @@ function useDialogState() {
   const [editing, setEditing] = useState<CorrectionTarget | null>(null);
   const [problem, setProblem] = useState<CorrectionProblem | null>(null);
   const [notice, setNotice] = useState<CorrectionNotice | null>(null);
-  const focus = useFocusRequest();
+  const request = useFocusRequest();
+  const focus = (to: Focus) => request(focusAt(to));
   // Read by the answer, which may arrive after the dialog has closed.
   const open = useRef(false);
   // What the latest dialog was about, open or not.
