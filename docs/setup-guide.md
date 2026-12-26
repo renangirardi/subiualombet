@@ -384,27 +384,16 @@ registered during one's turn, from the list the draft page opens.
 
 The same works on your computer, with `npm run dev`, to have the names in the `dev` database too.
 
-### Delete one wrong name
+### Remove a wrong name
 
-The app cannot fix or remove a name. Correcting a pick leaves the wrong spelling in the list, where
-it can be picked until it is deleted this way. Delete it by hand, in Neon:
+Any friend can remove any name on **Nomes de famosos**:
 
-1. **Storage** > your database > **Open in Neon** > **SQL Editor**.
-2. Select the branch: the default one is production, `dev` is your computer's.
-3. Find the name exactly as the page shows it, and run this with it between the quotes. An
-   apostrophe in the name is written twice (`'D''Ávila'`).
+1. Type part of the name in **Buscar um nome**.
+2. Press **Remover** beside it, then **Sim, remover**.
 
-   ```sql
-   DELETE FROM famous_names WHERE name = 'Exact Name';
-   ```
-
-4. It must report **one** row deleted. None means the name differs from what you typed, by a
-   capital letter or an accent, for example, or that the branch selected is not the one whose
-   page you read. Reload `/names`.
-
-Picks keep their own copy of a name, so this never changes a draft.
-
-**Not checked:** the names of Neon's buttons and menus.
+A name is never changed in place: remove it and register the right one. Correcting a pick leaves the
+wrong spelling in the list, where it can be picked until it is removed. Picks keep their own copy of
+a name, so removing one never changes a draft.
 
 ## When something goes wrong
 

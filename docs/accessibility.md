@@ -484,3 +484,32 @@ to the database. Not repeated on the built app.
 Not checked: a screen reader; a real phone and its keyboard; the built app, Safari, Firefox, forced
 colors, 180 px wide and enlarged text; JavaScript off; the disconnected and paused notices and a
 lost session with the correction open; 1,000 names in a correction.
+
+## Name removal, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/name-removal.md`, with made-up
+friends (two acting on `/names`) and names, a new local database, on Node 24, at 360x780, 360x360
+and 1280x800. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Search, count, "Remover" only while searching; only spaces count as no search | Pass |
+| "Voltar" and Escape: nothing removed, focus back on that "Remover" | Pass |
+| Removed: search text kept, message, focus on the search; several in a row; removed by the other first | Pass |
+| `failed`, the call never arriving and the table gone: message below the name, focus on its "Remover" | Pass |
+| Held answer: the dialog holds 10 seconds, then closes; "Remover" and "Cadastrar" send nothing; the search still filters | Pass |
+| Late answer: focus to the search when it was lost, also with another tab in front; kept when it was not | Pass |
+| Late `failed` with its name filtered out: message below the search | Pass |
+| A registration on its way: "Remover" does nothing and looks so | Pass |
+| The last name: the empty sentence, the message, focus on the heading | Pass |
+| A pick of the removed name keeps it, in the record and on the board | Pass |
+| 1,000 names and an 80-character name without spaces: no overlap or sideways scroll; focus in view | Pass |
+| By keyboard alone: search, Tab to "Remover", "Voltar", "Sim, remover"; ring shown | Pass |
+| The search field's clear button on the dark theme: seen, and it empties the search | Pass |
+| `<b>x</b>` shown as text in the dialog and the accessible name | Pass |
+| axe (WCAG 2 A and AA): plain list, names found, none found, confirmation, removed, `failed`, no name left | No violations |
+| 1,000 names, from a key press to the next frame, in development: up to about 180 ms when most names match, about 15 to 60 ms when few do | Noted |
+
+Not checked: a screen reader, so that the count, the name of each "Remover" and the result are still
+to be heard; a real phone and its keyboard, so "no noticeable wait" with 1,000 names is open; the
+built app, Safari, Firefox, forced colors, 180 px wide and enlarged text.
