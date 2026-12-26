@@ -144,7 +144,7 @@ export function PickSearch(props: Props) {
       offer={offer}
       atEnd={atEnd}
       pending={registering.pending}
-      failed={registering.failed}
+      failed={offer?.kind === "register" && registering.failed === offer.name}
       onRegister={(name) => void registering.run(name)}
     />
   );

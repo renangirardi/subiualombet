@@ -28,7 +28,8 @@ function send(name: string, register: RegisterName) {
 
 /** Registering the searched name from the list, then choosing it. */
 export function useRegisterName(options: Options) {
-  const [failed, setFailed] = useState(false);
+  // The name that was not registered: its message goes with no other's button.
+  const [failed, setFailed] = useState<string | null>(null);
   // A call that stopped holding, and then another: only the last one counts.
   const last = useRef<() => void>(null);
   const open = useRef(false);
@@ -45,9 +46,10 @@ export function useRegisterName(options: Options) {
   }, []);
 
   /** Someone registered it meanwhile: chosen with the spelling there is. */
-  async function chooseRegistered(name: string) {
+  async function chooseRegistered(name: string, end: () => void) {
     const names = await latest.current.ask();
-    if (!open.current) return;
+    // Closed, or a newer one was sent while the names were on their way.
+    if (!open.current || last.current !== end) return;
     const normalized = normalizePickName(name);
     const found = names?.find((each) => each.normalized === normalized);
     const { picked, onChoose, onStay } = latest.current;
@@ -58,13 +60,14 @@ export function useRegisterName(options: Options) {
   async function follow(
     name: string,
     answer: Awaited<ReturnType<typeof send>>,
+    end: () => void,
   ) {
     if (answer.problem === null && answer.added === 1) {
       latest.current.onChoose(name);
     } else if (answer.problem === null && answer.repeated.length > 0) {
-      await chooseRegistered(name);
+      await chooseRegistered(name, end);
     } else {
-      setFailed(true);
+      setFailed(name);
     }
   }
 
@@ -72,15 +75,15 @@ export function useRegisterName(options: Options) {
     const end = latest.current.registration.start();
     if (!end) return;
     last.current = end;
-    setFailed(false);
+    setFailed(null);
     const answer = await send(name, latest.current.register);
     if (answer.problem === "signed_out") return window.location.replace("/");
     // A closed list opens nothing. The name stays registered.
-    if (open.current && last.current === end) await follow(name, answer);
+    if (open.current && last.current === end) await follow(name, answer, end);
     end();
   }
 
-  const forget = () => setFailed(false);
+  const forget = () => setFailed(null);
   const pending = options.registration.sending;
   return { pending, failed, run, forget };
 }
