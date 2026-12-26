@@ -23,17 +23,26 @@ export type PickName =
   { name: string; problem: null } | { problem: "no_letter" | "too_long" };
 
 /**
- * The typed text as a pick's name is saved: NFC, single spaces, nothing unseen
- * and no space at either end. It must then hold a letter or number and have at
- * most 80 code points. Cleaning a clean name changes nothing.
+ * The typed text with nothing unseen, in NFC, with single spaces and none at
+ * either end. It may be empty, too long or without a letter.
+ */
+export function tidyPickName(typed: string): string {
+  return (
+    typed
+      .replace(UNSEEN, "")
+      // After the removal, which may bring a letter and its accent together.
+      .normalize("NFC")
+      .replace(SPACES, " ")
+      .replace(EDGE_SPACE, "")
+  );
+}
+
+/**
+ * The typed text as a pick's name is saved: tidied, with a letter or number and
+ * at most 80 code points. Cleaning a clean name changes nothing.
  */
 export function cleanPickName(typed: string): PickName {
-  const name = typed
-    .replace(UNSEEN, "")
-    // After the removal, which may bring a letter and its accent together.
-    .normalize("NFC")
-    .replace(SPACES, " ")
-    .replace(EDGE_SPACE, "");
+  const name = tidyPickName(typed);
   if (!LETTER_OR_NUMBER.test(name)) return { problem: "no_letter" };
   if ([...name].length > PICK_NAME_MAX) return { problem: "too_long" };
   return { name, problem: null };
