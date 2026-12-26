@@ -101,9 +101,9 @@ function useRegistering(options: {
   onChoose: (name: string) => void;
   onStay: () => void;
 }) {
-  const { register } = usePickControls();
+  const { register, registration } = usePickControls();
   const { onChoose } = options;
-  const registering = useRegisterName({ register, ...options });
+  const registering = useRegisterName({ register, registration, ...options });
   const { pending } = registering;
   // While a name is on its way, only "Voltar" and Escape work.
   const press = useCallback(

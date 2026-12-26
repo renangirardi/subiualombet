@@ -5,6 +5,11 @@ import type { RegisterName } from "./PickProvider";
 
 type Options = {
   register: RegisterName;
+  /** Kept outside the list: it holds a list opened while a call is away. */
+  registration: {
+    sending: boolean;
+    start: () => (() => void) | null;
+  };
   /** Asks for the names again; null when they did not come. */
   ask: () => Promise<IndexedName[] | null>;
   /** The normalized names picked in the draft. */
@@ -23,9 +28,9 @@ function send(name: string, register: RegisterName) {
 
 /** Registering the searched name from the list, then choosing it. */
 export function useRegisterName(options: Options) {
-  const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
-  const busy = useRef(false);
+  // A call that stopped holding, and then another: only the last one counts.
+  const last = useRef<() => void>(null);
   const open = useRef(false);
   // Read when the answer arrives, which may be renders later.
   const latest = useRef(options);
@@ -50,15 +55,10 @@ export function useRegisterName(options: Options) {
     else onStay();
   }
 
-  async function run(name: string) {
-    if (busy.current) return;
-    busy.current = true;
-    setPending(true);
-    setFailed(false);
-    const answer = await send(name, latest.current.register);
-    if (answer.problem === "signed_out") return window.location.replace("/");
-    // A closed list opens nothing. The name stays registered.
-    if (!open.current) return;
+  async function follow(
+    name: string,
+    answer: Awaited<ReturnType<typeof send>>,
+  ) {
     if (answer.problem === null && answer.added === 1) {
       latest.current.onChoose(name);
     } else if (answer.problem === null && answer.repeated.length > 0) {
@@ -66,10 +66,21 @@ export function useRegisterName(options: Options) {
     } else {
       setFailed(true);
     }
-    busy.current = false;
-    setPending(false);
+  }
+
+  async function run(name: string) {
+    const end = latest.current.registration.start();
+    if (!end) return;
+    last.current = end;
+    setFailed(false);
+    const answer = await send(name, latest.current.register);
+    if (answer.problem === "signed_out") return window.location.replace("/");
+    // A closed list opens nothing. The name stays registered.
+    if (open.current && last.current === end) await follow(name, answer);
+    end();
   }
 
   const forget = () => setFailed(false);
+  const pending = options.registration.sending;
   return { pending, failed, run, forget };
 }

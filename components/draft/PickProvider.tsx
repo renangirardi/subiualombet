@@ -6,6 +6,7 @@ import type { ShownTurn } from "@/lib/draft/listClosing";
 import type { AddNamesResult } from "@/lib/names/nameSaving";
 import { ConfirmPick } from "./ConfirmPick";
 import { useDraftPick } from "./useDraftPick";
+import { useRegistrationCall } from "./useRegistrationCall";
 
 export type RegisterName = (formData: FormData) => Promise<AddNamesResult>;
 
@@ -21,6 +22,8 @@ type PickControls = Pick<
 > & {
   /** Registers a name from the list. */
   register: RegisterName;
+  /** The registration on its way, if any, whichever list sent it. */
+  registration: ReturnType<typeof useRegistrationCall>;
   /** Whether the list or the confirmation is open. */
   asking: boolean;
 };
@@ -35,6 +38,7 @@ const PickContext = createContext<PickControls>({
   pending: false,
   button: { current: null },
   register: async () => ({ problem: "failed" }),
+  registration: { sending: false, start: () => null },
   asking: false,
 });
 
@@ -56,10 +60,19 @@ export function PickProvider({ action, addNames, shown, children }: Props) {
   const { confirming, confirm, back, ...pick } = useDraftPick(action, shown);
   const { listed, openList, closeList, choose } = pick;
   const { problem, pending, button } = pick;
+  const registration = useRegistrationCall();
   const asking = confirming !== null || listed !== null;
   const controls = { listed, openList, closeList, choose, problem, pending };
   return (
-    <PickContext value={{ ...controls, button, register: addNames, asking }}>
+    <PickContext
+      value={{
+        ...controls,
+        button,
+        register: addNames,
+        registration,
+        asking,
+      }}
+    >
       {children}
       {confirming !== null && (
         <ConfirmPick
