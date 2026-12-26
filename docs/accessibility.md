@@ -7,14 +7,23 @@ Baseline: WCAG AA, as defined in `guilds/ux-frontend.md`, "Accessibility baselin
 | Date | Routes | Score | Where |
 | --- | --- | --- | --- |
 | 2026-12-23 | `/` (scaffold placeholder) | 100 | Local Lighthouse run, `next start` |
+| 2026-12-26 | `/`, signed out | 100 | Lighthouse on production |
+| 2026-12-26 | `/`, signed out and signed in | 100 | Local Lighthouse, `next start`, made-up data |
+| 2026-12-26 | `/seasons/2027/draft`, `/seasons/2027` | 100 | Local Lighthouse, `next start`, made-up data |
 
-Not audited yet: every route a later feature adds. On pull requests, the `Accessibility` workflow
-audits `/` of the Vercel Preview and keeps the report as an artifact.
+On 2026-12-26, axe (WCAG 2.x A and AA) on the signed-in pages of the local build, with no draft,
+mid-draft and with the draft finished, found 0 violations. It could not decide color contrast.
+
+Not audited yet: signed-in pages on production. On pull requests, the `Accessibility` workflow is
+meant to audit `/` of the Vercel Preview and keep the report as an artifact.
 
 ## Gate verification
 
 Pending. On the first pull request after Vercel is connected, confirm that the audit runs, that it
 fails on a score below 90 and that the pull request is not green before it ends. Record it here.
+
+2026-12-26: still pending. The workflow has never run (0 runs over 17 pull requests). The likely
+cause, not confirmed, is that Vercel creates no GitHub deployments for this repository.
 
 ## Manual keyboard and screen-reader checks
 
