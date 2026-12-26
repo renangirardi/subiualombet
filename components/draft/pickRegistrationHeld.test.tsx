@@ -7,6 +7,7 @@ import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 import {
   button,
   dialog,
+  focused,
   namesAction,
   openList,
   pickAction,
@@ -17,7 +18,7 @@ import {
   setUpFakeRoute,
   tick,
 } from "@/testing/liveDraft.harness";
-import { register } from "@/testing/pickList.harness";
+import { holdNames, register } from "@/testing/pickList.harness";
 import {
   FAILED,
   added,
@@ -190,6 +191,42 @@ describe("pick-from-list criterion 4: the same list after 10 seconds", () => {
     await first.answer({ problem: "failed" });
     expect(alert()).toBe(FAILED);
   });
+
+  it("shows a late failure by no other name's button", async () => {
+    const first = await stalled();
+    search("Nara");
+    await first.answer({ problem: "failed" });
+    expect(offer("Nara")).toBeDefined();
+    expect(alert()).toBeNull();
+  });
+
+  // The first is answered in time, and the names it then asks for are late.
+  it.each([
+    ["with its name", ["Gal"]],
+    ["without it", []],
+  ])(
+    "takes nothing from names that arrive %s after a second is sent",
+    async (_, names) => {
+      const first = holdCall();
+      await searching("Gal");
+      const asked = holdNames();
+      await send("Gal");
+      await tick(5000);
+      await first.answer(repeated("Gal"));
+      await tick(5000);
+      const second = holdCall();
+      search("Nara");
+      await send("Nara");
+      offer("Nara").focus();
+      await asked[0].answer(...names);
+      expect(confirmation()).toBeNull();
+      expect(focused()).toBe(offer("Nara"));
+      expect(alert()).toBeNull();
+      expect(unavailable("Nara")).toBe(true);
+      await second.answer(added);
+      expect(confirmation()!.textContent).toContain("Nara");
+    },
+  );
 
   it("shows nothing of the first call once a second is on its way", async () => {
     const first = await stalled();
