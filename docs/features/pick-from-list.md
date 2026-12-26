@@ -27,11 +27,12 @@ field was. It opens a dialog with a search and every registered name. The friend
 - **The search text** is kept while the same turn of the same draft is this friend's, as the typed
   text was: after "Voltar" in either dialog, and after `name_taken`, `not_registered` or `failed`.
 
-**The search** finds the text in any part of a name, both put through `normalizePickName`. So case,
-accents and the kind of apostrophe or hyphen are ignored. The text first loses invisible characters
-and extra spaces, as a name does. With nothing left, every name shows. With "Elis Regina", "Pelé"
-and "Zé da Silva" registered, "SILVA" and " ze  da" find only the last, and "el" finds the
-first two.
+**The search** looks at each word of the text on its own: a name shows when it has every word, in
+any part of it and in any order. Text and names are put through `normalizePickName`, so case, accents
+and the kind of apostrophe or hyphen are ignored. The text first loses invisible characters and
+extra spaces, as a name does. With nothing left, every name shows. With "Elis Regina", "Pelé" and
+"Zé da Silva" registered, "SILVA", " ze  da", "ze silva" and "silva ze" find only the last, "el"
+finds the first two, and "ze regina" finds none.
 
 **The status line** counts the names shown, picked ones included. It has the role `status`, so
 each new count is read out.
@@ -152,8 +153,8 @@ one's turn.
   registered name whose pick was corrected to a different spelling is free in the list again.
 - `name-removal`: removing or fixing a registered name.
 - `death-record`, built at the same time: see "Files shared" at the end.
-- A list that updates while open; arrow keys; Enter to choose the only result; matching words in
-  another order, nicknames or typing mistakes.
+- A list that updates while open; arrow keys; Enter to choose the only result; nicknames or typing
+  mistakes in the search.
 - Changing saved picks, or registering the names of past ones.
 - A search on `/names`; showing who registered a name; photos and categories.
 
@@ -277,7 +278,7 @@ The closest that must hold unedited, and what each asks of the code:
 ## Open questions / assumptions
 **Decided by the developer on 2026-12-26**: the split in three, this slice second.
 
-**Herald's defaults, shown to the developer without objection, to confirm at this Checkpoint:**
+**Herald's defaults, approved by the developer with this Brief on 2026-12-26:**
 1. **A missing name is registered from the search**, before the confirmation. So going back leaves
    the name in the list. Set aside: registering it only when the pick is confirmed, in one request.
 2. **Picked names stay in the list, marked.** Set aside: hiding them.
@@ -287,7 +288,7 @@ The closest that must hold unedited, and what each asks of the code:
 5. **"Corrigir" stays free text until `correction-from-list`.** Recommended: publish the two
    together, after the initial list is in, and not in the middle of a draft.
 
-**Herald's defaults, new in this Brief:**
+**New in this Brief, approved likewise:**
 
 6. **The search has the focus on opening**, so a phone shows its keyboard over part of the list. Set
    aside: focus on the title on phones, which shows more names but asks for one more tap to search.
@@ -295,13 +296,13 @@ The closest that must hold unedited, and what each asks of the code:
    aside: returning to the open list.
 8. **When the turn passes, the list closes** with the message a late pick would get. Set aside:
    keeping it open, as the confirmation, though nothing in it could be saved.
-9. **The search looks for the text as written**: "ze silva" does not find "Zé da Silva". Set aside:
-   finding each word on its own.
+9. **The search finds each word on its own**, chosen by the developer at the Checkpoint. Set aside:
+   the text as written, where "ze silva" does not find "Zé da Silva".
 10. **The wording above.**
 
-**The Quest Brief no longer holds in two places.** Proposed, and not changed without the developer's
-word: in "Scope", "Names are typed by hand" becomes "Names are chosen from a list the friends fill
-by hand"; in criterion 5, "shows the typed name" becomes "shows the chosen name".
+**The Quest Brief changes in two places**, approved with this Brief: in "Scope", "Names are typed by
+hand" becomes "Names are chosen from a list the friends fill by hand"; in criterion 5, "shows the
+typed name" becomes "shows the chosen name".
 
 **Size**: six criteria, no table, one route, one dialog, one new file in `lib/names/`: one pass, at
 its upper limit because of the tests. Registering from the search could ship on its own. Herald
