@@ -233,7 +233,8 @@ Node, so that file stays free of imports.
 **Decided by the developer on 2026-12-26**: the split in three, in this order: `name-register` now,
 then `pick-from-list` and `correction-from-list`, both `planned`.
 
-**Herald's defaults, awaiting confirmation at this Brief's Checkpoint:**
+**Herald's defaults, approved by the developer with this Brief on 2026-12-26.** The first was also
+asked on its own and that answer is still to come; until then the default stands:
 1. **Where the initial list goes in.** Default: pasted into `/names` after the release, as in "The
    initial list", so that it stays out of a public repository. Set aside: a migration, which has the
    names there from the first deploy, in every environment, but publishes them for good. Choosing
@@ -249,7 +250,7 @@ then `pick-from-list` and `correction-from-list`, both `planned`.
    the four, so adding one before one's turn may give an idea away. Set aside: showing the author,
    who could not be known for names added before that.
 
-**Smaller defaults, also for the Checkpoint:**
+**Smaller defaults, approved likewise:**
 5. **The page is named "Nomes de famosos"**, at `/names`, and says that the draft still uses typed
    names. `pick-from-list` removes that sentence. Set aside: no link on `/` until then.
 6. **No confirmation before adding**; the hint warns. Set aside: a dialog with the count.
