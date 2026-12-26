@@ -8,4 +8,5 @@
 - **Why it wasn't escalated as a Guild proposal**: it is a choice about this page, not a rule.
 - **Suggested next step**: the developer accepts it, since sending again is safe, or a later Brief
   says what the page keeps.
-- **Status**: logged, not yet reviewed.
+- **Status**: accepted by the developer on 2026-12-26, at the `name-register` Sentinel
+  Checkpoint: the unavailable view replaces the result.

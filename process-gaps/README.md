@@ -29,5 +29,3 @@ Format: `- [Title](file.md) — <affected area> — <Quest, date>`
   — agent workflow — subiualombet, 2026-12-25
 - [The accessibility gate has never run](2026-12-26-accessibility-workflow-never-ran.md)
   — CI — subiualombet, 2026-12-26
-- [A saved sending can lose its result](2026-12-26-result-lost-when-reread-fails.md)
-  — name register page — subiualombet, 2026-12-26
