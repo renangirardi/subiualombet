@@ -46,43 +46,52 @@ describe.skipIf(!testDatabaseUrl)("death-record criterion 6: private", () => {
     expect(liveCaptain).toBe(deadCaptain);
   });
 
-  it.each([2, 18])(
-    "answers and logs a record and an undo of turn 2 alike, with turn %i as Ana's captain",
-    async (captain) => {
-      const { friends, draft } = await draftWithPicks();
+  // Both captains are tried over one draft, so every id is the same and the
+  // lines can be compared whole.
+  it("answers and logs a record and an undo of turn 2 alike, with turn 2 or turn 18 as Ana's captain", async () => {
+    const { friends, draft } = await draftWithPicks();
+    async function askedWith(captain: number) {
       await setCaptain(captain);
+      logged.length = 0;
+      vi.mocked(console.info).mockClear();
       const answers = [
         await recordDeath(friends.Caio, draft, 2),
         await recordDeath(friends.Caio, draft, 2, "2027-07-27"),
         await removeDeath(friends.Caio, draft, 2, "2027-07-27"),
         await removeDeath(friends.Caio, draft, 2),
       ];
-      expect(answers).toStrictEqual([
-        { problem: null },
-        { problem: "already_recorded" },
-        { problem: "changed" },
-        { problem: null },
-      ]);
-      const keys = deathLogs().map((line) => [
-        line.event,
-        Object.keys(line).sort(),
-      ]);
-      const fields = [
-        "date",
-        "event",
-        "level",
-        "number",
-        "seasonId",
-        "userId",
-        "year",
-      ];
-      expect(keys).toStrictEqual([
-        ["death_recorded", fields],
-        ["death_removed", fields],
-      ]);
-      expect(logged.join()).not.toContain("Elis");
-    },
-  );
+      return { answers, lines: [...logged], deaths: deathLogs() };
+    }
+    const own = await askedWith(2);
+    const other = await askedWith(18);
+    expect(own.answers).toStrictEqual([
+      { problem: null },
+      { problem: "already_recorded" },
+      { problem: "changed" },
+      { problem: null },
+    ]);
+    const keys = own.deaths.map((line) => [
+      line.event,
+      Object.keys(line).sort(),
+    ]);
+    const fields = [
+      "date",
+      "event",
+      "level",
+      "number",
+      "seasonId",
+      "userId",
+      "year",
+    ];
+    expect(keys).toStrictEqual([
+      ["death_recorded", fields],
+      ["death_removed", fields],
+    ]);
+    expect(other.answers).toStrictEqual(own.answers);
+    // Every line written, values and all.
+    expect(other.lines).toStrictEqual(own.lines);
+    expect(own.lines.join()).not.toContain("Elis");
+  });
 
   it("sends no email, record id, normalized name or recorder of a death", async () => {
     const { friends } = await draftWithPicks();

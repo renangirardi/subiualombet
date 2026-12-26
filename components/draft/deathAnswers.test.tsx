@@ -1,5 +1,6 @@
 // Criterion 6 of docs/features/death-record.md: the message and focus after each
 // answer.
+import { act } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { NEWER } from "@/testing/captainRoom.harness";
 import {
@@ -190,5 +191,37 @@ describe("death-record criterion 6: a message goes when a button is pressed", ()
     await press(button("Voltar"));
     expect(alerts()).toEqual([]);
     expect(status()).toBe("");
+  });
+});
+
+describe("death-record criterion 6: what a closed record dialog leaves", () => {
+  it("forgets an old failure when the dialog is opened again", async () => {
+    drawLists();
+    recordCall.mockResolvedValueOnce({ problem: "failed" });
+    await record(1);
+    expect(alerts()).toEqual([TEXTS.recordFailed]);
+    await press(button("Voltar"));
+    await press(recordButton());
+    expect(dialog()).not.toBeNull();
+    expect(alerts()).toEqual([]);
+  });
+
+  // The browser may close the dialog itself as the answer is being taken in,
+  // before the page is drawn again. Inside one `act`, nothing is drawn yet.
+  it("keeps focus on the outcome when a late close event follows the answer", async () => {
+    drawLists();
+    let answer!: (result: { problem: "undone" }) => void;
+    recordCall.mockReturnValueOnce(new Promise((done) => (answer = done)));
+    await record(1);
+    const box = dialog()!;
+    await act(async () => {
+      answer({ problem: "undone" });
+      await new Promise((taken) => setTimeout(taken));
+      expect(box.isConnected).toBe(true);
+      box.removeAttribute("open");
+      box.dispatchEvent(new Event("close"));
+    });
+    expect(dialog()).toBeNull();
+    expect(document.activeElement).toBe(heading());
   });
 });
