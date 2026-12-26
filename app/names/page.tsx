@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { NightView } from "@/components/auth/NightView";
 import { NameRegister } from "@/components/names/NameRegister";
 import { messages } from "@/lib/messages/messages";
-import { addNamesAction } from "../nameActions";
+import { addNamesAction, removeNameAction } from "../nameActions";
 import { readFriend } from "../readFriend";
 import { readNames } from "../readNames";
 import { unavailableView } from "../unavailableView";
@@ -20,7 +20,11 @@ export default async function NamesPage() {
   if (names === "unavailable") return unavailableView();
   return (
     <NightView>
-      <NameRegister names={names} action={addNamesAction} />
+      <NameRegister
+        names={names}
+        action={addNamesAction}
+        removeAction={removeNameAction}
+      />
     </NightView>
   );
 }

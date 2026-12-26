@@ -9,6 +9,7 @@ import {
   Pencil,
   Plus,
   RefreshCw,
+  Trash2,
   Undo2,
   Users,
 } from "lucide-react";
@@ -26,6 +27,7 @@ const ICONS = {
   draw: Dices,
   names: Users,
   pick: Check,
+  remove: Trash2,
   resume: RefreshCw,
   signOut: LogOut,
   undo: Undo2,

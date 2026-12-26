@@ -35,7 +35,8 @@
 ² `checkPublishedApp.mjs` loads `lib/auth/testCookie.ts` and `lib/messages/messages.ts` with plain
 Node, so both must stay free of imports. It also starts the built app.
 
-³ Also `components/draft/`, `hooks/`, `lib/{auth,db,draft,messages,names}/` and `prisma/`.
+³ Also `components/{auth,draft,names}/`, `hooks/`, `lib/{auth,db,draft,messages,names}/`
+and `prisma/`.
 
 ⁴ Also `lib/messages/`, `lib/names/` and `styles/`; never the server-only folders of ¹.
 
@@ -81,6 +82,10 @@ The files to open first.
 - `name-register` — `components/names/NameRegister.tsx`, `components/names/useAddNames.ts`,
   `lib/names/readNameLines.ts`, `lib/names/nameSaving.ts`, `lib/db/names.ts`,
   `components/names/NamesLink.tsx` (the way in from `/`)
+- `name-removal` — `components/names/useRemoveName.ts`, `components/names/NameList.tsx`,
+  `components/names/NameSearch.tsx`, `components/names/FoundNames.tsx`,
+  `components/names/ConfirmRemoval.tsx`, `app/nameActions.ts`, `lib/db/names.ts`,
+  `lib/messages/removalMessages.ts`
 - `pick-from-list` — `components/draft/PickList.tsx`, `components/draft/NameList.tsx` (the dialog,
   shared with corrections), `components/draft/PickSearch.tsx`,
   `components/draft/useRegisterName.ts`, `components/draft/usePickList.ts`,
@@ -115,8 +120,9 @@ The files to open first.
   (`app/changeDeath.ts`)
 - `app/unlistedDeathActions.ts` — server actions that record the death of someone in no list and
   undo the record (`app/changeUnlistedDeath.ts`)
-- `app/names/page.tsx` — the registered names and the field that adds them (`app/readNames.ts`)
-- `app/nameActions.ts` — server action that registers names
+- `app/names/page.tsx` — the registered names, the field that adds them and the search that removes
+  (`app/readNames.ts`)
+- `app/nameActions.ts` — server actions that register names and remove one
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
 - `app/api/home/route.ts` — the draft as `/` shows it, asked every 2 seconds
 - `app/api/names/route.ts` — the registered names, asked as the list of a pick opens

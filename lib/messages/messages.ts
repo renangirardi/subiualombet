@@ -133,7 +133,7 @@ export const messages = {
       retry: "Tentar de novo",
       register: (name: string) => `Cadastrar e escolher “${name}”`,
       registerHint:
-        "Confira a grafia: ainda não dá para corrigir nem remover um nome da lista.",
+        "Confira a grafia. Para remover um nome, abra “Nomes de famosos”.",
       registerFailed: "Não foi possível cadastrar o nome. Tente novamente.",
     },
   },
@@ -277,7 +277,7 @@ export const messages = {
     intro: "Uma lista dos quatro. É dela que saem os nomes do draft.",
     label: "Nomes para cadastrar",
     hint: "Escreva um nome por linha, sem números nem marcadores.",
-    check: "Confira antes: ainda não dá para corrigir nem remover um nome.",
+    check: "Confira antes: para corrigir, só removendo e cadastrando.",
     add: "Cadastrar",
     problems: {
       empty: "Escreva pelo menos um nome.",
@@ -306,7 +306,8 @@ export const messages = {
     },
     listHeading: (total: number) =>
       total === 1 ? "1 nome cadastrado" : `${count(total)} nomes cadastrados`,
-    reload: "Para ver nomes que os outros cadastraram, recarregue a página.",
+    reload:
+      "Para ver o que os outros cadastraram ou removeram, recarregue a página.",
     none: "Ainda não há nomes cadastrados.",
   },
 } as const;

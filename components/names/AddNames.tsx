@@ -5,14 +5,23 @@ import { messages } from "@/lib/messages/messages";
 import styles from "../draft/draft.module.css";
 import own from "./names.module.css";
 import { MESSAGE_ID, NamesMessage } from "./NamesMessage";
-import { isAboutText, useAddNames, type AddNamesAction } from "./useAddNames";
+import {
+  isAboutText,
+  useAddNames,
+  type AddNamesAction,
+  type Turn,
+} from "./useAddNames";
 
 const FIELD_ID = "names-field";
 const HINT_ID = "names-hint";
 
 /** The field for new names, one per line, and its button. */
-export function AddNames({ action }: { action: AddNamesAction }) {
-  const { typed, setTyped, outcome, pending, field, add } = useAddNames(action);
+export function AddNames(props: { action: AddNamesAction; turn?: Turn }) {
+  const { action, turn } = props;
+  const { typed, setTyped, outcome, pending, field, add } = useAddNames(
+    action,
+    turn,
+  );
   const text = messages.names;
   const wrong = isAboutText(outcome);
 
@@ -48,7 +57,7 @@ export function AddNames({ action }: { action: AddNamesAction }) {
           type="submit"
           className={styles.button}
           // Not `disabled`: the button keeps the focus while it waits.
-          aria-disabled={pending}
+          aria-disabled={pending || Boolean(turn?.blocked)}
         >
           <Icon name="add" />
           {text.add}

@@ -3,7 +3,7 @@
 // `@/testing/fakeNextRequest`, `next/cache`, and `useRouter`.
 import { renderToStaticMarkup } from "react-dom/server";
 import { vi } from "vitest";
-import { addNamesAction } from "@/app/nameActions";
+import { addNamesAction, removeNameAction } from "@/app/nameActions";
 import NamesPage from "@/app/names/page";
 import { getDb } from "@/lib/db/getDb";
 import {
@@ -21,6 +21,18 @@ export function sendingOf(...values: (string | Blob)[]): FormData {
 export function addNames(browser: Browser, text: string) {
   switchTo(browser);
   return addNamesAction(sendingOf(text));
+}
+
+/** A removal as a browser or a hand-made request makes it. */
+export function removalOf(...values: (string | Blob)[]): FormData {
+  const data = new FormData();
+  for (const value of values) data.append("name", value);
+  return data;
+}
+
+export function removeName(browser: Browser, name: string) {
+  switchTo(browser);
+  return removeNameAction(removalOf(name));
 }
 
 /** The page of `/names`, as the server builds it. */

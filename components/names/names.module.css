@@ -19,7 +19,8 @@
 
 .form p,
 .registered h2,
-.registered p {
+.registered p,
+.asked {
   margin: 0;
 }
 
@@ -56,9 +57,47 @@
   margin-top: var(--spacing-md);
 }
 
+/* The search, its hint, its count and what a removal came to. */
+.search {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-sm);
+}
+
+.search p + p {
+  margin-top: var(--spacing-sm);
+}
+
+/* The app declares no scheme: the browser's clear button would be dark on dark. */
+.dark {
+  color-scheme: dark;
+}
+
 .registered h2 {
   font-size: var(--font-size-lg);
   line-height: var(--line-height-lg);
+}
+
+.asked {
+  overflow-wrap: anywhere;
+}
+
+/* A name found, its "Remover" beside it, and below both a failure. */
+.list .found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-md);
+}
+
+.found span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.found p {
+  flex-basis: 100%;
 }
 
 /* A name has up to 80 characters, and may have no space to wrap at. */
