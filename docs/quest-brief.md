@@ -76,7 +76,7 @@ Not planned:
    from their own five names.
 10. The captain is saved only after a confirmation step that says the choice is final. Once
     saved, it cannot be changed.
-11. Every friend can see all four lists, with each captain marked.
+11. Every friend can see all four lists, with each captain marked once they have chosen their own.
 12. With all four friends connected during the draft, a pick made by one appears on the other
     three screens within 5 seconds, without a manual reload.
 13. The whole flow, from sign-in to captain choice, can be completed on a 360 px wide phone screen

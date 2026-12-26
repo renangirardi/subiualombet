@@ -177,7 +177,7 @@ the label. The lists get a reader of their own.
 - **Logs**: none are added.
 
 ## Open questions / assumptions
-**For the developer to confirm at the Checkpoint**, each with Herald's default:
+**Herald's defaults, all confirmed by the developer on 2026-12-26**, at this Brief's Checkpoint:
 1. **A link on `/`.** Default: yes, from the first pick on; during the draft it leads to "O draft
    ainda não terminou". Set aside: only after pick 20, which changes what `/` receives and when it
    stops asking; or no link, leaving the lists two taps away.
@@ -189,8 +189,8 @@ the label. The lists get a reader of their own.
    31 December still count, and `season-history` brings a way back. Until then, keep the address.
    Set aside: a permanent link to the current year's lists, which needs one more read on `/`.
 5. **A note on criterion 11 of the Quest Brief** ("Every friend can see all four lists, with each
-   captain marked"). Default: add "once they have chosen their own". `captain-choice` proposed it
-   and it was never written. Herald edits the Quest Brief only if the developer agrees.
+   captain marked"). Default: add "once they have chosen their own". `captain-choice` proposed it;
+   it was written with this approval.
 
 **Assumed, no answer needed**: no button to copy the lists into WhatsApp, since the page replaces
 that text; the friends can paste the page's address there, and only the four can open it.
