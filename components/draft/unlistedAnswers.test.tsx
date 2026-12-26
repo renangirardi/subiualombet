@@ -130,6 +130,17 @@ describe("unlisted-death criterion 6: message and focus, to undo", () => {
     },
   );
 
+  it("finds the name again when a friend recorded it with another spelling", async () => {
+    const { page } = drawSection(filled());
+    const answer = holdUnlisted(dropCall);
+    await undo("Jô Soares");
+    const respelled = [TIM, { name: "JO SOARES", date: "2027-03-02" }];
+    await answer("changed", () => page(withUnlisted({ unlisted: respelled })));
+    expect(alerts()).toEqual([TEXTS.changed]);
+    expect(alertElement().previousElementSibling).toBe(undoButton("JO SOARES"));
+    expect(focused()).toBe(undoButton("JO SOARES"));
+  });
+
   it("shows failed for a call that never reaches the server", async () => {
     drawSection(filled());
     dropCall.mockRejectedValueOnce(new TypeError("Failed to fetch"));
