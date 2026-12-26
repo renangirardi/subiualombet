@@ -54,8 +54,22 @@ Each entry: one to two sentences, tagged with a status.
 - **friend-avatar** (`done`): A friend whose photo is missing or fails to load gets a drawn
   substitute, such as colored initials. It should come before the first draft screen with photos.
 
+### Picks from a list
+
+One request split in three, in this order; the developer approved the split on 2026-12-26.
+
+- **name-register** (`done`): A page where any of the four friends sees a shared list of
+  famous people's names and adds to it, one or many at a time. Picks are still typed.
+- **pick-from-list** (`planned`): On the draft page, a friend chooses the pick from that list, with
+  a search, instead of typing it. A missing name can be registered on the spot; the server refuses
+  a name that is not registered.
+- **correction-from-list** (`planned`): Correcting a saved pick also uses the list, so that no typed
+  name gets around it.
+
 ### Later
 
+- **name-removal** (`planned`): A name registered by mistake can be removed from the shared list,
+  after a confirmation. Picks already saved keep their name.
 - **death-record** (`planned`): Any friend can confirm the death of a listed person. The date is
   pre-filled with today and can be changed.
 - **unlisted-death** (`planned`): Friends can also record the death of someone who was not on the

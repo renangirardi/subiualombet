@@ -6,19 +6,23 @@ import {
   ListOrdered,
   LogOut,
   Pencil,
+  Plus,
   RefreshCw,
   Undo2,
+  Users,
 } from "lucide-react";
 import { sizing } from "@/styles/tokens";
 import styles from "./Icon.module.css";
 
 // Named by what each one means in the app. Only icons in use are listed.
 const ICONS = {
+  add: Plus,
   back: ArrowLeft,
   board: ListOrdered,
   captain: Crown,
   correct: Pencil,
   draw: Dices,
+  names: Users,
   pick: Check,
   resume: RefreshCw,
   signOut: LogOut,

@@ -364,6 +364,44 @@ open the production address.
 
 A local restart does not sign you out: the session lives in the cookie, for 30 days.
 
+## The names of famous people
+
+The names to choose from are registered on the app's `/names` page, opened from **Nomes de
+famosos** on the first page. A new database has none.
+
+### Paste the initial list
+
+1. Keep the list outside the project folder. **It must not be committed**: the repository is
+   public.
+2. Sign in to the production app, after the release, and open **Nomes de famosos**.
+3. Paste the list, one name per line, without numbers or bullets, and press **Cadastrar**. One
+   sending takes up to 1,000 names.
+4. Read the message. A name already there is reported and not added again, and a line that was
+   not accepted stays in the field.
+
+The same works on your computer, with `npm run dev`, to have the names in the `dev` database too.
+
+### Delete one wrong name
+
+The app cannot fix or remove a name. Delete it by hand, in Neon:
+
+1. **Storage** > your database > **Open in Neon** > **SQL Editor**.
+2. Select the branch: the default one is production, `dev` is your computer's.
+3. Find the name exactly as the page shows it, and run this with it between the quotes. An
+   apostrophe in the name is written twice (`'D''Ávila'`).
+
+   ```sql
+   DELETE FROM famous_names WHERE name = 'Exact Name';
+   ```
+
+4. It must report **one** row deleted. None means the name differs from what you typed, by a
+   capital letter or an accent, for example, or that the branch selected is not the one whose
+   page you read. Reload `/names`.
+
+Picks keep their own copy of a name, so this never changes a draft.
+
+**Not checked:** the names of Neon's buttons and menus.
+
 ## When something goes wrong
 
 | Symptom | Likely cause |

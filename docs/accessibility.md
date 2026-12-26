@@ -346,3 +346,28 @@ written straight to the database. Not repeated on the built app.
 
 Not checked: someone who is not a player in a browser (automated tests only), the built app,
 Safari, Firefox, a real phone, a screen reader, forced colors, 180 px wide and enlarged text.
+
+## Name register, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/name-register.md`, with
+made-up names and a local database, at 360 and 1280 px, on Node 24. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Empty page, a dozen names, 1,000 names with one of 80 characters without spaces: no sideways scroll | Pass |
+| With 1,000 names: no heading, text, field, button, link or name overlaps another | Pass |
+| axe (WCAG 2 A and AA) on `/`, the empty page, 1,000 names, the result and two messages (nothing typed, failed) | No violations |
+| Keyboard: Tab reaches the link on `/`, then on `/names` the field, the button and the link back | Pass |
+| Visible focus ring on the field, the button and both links | Pass |
+| Enter in the field adds a line and sends nothing | Pass |
+| Nothing typed and 1,001 lines: message, focus on the field, nothing sent | Pass |
+| The worked example: its message and list, only "..." left, focus on the field | Pass |
+| Offline: `failed` message, text kept, focus on the button | Pass |
+| Answer held: field read-only, more presses send nothing, focus stays on the button | Pass |
+| 25 repeated names: 20 shown and "e mais 5." | Pass |
+| A lost session (cookies cleared): the button leads to `/`, nothing is stored | Pass |
+| JavaScript off: the 1,000 names show; the button sends nothing | Pass |
+
+Not checked: a screen reader, so that the result is spoken is still to be heard; axe on the
+over-the-limit message; the built app, Safari, Firefox, a real phone, forced colors, 180 px wide and
+enlarged text.
