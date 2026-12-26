@@ -10,7 +10,6 @@ import {
   addPicks,
   captainPage,
   draftWithPicks,
-  namesOf,
   openCaptains,
   readCaptains,
   setCaptain,
@@ -78,7 +77,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: the captains' page", () => {
         vi.mocked(findSeasons).mockClear();
         const html = await openCaptains(friends.Caio, segment);
         expect(readCaptains(html)).toMatchObject({
-          headings: ["Capitães"],
+          headings: ["Listas e capitães"],
           links: ["/"],
         });
         expect(html).toContain("Este endereço não é de nenhum draft.");
@@ -91,7 +90,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: the captains' page", () => {
       const { friends } = await draftWithPicks();
       const html = await openCaptains(friends.Caio, "2028");
       expect(readCaptains(html)).toMatchObject({
-        headings: ["Capitães de 2028"],
+        headings: ["Listas e capitães de 2028"],
         links: ["/"],
       });
       expect(html).toContain("Não há ordem sorteada para 2028.");
@@ -103,7 +102,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: the captains' page", () => {
         const { friends } = await draftWithPicks(count);
         const html = await openCaptains(friends.Caio);
         expect(readCaptains(html)).toStrictEqual({
-          headings: ["Capitães de 2027"],
+          headings: ["Listas e capitães de 2027"],
           own: null,
           buttons: [],
           friends: [],
@@ -127,7 +126,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: the captains' page", () => {
         const { friends } = await draftWithPicks();
         const html = await openCaptains(friends[name]);
         expect(readCaptains(html)).toStrictEqual({
-          headings: ["Capitães de 2027"],
+          headings: ["Listas e capitães de 2027"],
           own: null,
           buttons: turns,
           friends: ["Caio", "Ana", "Duda", "Bia"].map((friend) => [
@@ -137,9 +136,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: the captains' page", () => {
           links: [TO_BOARD, "/"],
         });
         for (const each of FAMOUS) {
-          expect(html.includes(`>${each}<`), each).toBe(
-            namesOf(name).includes(each),
-          );
+          expect(html, each).toContain(`>${each}<`);
         }
       },
     );
@@ -205,7 +202,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: the captains' page", () => {
       logged.length = 0;
       const html = await openCaptains(friends.Caio);
       expect(alertOf(html)).not.toBeNull();
-      expect(html).not.toContain("Capitães de 2027");
+      expect(html).not.toContain("Listas e capitães de 2027");
       expect(html).not.toContain("draft-captain");
       expect(readErrors()).toBe(1);
       expect(logged.join()).toContain("P1001");
@@ -251,7 +248,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: the captains' page", () => {
       const at = html.indexOf(LINK);
       expect(at).toBeGreaterThan(html.indexOf('id="draft-turn"'));
       expect(at).toBeLessThan(html.indexOf('href="/"'));
-      expect(html).toContain("Capitães de 2027");
+      expect(html).toContain("Listas e capitães de 2027");
     });
 
     it("has no such link with 19 picks", async () => {
@@ -259,7 +256,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: the captains' page", () => {
       await addPicks(2027, 19);
       const html = await openBoard(friends.Caio, "2027");
       expect(html).not.toContain(LINK);
-      expect(html).not.toContain("Capitães");
+      expect(html).not.toContain("Listas e capitães");
     });
 
     it("links for someone who is not a player too", async () => {

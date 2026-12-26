@@ -34,28 +34,37 @@ const links = () =>
 const BACK = ["Voltar ao início", "/"];
 const BOARD = ["Abrir o draft de 2027", "/seasons/2027/draft"];
 
+/** The four lists, each with its friend's five names. */
 const friends = () =>
-  within(
-    screen.getByRole("heading", { name: "Capitães dos quatro" }).parentElement!,
-  ).getAllByRole("listitem");
+  screen
+    .getAllByRole("heading", { level: 3 })
+    .map((title) => title.closest("li")!);
+/** What is said of the captain there: the state, or the marked name. */
+const said = (list: HTMLElement) =>
+  within(list).queryByText(/^Capitão: /)?.textContent ??
+  within(list)
+    .getAllByRole("listitem")
+    .filter((name) => within(name).queryByText("Capitão"))
+    .map((name) => name.firstElementChild!.textContent)
+    .join();
 
 describe("captain-choice criterion 1: the views with no captain to show", () => {
   it.each([
     [
       { kind: "no_year" },
-      "Capitães",
+      "Listas e capitães",
       "Este endereço não é de nenhum draft.",
       [BACK],
     ],
     [
       { kind: "no_draft", year: 2028 },
-      "Capitães de 2028",
+      "Listas e capitães de 2028",
       "Não há ordem sorteada para 2028.",
       [BACK],
     ],
     [
       { kind: "not_over", year: 2027, startedAt: STARTED },
-      "Capitães de 2027",
+      "Listas e capitães de 2027",
       "O draft ainda não terminou. Os capitães são escolhidos depois do último nome.",
       [BOARD, BACK],
     ],
@@ -74,19 +83,20 @@ describe("captain-choice criterion 1: the views with no captain to show", () => 
 describe("captain-choice: the views of a draft that is over", () => {
   it("shows a player with no captain their names, then the four, hidden", async () => {
     const { container } = drawRoom(overOf({ captains: [null, 2] }));
-    expect(heading().textContent).toBe("Capitães de 2027");
+    expect(heading().textContent).toBe("Listas e capitães de 2027");
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
-    ).toEqual(["Seu capitão", "Capitães dos quatro"]);
+    ).toEqual(["Seu capitão", "As quatro listas"]);
     expect(screen.getByText(HIDDEN)).toBeDefined();
     expect(screen.getByText(RELOAD)).toBeDefined();
-    expect(friends().map((each) => each.textContent)).toEqual([
-      expect.stringMatching(/CaioAinda não escolheu$/),
-      expect.stringMatching(/AnaJá escolheu$/),
-      expect.stringMatching(/DudaAinda não escolheu$/),
-      expect.stringMatching(/BiaAinda não escolheu$/),
+    expect(friends().map(said)).toEqual([
+      "Capitão: Ainda não escolheu",
+      "Capitão: Já escolheu",
+      "Capitão: Ainda não escolheu",
+      "Capitão: Ainda não escolheu",
     ]);
-    expect(container.textContent).not.toContain("Famoso 2");
+    expect(within(friends()[1]).getByText("Famoso 2")).toBeDefined();
+    expect(screen.queryByText("Capitão")).toBeNull();
     expect(links()).toEqual([BOARD, BACK]);
     await expectNoA11yViolations(container);
   });
@@ -95,8 +105,8 @@ describe("captain-choice: the views of a draft that is over", () => {
     const { container } = drawRoom(overOf({ captains: [1, 2] }));
     expect(screen.queryByText(HIDDEN)).toBeNull();
     expect(buttons()).toEqual([]);
-    expect(friends()[1].textContent).toMatch(/AnaFamoso 2$/);
-    expect(friends()[2].textContent).toMatch(/DudaAinda não escolheu$/);
+    expect(said(friends()[1])).toBe("Famoso 2");
+    expect(said(friends()[2])).toBe("Capitão: Ainda não escolheu");
     expect(screen.getByText(RELOAD)).toBeDefined();
     await expectNoA11yViolations(container);
   });
@@ -106,7 +116,7 @@ describe("captain-choice: the views of a draft that is over", () => {
     expect(screen.queryByRole("heading", { name: "Seu capitão" })).toBeNull();
     expect(screen.queryByText(HIDDEN)).toBeNull();
     expect(buttons()).toEqual([]);
-    expect(friends()[0].textContent).toMatch(/CaioFamoso 1$/);
+    expect(said(friends()[0])).toBe("Famoso 1");
     await expectNoA11yViolations(container);
   });
 

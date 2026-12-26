@@ -3,10 +3,10 @@
 import type { ReactNode } from "react";
 import type { CaptainResult, CaptainView } from "@/lib/draft/captain";
 import { messages } from "@/lib/messages/messages";
+import { SeasonLists } from "../lists/SeasonLists";
 import { CaptainWays } from "./CaptainWays";
 import { ConfirmCaptain } from "./ConfirmCaptain";
 import styles from "./draft.module.css";
-import { FriendCaptains } from "./FriendCaptains";
 import { OwnCaptainSection } from "./OwnCaptainSection";
 import { useCaptainChoice } from "./useCaptainChoice";
 
@@ -20,7 +20,7 @@ function headingOf(view: CaptainView) {
   return view.kind === "no_year" ? text.noYearHeading : text.heading(view.year);
 }
 
-/** What stands in place of the captains, when there are none to show. */
+/** What stands in place of the lists, when there are none to show. */
 function reasonOf(view: CaptainView) {
   if (view.kind === "no_year") return messages.board.noYear;
   if (view.kind === "no_draft") return messages.board.noDraft(view.year);
@@ -40,7 +40,7 @@ function Notices(props: { message: ReactNode; reason: string | null }) {
 }
 
 /**
- * A year's captains page. It goes around every view of it, so that a message
+ * A year's lists and captains page. It goes around every view of it, so that a message
  * outlives the names it was about.
  */
 export function CaptainRoom({ view, action }: Props) {
@@ -71,7 +71,7 @@ export function CaptainRoom({ view, action }: Props) {
               }
             />
           )}
-          <FriendCaptains view={view} />
+          <SeasonLists view={view} />
         </div>
       )}
       <CaptainWays

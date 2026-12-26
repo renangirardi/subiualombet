@@ -60,8 +60,10 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: who is told what", () => {
       const { friends } = await anaAndDudaChose();
       const sent = await sentFor(friends.Caio);
       expect(sent).toContain('"chosen":true');
-      expect(sent).not.toContain("Elis");
-      expect(sent).not.toContain("Cartola");
+      // Both are in the lists, unmarked, and no captain is named.
+      expect(sent).toContain(">Elis<");
+      expect(sent).toContain(">Cartola<");
+      expect(sent).not.toContain('"captain":"');
       expect(sent).not.toMatch(/"number":(2|3)[,}]/);
       for (const pick of await getDb().pick.findMany()) {
         expect(sent).not.toContain(pick.id);
@@ -93,7 +95,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: who is told what", () => {
       const eva = await enterEva();
       const html = await openCaptains(eva);
       expect(readCaptains(html)).toStrictEqual({
-        headings: ["Capitães de 2027"],
+        headings: ["Listas e capitães de 2027"],
         own: null,
         buttons: [],
         friends: [
@@ -125,7 +127,7 @@ describe.skipIf(!testDatabaseUrl)("captain-choice: who is told what", () => {
         expect(ids).toHaveLength(29);
         logged.length = 0;
         const sent = await sentFor(friends.Caio, segment);
-        expect(sent).toContain("Capit");
+        expect(sent).toContain("Listas e capitães");
         expect(sent).not.toContain("@");
         expect(sent).not.toContain("normalized");
         expect(sent).not.toContain(">elis<");
