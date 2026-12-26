@@ -432,3 +432,32 @@ Not checked: a screen reader, so that the count is spoken is still to be heard; 
 neither its keyboard over the dialog nor the lag there; axe on the dialog with nothing registered;
 the disconnected and paused notices with the list open; the built app, Safari, Firefox, forced
 colors, 180 px wide and enlarged text.
+
+## Correction from the list, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/correction-from-list.md`,
+with two made-up friends acting, made-up names and a new local database, on Node 24, at 360x780,
+360x360 and 1280x800. The other friends' picks and the changes under an open dialog were written
+to the database. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| "Pelle" to "Pelé": search focused and selected, the marks do nothing, Enter chooses nothing, nothing sent before "Salvar correção" | Pass |
+| "Voltar" and Escape in either step: nothing sent, focus on "Corrigir", the saved name in the search again | Pass |
+| "Usar a grafia" for an accent and an apostrophe: the pick changes, the registered row does not | Pass |
+| Register then confirm, a saved name that is not registered, and each outcome of `repeated` | Pass |
+| `not_registered`, `name_taken`, `changed`, `failed`: message and focus of the Brief | Pass |
+| The saved name changing in the list, in the confirmation and with the call on its way; a pick taking the focused name | Pass |
+| Undo, with and without a newer draft, and the pick deleted by hand, in either step | Pass |
+| On its way: sent once, held for 10 seconds; a registration held: the list opened again is read-only, a name does nothing | Pass |
+| Another friend signs in on this browser: the dialog stays and gets `failed` | Pass |
+| By keyboard alone: "Corrigir", search, Tab to a name, "Voltar", "Salvar correção"; ring on each | Pass |
+| 80-character names without spaces in the list and the confirmation: no sideways scroll | Pass |
+| 360x360, as under a phone's keyboard: a name can be reached and pressed | Pass |
+| 360x360, as the list opens: the saved name and reminder fill the dialog, so names show only after scrolling it | Noted |
+| axe (WCAG 2 A and AA): the list just opened, with both marks, "Usar a grafia", register offered, too long, an unregistered saved name; the confirmation plain and with each message | No violations |
+| Picking from the list: empty search, no description, its own mark, the pick saved | Pass |
+
+Not checked: a screen reader; a real phone and its keyboard; the built app, Safari, Firefox, forced
+colors, 180 px wide and enlarged text; JavaScript off; the disconnected and paused notices and a
+lost session with the correction open; 1,000 names in a correction.
