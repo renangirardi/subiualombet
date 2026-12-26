@@ -8,12 +8,12 @@ import { messages } from "@/lib/messages/messages";
 
 type OwnSave = Parameters<typeof describeChange>[2];
 const text = messages.live;
-const named = (friend: string) => friend || messages.draft.nameless;
+export const named = (friend: string) => friend || messages.draft.nameless;
 
 export const noticeText = (notice: NonNullable<Notice>) =>
   notice === "paused" ? [text.paused] : [...text.disconnected];
 
-function turnText(turn: TurnNews): string {
+export function turnText(turn: TurnNews): string {
   if (turn.kind === "over") return messages.board.over;
   if (turn.kind === "yours") return messages.board.yourTurn;
   return text[turn.kind](named(turn.friend));
@@ -42,13 +42,15 @@ function noticeNews(before: Notice, now: Notice) {
  * What to read out: the difference between what was last said and the page as
  * it is. While `held`, by a dialog that makes the page inert, nothing is said.
  * `answers` counts the answered calls of one's own: what is on screen then is
- * not told. `count` tells one announcement from an equal one before it.
+ * not told, and neither is what changes while it is `toldElsewhere`, by the
+ * announcement's dialog. `count` tells one announcement from an equal one
+ * before it.
  */
 function useSaid<Value>(
   page: { value: Value; notice: Notice },
   held: boolean,
   describe: (before: Value, now: Value) => string | null,
-  answers = 0,
+  { answers = 0, toldElsewhere = false } = {},
 ) {
   const [said, setSaid] = useState({
     ...page,
@@ -59,7 +61,10 @@ function useSaid<Value>(
   const { value, notice } = page;
   const answered = said.answers !== answers;
   const changed = said.value !== value || said.notice !== notice;
-  if (answered && held) setSaid({ ...said, value, answers });
+  if (toldElsewhere) {
+    // The notice is left to be said once the dialog closes.
+    if (said.value !== value) setSaid({ ...said, value, answers });
+  } else if (answered && held) setSaid({ ...said, value, answers });
   else if (!held && (answered || changed)) {
     const news = [
       noticeNews(said.notice, notice),
@@ -83,10 +88,14 @@ export function useAnnouncement(
   page: { board: Shown; notice: Notice },
   held: boolean,
   ownSave: OwnSave,
+  toldElsewhere = false,
 ) {
   const { board: value, notice } = page;
-  return useSaid({ value, notice }, held, (before, now) =>
-    changeText(before, now, ownSave),
+  return useSaid(
+    { value, notice },
+    held,
+    (before, now) => changeText(before, now, ownSave),
+    { toldElsewhere },
   );
 }
 
@@ -115,5 +124,5 @@ export function useHomeAnnouncement(
   answers: number,
 ) {
   const { state: value, notice } = page;
-  return useSaid({ value, notice }, held, homeChangeText, answers);
+  return useSaid({ value, notice }, held, homeChangeText, { answers });
 }

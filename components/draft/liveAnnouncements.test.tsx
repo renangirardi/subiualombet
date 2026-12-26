@@ -15,6 +15,7 @@ import {
   choose,
   correctAction,
   correctionField,
+  dialog,
   drawLive,
   holdAction,
   listen,
@@ -36,31 +37,42 @@ const MINUTE = 60_000;
 const duda = (options: Parameters<typeof boardOf>[0] = {}) =>
   boardOf({ own: 3, ...options });
 
-type Row = [string, Shown, Shown, string];
+/** What `status` says, or what the announcement's dialog shows. */
+type Row = [string, Shown, Shown, string | { dialog: string }];
+
+/** The whole text of the open dialog, without its button's. */
+const shownInDialog = () =>
+  dialog()?.textContent?.replace(/Continuar$/, "") ?? null;
 const rows: Row[] = [
   [
     "one new pick",
     duda(),
     duda({ picks: ["Pelé"] }),
-    "Caio escolheu Pelé. Agora é a vez de: Ana.",
+    { dialog: "Caio escolheu: PeléAgora é a vez de: Ana." },
   ],
   [
     "a pick that brings one's turn",
     duda({ picks: ["Pelé"] }),
     duda({ picks: ["Pelé", "Zico"] }),
-    "Ana escolheu Zico. É a sua vez!",
+    { dialog: "Ana escolheu: ZicoAgora é a sua vez!" },
   ],
   [
     "several picks at once",
     duda(),
     duda({ picks: ["a", "b", "c"] }),
-    "3 novas escolhas. Agora é a vez de: Bia.",
+    {
+      dialog:
+        "Novas escolhas:Caio escolheu: aAna escolheu: bAgora é a vez de: Bia.",
+    },
   ],
   [
     "the last pick",
     duda({ picks: TWENTY.slice(0, 19) }),
     duda({ picks: TWENTY }),
-    "Bia escolheu Nome 20. O draft terminou: cada um tem seus cinco nomes.",
+    {
+      dialog:
+        "Bia escolheu: Nome 20O draft terminou: cada um tem seus cinco nomes.",
+    },
   ],
   [
     "a draw on a page with no draft",
@@ -96,13 +108,13 @@ const rows: Row[] = [
     "a friend with no name",
     duda({ names: ["", "Ana", "Duda", "Bia"] }),
     duda({ names: ["", "Ana", "Duda", "Bia"], picks: ["Pelé"] }),
-    "Amigo sem nome escolheu Pelé. Agora é a vez de: Ana.",
+    { dialog: "Amigo sem nome escolheu: PeléAgora é a vez de: Ana." },
   ],
   [
     "a name with markup",
     duda(),
     duda({ picks: ["<b>x</b>"] }),
-    "Caio escolheu <b>x</b>. Agora é a vez de: Ana.",
+    { dialog: "Caio escolheu: <b>x</b>Agora é a vez de: Ana." },
   ],
 ];
 
@@ -116,9 +128,12 @@ describe("live-draft-room criterion 6: each row of the announcements", () => {
       await turnTab("visible");
       await answerNow(after);
     }
-    expect(heard()).toEqual([said]);
-    expect(announcer().textContent).toBe(said);
-    expect(announcer().querySelector("b")).toBeNull();
+    const inDialog = typeof said === "string" ? null : said.dialog;
+    const inStatus = typeof said === "string" ? said : "";
+    expect(shownInDialog()).toBe(inDialog);
+    expect(heard()).toEqual(inStatus ? [inStatus] : []);
+    expect(announcer().textContent).toBe(inStatus);
+    expect(document.querySelector("b")).toBeNull();
   });
 
   it.each([
@@ -180,14 +195,18 @@ describe("live-draft-room criterion 6: each row of the announcements", () => {
     await tick(MINUTE);
     await turnTab("visible");
     await update(duda({ picks: ["a", "b"] }));
-    expect(heard()).toEqual(["2 novas escolhas. É a sua vez!"]);
+    expect(shownInDialog()).toBe(
+      "Novas escolhas:Caio escolheu: aAna escolheu: bAgora é a sua vez!",
+    );
+    expect(heard()).toEqual([]);
   });
 
   it("says once in Strict Mode too", async () => {
     drawLive(duda(), { strict: true });
     const heard = listen();
     await update(duda({ picks: ["Pelé"] }));
-    expect(heard()).toEqual(["Caio escolheu Pelé. Agora é a vez de: Ana."]);
+    expect(shownInDialog()).toBe("Caio escolheu: PeléAgora é a vez de: Ana.");
+    expect(heard()).toEqual([]);
   });
 
   it("keeps one `status` element, outside the board, as the board comes and goes", async () => {
@@ -220,7 +239,10 @@ describe("live-draft-room criterion 6: one's own saves", () => {
     const view = drawLive(boardOf());
     const heard = listen();
     await pickPele(view, boardOf({ picks: ["Pelé", "Zico", "Elis"] }));
-    expect(heard()).toEqual(["2 novas escolhas. Agora é a vez de: Bia."]);
+    expect(shownInDialog()).toBe(
+      "Novas escolhas:Ana escolheu: ZicoDuda escolheu: ElisAgora é a vez de: Bia.",
+    );
+    expect(heard()).toEqual([]);
   });
 
   it("says one's own pick from another device", async () => {
@@ -252,7 +274,8 @@ describe("live-draft-room criterion 6: with a dialog open", () => {
     await update(boardOf({ picks: ["Pelé", "Zico"] }));
     expect(heard()).toEqual([]);
     await press("Voltar");
-    expect(heard()).toEqual(["2 novas escolhas. Agora é a vez de: Duda."]);
+    expect(shownInDialog()).toBe("Ana escolheu: ZicoAgora é a vez de: Duda.");
+    expect(heard()).toEqual([]);
   });
 
   it("says nothing under the correction's dialog, and one sentence at its close", async () => {
@@ -264,9 +287,12 @@ describe("live-draft-room criterion 6: with a dialog open", () => {
     await tick(31 * MINUTE);
     expect(heard()).toEqual([]);
     await press("Voltar");
-    expect(heard()).toEqual([
-      `${TEXTS.paused} 2 novas escolhas. Agora é a vez de: Bia.`,
-    ]);
+    expect(shownInDialog()).toBe(
+      "Novas escolhas:Ana escolheu: ZicoDuda escolheu: ElisAgora é a vez de: Bia.",
+    );
+    expect(heard()).toEqual([]);
+    await press("Continuar");
+    expect(heard()).toEqual([TEXTS.paused]);
   });
 
   it("says nothing of a notice that came and went under the dialog", async () => {

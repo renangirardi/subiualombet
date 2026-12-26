@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-26 by Artificer (current-round-first).
+> of truth. Updated 2026-12-26 by Artificer (pick-announcement).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -60,6 +60,9 @@ The files to open first.
 - `live-draft-room` — `components/draft/LiveDraft.tsx`, `hooks/useLiveSeason.ts`,
   `hooks/seasonPoller.ts`, `lib/draft/liveBoard.ts`, `components/draft/useLiveActions.ts`,
   `components/draft/Announcer.tsx`, `components/draft/LiveNotice.tsx`
+- `pick-announcement` — `components/draft/Announcer.tsx`, `components/draft/useNewPicks.ts`,
+  `components/draft/Announcement.tsx`, `lib/draft/announcement.ts`,
+  `lib/messages/announcementMessages.ts`, `components/draft/announcement.module.css`
 - `live-home` — `components/draft/LiveHome.tsx`, `hooks/useLiveHome.ts`,
   `hooks/useLivePolled.ts`, `hooks/poller.ts`, `lib/draft/liveHome.ts`,
   `components/draft/useHomeActions.ts`, `components/draft/HomeAnnouncer.tsx`

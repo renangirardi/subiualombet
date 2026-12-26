@@ -66,7 +66,10 @@ describe("current-round-first criterion 3: it follows the draft", () => {
     for (const name of four) {
       expect(within(first).getByText(name)).toBeDefined();
     }
-    expect(heard()).toEqual(["Bia escolheu Nome 4. Agora é a vez de: Bia."]);
+    expect(dialog()?.textContent).toBe(
+      "Bia escolheu: Nome 4Agora é a vez de: Bia.Continuar",
+    );
+    expect(heard()).toEqual([]);
   });
 
   // Edge case "The last friend of a round opens the next".
@@ -120,6 +123,7 @@ describe("current-round-first criterion 4: nothing in hand is lost", () => {
     const scroll = watchScrolling();
     await fourth();
     expect(order()).toEqual(SECOND_ROUND);
+    await press("Continuar");
     expect(focused()).toBe(held);
     expect(correct()).toBe(held);
     expect(roundOf(1).contains(held)).toBe(true);
@@ -140,6 +144,7 @@ describe("current-round-first criterion 4: nothing in hand is lost", () => {
     expect(field.value).toBe("Edson");
     expect(focused()).toBe(field);
     await press("Voltar");
+    await press("Continuar");
     expect(focused()).toBe(correct());
   });
 
@@ -157,6 +162,7 @@ describe("current-round-first criterion 4: nothing in hand is lost", () => {
   it("keeps a correction's confirmation, and 'Voltar' goes to the moved button", async () => {
     await confirmingCorrection();
     await press("Voltar");
+    await press("Continuar");
     expect(focused()).toBe(correct());
   });
 
@@ -168,7 +174,10 @@ describe("current-round-first criterion 4: nothing in hand is lost", () => {
       current: "Nome 1",
       name: "Edson",
     });
-    expect(dialog()).toBeNull();
+    // Only the announcement is open: the correction's dialog is closed.
+    expect(dialog()?.textContent).toBe(
+      "Bia escolheu: Nome 4Agora é a vez de: Bia.Continuar",
+    );
   });
 
   // Bia has turns 4 and 5: saved on her other device, turn 4 leaves her on turn.
