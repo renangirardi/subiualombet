@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T14:53:54Z",
+  "updatedAt": "2026-12-26T14:57:17Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -594,7 +594,7 @@
     {
       "slug": "scoreboard",
       "brief": "docs/features/scoreboard.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T13:07:36Z",
       "baseline": {
         "recordedAt": "2026-12-26T13:07:36Z",
@@ -616,9 +616,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "First review clean of blocking findings, 2026-12-26; its two minor findings (toSorted in lib/draft/scoreboard.ts, a comment in components/lists/Scoreboard.test.tsx) were fixed without another review pass, by the developer's choice. The points are computed only from OverView, where a captain the friend may not see is null: season-history, scoreboard-image and notifications are bound by the same rule (Brief, \"What each friend sees\"). A captain chosen after the person died counts 2, by the developer's choice; counting 1 would need a migration. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": [
