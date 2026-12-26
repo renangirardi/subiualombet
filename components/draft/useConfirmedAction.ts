@@ -44,8 +44,10 @@ export function useConfirmedAction<Target, Answer>({
     }
   }, [confirming, pending, focusOutcome]);
 
-  function ask(target: Target) {
+  /** `from`: the button pressed, when `button` is not the ref of one. */
+  function ask(target: Target, from?: HTMLButtonElement) {
     if (pending) return;
+    if (from) button.current = from;
     onAsk();
     setConfirming(() => target);
   }

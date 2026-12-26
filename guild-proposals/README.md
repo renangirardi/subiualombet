@@ -83,3 +83,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — subiualombet, 2026-12-26
 - [Figures from what the viewer may see](2026-12-26-figures-from-what-the-viewer-may-see.md)
   — Security, Product/Ideation — subiualombet, 2026-12-26
+- [Focus when an update removes the control](2026-12-26-focus-when-an-update-removes-the-control.md)
+  — UX/Frontend — subiualombet, 2026-12-26

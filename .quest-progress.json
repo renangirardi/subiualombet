@@ -650,6 +650,36 @@
         }
       },
       "note": "On 2026-12-26 the developer approved fixing the focus defect Sentinel found and going on, up to the pull request, if the suite and the review are clean. First review, 2026-12-26: nothing blocking, four minor findings, all fixed by the developer's choice, who also approved opening the pull request if the second review is clean. Second review clean, 2026-12-26. To publish together with pick-from-list, after the initial list is in and not during a draft. A corrected pick leaves the wrong spelling in the list until name-removal exists. Owed to Loremaster: docs/architecture.md, as the Brief says. Not checked: a real phone and its keyboard, Safari, Firefox, a screen reader."
+    },
+    {
+      "slug": "name-removal",
+      "brief": "docs/features/name-removal.md",
+      "status": "done",
+      "forgedAt": "2026-12-26T17:48:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-26T17:32:00Z",
+        "passing": 3134,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "On 2026-12-26 the developer approved fixing the two problems Sentinel found (focus lost when a registration's page drops the focused Remover; a schema comment that CI refuses without a migration) and going on, up to the pull request, if the suite and the review are clean. The comment of FamousName is updated by unlisted-death. First review, 2026-12-26: two documentation-only findings (a line over the limit, a missing accessibility row), both fixed; code and tests sound. The developer approved the pull request without a second review pass. Owed to Loremaster: docs/architecture.md, as the Brief says. Not checked: a real phone, 1,000 names on a phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": [

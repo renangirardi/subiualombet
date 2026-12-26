@@ -25,8 +25,16 @@ function send(names: string, action: AddNamesAction) {
   return action(data).catch(() => ({ problem: "failed" as const }));
 }
 
+/** What a sending shares with the removals of the page: one request at a time. */
+export type Turn = {
+  /** A removal is on its way: nothing is sent. */
+  blocked: boolean;
+  onPress: () => void;
+  onPending: (pending: boolean) => void;
+};
+
 /** The typed names, their sending and what came of it. */
-export function useAddNames(action: AddNamesAction) {
+export function useAddNames(action: AddNamesAction, turn?: Turn) {
   const [typed, setTyped] = useState("");
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [pending, startTransition] = useTransition();
@@ -38,15 +46,18 @@ export function useAddNames(action: AddNamesAction) {
   }, [outcome]);
 
   function add() {
-    if (pending) return;
+    if (pending || turn?.blocked) return;
+    turn?.onPress();
     const { problem } = readNameLines(typed);
     // A new object each time, so that the focus moves at every refusal.
     if (problem !== null) return setOutcome({ problem });
     setOutcome(null);
+    turn?.onPending(true);
     startTransition(async () => {
       const answer = await send(typed, action);
       // Marked again, so that it lands with the page the action sent.
       startTransition(() => {
+        turn?.onPending(false);
         if (answer.problem === "signed_out") return router.replace("/");
         if (answer.problem === null) setTyped(answer.invalid.join("\n"));
         const { problem } = answer;

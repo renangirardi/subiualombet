@@ -27,7 +27,7 @@ export const repeated = (name: string): AddNamesResult => ({
 });
 export const FAILED = "Não foi possível cadastrar o nome. Tente novamente.";
 export const HINT =
-  "Confira a grafia: ainda não dá para corrigir nem remover um nome da lista.";
+  "Confira a grafia. Para remover um nome, abra “Nomes de famosos”.";
 
 export const sent = () =>
   namesAction.mock.calls.map(([data]) => [...data.entries()]);

@@ -29,3 +29,12 @@ export async function insertNames(rows: NameRow[]): Promise<string[]> {
   });
   return inserted.map((row) => row.normalizedName);
 }
+
+/**
+ * Deletes the row with exactly this spelling, in one statement, and returns how
+ * many went: none when it had already gone. Picks keep their own copy.
+ */
+export async function deleteName(name: string): Promise<number> {
+  const { count } = await getDb().famousName.deleteMany({ where: { name } });
+  return count;
+}
