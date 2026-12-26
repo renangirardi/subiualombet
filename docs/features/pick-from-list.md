@@ -91,8 +91,8 @@ order. Then:
 - 10. Save **the registered spelling**. If the database refuses, decide again as step 9 there says.
 
 So a retry of a saved pick is still `null`, and a name already picked is `name_taken`, whether or
-not it is registered. "The same `name`" in step 5 still compares the text sent. The pick keeps its
-own copy of the name and refers to no registered name. Saved picks do not change.
+not it is registered. "The same `name`" in step 5 still compares the text sent, so a retry in another
+spelling than the one saved gets `turn_over`; see "Edge cases". The pick keeps its own copy of the name and refers to no registered name. Saved picks do not change.
 
 | `problem` | Message | Focus |
 | --- | --- | --- |
@@ -267,7 +267,9 @@ The closest that must hold unedited, and what each asks of the code:
 - **A page opened before the release** still has the text field. Its request follows the new rules:
   "pele" saves "Pelé", and a name not registered is not saved. That page does not know
   `not_registered`, so it may show an empty message or `failed`, or reload by itself (not verified
-  here). The turn is kept, and a reload brings the list.
+  here). The turn is kept, and a reload brings the list. If the answer to "pele" is lost and that
+  page sends it again, it gets `turn_over`, which is true: the turn has "Pelé". The list always
+  sends the registered spelling, so this does not happen to it.
 - **A lost answer to registering**: the message shows, and sending again gets `repeated`.
 - **The same friend on two devices**: a pick made on one closes the list on the other.
 - **Text such as `<b>x</b>`** is shown as text, in the list, the button and its accessible name.

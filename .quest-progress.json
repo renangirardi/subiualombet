@@ -577,18 +577,27 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "F1 (Artificer, then a test by Sentinel): components/draft/useRegisterName.ts: closing and reopening the list while a name is being registered allows a second send, against criterion 4; keep the pending state where it outlives the list, with a time limit for a call that hangs.",
+        "F2 (Brief): a page from before the release that retries another spelling gets turn_over, not null.",
+        "F3 (Sentinel): components/draft/PickField.test.tsx:161-162 can never fail; delete them.",
+        "F4 (Artificer): lib/names/searchNames.ts:38, stale comment.",
+        "F5 (Artificer): PickField, PICK_FIELD_ID, pickField and others still say field for a button; rename in a refactor commit, keeping the id's value.",
+        "F7 (backlog): Picks are still typed, stale."
+      ],
+      "note": "Not fixed by the developer's choice, 2026-12-26: components/draft/PickList.tsx is a fourth copy of the dialog shell, with ConfirmDialog, CorrectionDialog and RecordDeathDialog; left for the same later refactor. The developer approved the whole fix cycle at once, up to the pull request if the second review is clean."
     }
   ],
   "deploys": [

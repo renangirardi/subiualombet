@@ -59,7 +59,7 @@ Each entry: one to two sentences, tagged with a status.
 One request split in three, in this order; the developer approved the split on 2026-12-26.
 
 - **name-register** (`done`): A page where any of the four friends sees a shared list of
-  famous people's names and adds to it, one or many at a time. Picks are still typed.
+  famous people's names and adds to it, one or many at a time.
 - **pick-from-list** (`in-progress`): On the draft page, a friend chooses the pick from that list,
   with a search, instead of typing it. A missing name can be registered on the spot; the server
   refuses a name that is not registered.
