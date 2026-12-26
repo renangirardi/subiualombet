@@ -53,7 +53,7 @@ by another friend shows when the list is opened again, not before. Every answer 
   field. Nothing is asked again by itself.
 - **401** sends the browser to `/`, as polling does. Closing the dialog abandons the request.
 
-**Registering from the search.** Once the names are there, the text decides what shows above them:
+**Registering from the search.** Once the names are there, the text decides what shows with them:
 
 | The text, once cleaned | What shows |
 | --- | --- |
@@ -62,6 +62,11 @@ by another friend shows when the list is opened again, not before. Every answer 
 | Has more than 80 characters | The message of `draft-picks` |
 | Is not registered, but is picked in this draft | The message of `name_taken` |
 | Any other, also when longer names contain it | The button to register it, with its hint |
+
+**Where the button shows** (the developer's choice at the Artificer Checkpoint, 2026-12-26). When the
+search finds no name, it is above the names' place, with the main button look. When it finds any, the
+button and its hint come after the last name, scrolling with them, with the secondary look: someone
+who typed part of a name sees the names first. The messages of the table stay above the names.
 
 The button sends the cleaned text to the server action of `name-register`, as its only line. The
 rules, limits and logs there do not change: a comma is part of the name. The answer:
