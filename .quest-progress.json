@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T18:20:22Z",
+  "updatedAt": "2026-12-26T18:36:26Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -671,7 +671,7 @@
           "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
@@ -679,7 +679,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "The interface text is in lib/messages/unlistedMessages.ts, not a group of messages.ts as the Brief's table of shared files says: that file is at its 300-line limit. lint:project and the coverage threshold wait for Sentinel's tests."
+      "note": "The interface text is in lib/messages/unlistedMessages.ts, not a group of messages.ts as the Brief's table of shared files says: that file is at its 300-line limit. Open point for the developer: a message is cleared only by the buttons of its own section."
     }
   ],
   "deploys": [
