@@ -1,5 +1,10 @@
 // The only place for interface text, in Brazilian Portuguese.
 
+// How many repeated names a result spells out.
+const SHOWN = 20;
+
+const count = (value: number) => value.toLocaleString("pt-BR");
+
 // Said of a name typed for a pick and of one typed to correct it.
 const NAME_PROBLEMS = {
   no_letter: "Escreva um nome com pelo menos uma letra ou número.",
@@ -204,5 +209,44 @@ export const messages = {
       count === 1 ? "Mais um amigo entrou." : `Mais ${count} amigos entraram.`,
     moved: (year: number) => `Esta página agora mostra a ordem de ${year}.`,
     gone: (year: number) => `A ordem de ${year} não está mais nesta página.`,
+  },
+  names: {
+    title: "Nomes de famosos",
+    tabTitle: "Nomes de famosos · subiualombet",
+    intro:
+      "Uma lista dos quatro. Por enquanto, no draft os nomes ainda são digitados.",
+    label: "Nomes para cadastrar",
+    hint: "Escreva um nome por linha, sem números nem marcadores.",
+    check: "Confira antes: ainda não dá para corrigir nem remover um nome.",
+    add: "Cadastrar",
+    problems: {
+      empty: "Escreva pelo menos um nome.",
+      too_big: "O texto é grande demais. Cadastre até 1.000 nomes por vez.",
+      failed: "Não foi possível cadastrar os nomes. Tente novamente.",
+    },
+    added: (added: number) => {
+      if (added === 0) return "Nenhum nome novo.";
+      if (added === 1) return "1 nome cadastrado.";
+      return `${count(added)} nomes cadastrados.`;
+    },
+    repeated: (names: string[]) => {
+      const said =
+        names.length === 1 ? "já estava na lista" : "já estavam na lista";
+      const rest = names.length - SHOWN;
+      const more = rest > 0 ? ` e mais ${count(rest)}` : "";
+      const shown = names.slice(0, SHOWN).join(", ");
+      return `${count(names.length)} ${said}: ${shown}${more}.`;
+    },
+    invalid: (lines: number) => {
+      const said =
+        lines === 1
+          ? "linha não foi cadastrada e continua"
+          : "linhas não foram cadastradas e continuam";
+      return `${count(lines)} ${said} no campo. Um nome precisa ter uma letra ou número e no máximo 80 caracteres.`;
+    },
+    listHeading: (total: number) =>
+      total === 1 ? "1 nome cadastrado" : `${count(total)} nomes cadastrados`,
+    reload: "Para ver nomes que os outros cadastraram, recarregue a página.",
+    none: "Ainda não há nomes cadastrados.",
   },
 } as const;

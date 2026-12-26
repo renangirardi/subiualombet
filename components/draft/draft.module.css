@@ -1,7 +1,8 @@
 /*
  * The draft on `/` (the order, its start and its undo), on its own page (the
  * board and "no draft") and on the captains' page. Shared rules such as `.part`
- * and `.order` change more than one of them.
+ * and `.order` change more than one of them. `/names` takes its button and its
+ * way back from here, and `/` its way to `/names`.
  */
 .draft,
 .part {

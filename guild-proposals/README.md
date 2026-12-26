@@ -77,3 +77,7 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — subiualombet, 2026-12-26
 - [One pending state for queued actions](2026-12-26-one-pending-state-for-queued-actions.md)
   — UX/Frontend — subiualombet, 2026-12-26
+- [End every held asynchronous action](2026-12-26-end-every-held-async-action.md)
+  — Testing/QA — subiualombet, 2026-12-26
+- [Flush effects before asserting on them](2026-12-26-flush-effects-before-asserting.md)
+  — Testing/QA — subiualombet, 2026-12-26

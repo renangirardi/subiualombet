@@ -11,16 +11,18 @@
 | `lib/logging/` | JSON log lines | — |
 | `lib/config/` | Validated environment variables | — |
 | `lib/draft/` | Draft and death rules as pure functions, names included, and their types | — |
+| `lib/names/` | The registered names: lines read, rows saved, order shown | `lib/draft/` |
 | `lib/contracts/` | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | — |
 | `lib/friends/` | Friends' initials, from their names | — |
-| `lib/db/` | Database queries | `prisma/`, `lib/config/` |
+| `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/names/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` | Live season and `/` state by polling | `lib/contracts/`, `lib/draft/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
 | `components/draft/` | Draft, captain and death UI | `components/{art,lists}/`, `hooks/`, see ¹ |
 | `components/lists/` | Four lists, captains and deaths marked | `components/art/`, see ¹ |
+| `components/names/` | Name register UI, way in included | `components/{art,draft}/`, see ⁴ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/`, `app/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
 | `testing/` | Test helpers and fakes | `app/`, see ³ |
@@ -33,6 +35,8 @@
 Node, so both must stay free of imports. It also starts the built app.
 
 ³ Also `components/draft/`, `hooks/`, `lib/{auth,db,draft,messages}/` and `prisma/`.
+
+⁴ Also `lib/messages/`, `lib/names/` and `styles/`; never the server-only folders of ¹.
 
 ## Features
 The files to open first.
@@ -63,9 +67,13 @@ The files to open first.
   `components/draft/DeathLists.tsx`, `components/draft/useDeaths.ts`,
   `components/draft/useDeathRecord.ts`, `components/draft/RecordDeathDialog.tsx`,
   `components/draft/ConfirmDeathUndo.tsx`
+- `name-register` — `components/names/NameRegister.tsx`, `components/names/useAddNames.ts`,
+  `lib/names/readNameLines.ts`, `lib/names/nameSaving.ts`, `lib/db/names.ts`,
+  `components/names/NamesLink.tsx` (the way in from `/`)
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
-  `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`,
-  `components/draft/useFocusRequest.ts`, `app/requestValues.ts` (checks of a request's fields)
+  `components/draft/PlayerIdentity.tsx`, `components/draft/BackLink.tsx`,
+  `components/draft/draft.module.css`, `components/draft/useFocusRequest.ts`,
+  `app/requestValues.ts` (checks of a request's fields)
 
 ## Entry points
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
@@ -84,6 +92,8 @@ The files to open first.
 - `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
 - `app/deathActions.ts` — server actions that record a death and undo the record
   (`app/changeDeath.ts`)
+- `app/names/page.tsx` — the registered names and the field that adds them (`app/readNames.ts`)
+- `app/nameActions.ts` — server action that registers names
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds
 - `app/api/home/route.ts` — the draft as `/` shows it, asked every 2 seconds
 - `app/api/auth/callback/google/route.ts` — Google's redirect back; the only auth URL served
