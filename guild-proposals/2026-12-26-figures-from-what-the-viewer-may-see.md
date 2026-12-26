@@ -9,7 +9,9 @@ see, compute it, for each viewer, from the data already reduced to what that vie
 from the full data. A note saying that something is left out must not depend on the hidden value.
 The Brief states what such a viewer sees instead, and a test compares all that the server sends for
 two different hidden values.
-**Evidence**: subiualombet, `/quest-forge scoreboard`, 2026-12-26
+**Evidence**: subiualombet, `/quest-forge scoreboard`, 2026-12-26. Again in `scoreboard-image`, same
+day: a picture sent to a group is seen by people other than its maker, so what leaves the app is
+bound by what every possible recipient may see, not by what the maker may see.
 **Generalization test**: Any app with roles or private records meets it: a team total that reveals
 one salary, a result count that reveals a private document, an average that reveals one vote.
 **Status**: open

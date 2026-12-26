@@ -79,5 +79,5 @@ One request split in three, in this order; the developer approved the split on 2
 - **season-history** (`planned`): Past years stay available, with their lists and results.
 - **notifications** (`planned`): Friends are told when something happens in the game, such as a
   confirmed death.
-- **scoreboard-image** (`planned`): The scoreboard can be turned into an image to share on
+- **scoreboard-image** (`in-progress`): The scoreboard can be turned into an image to share on
   WhatsApp.
