@@ -10,9 +10,19 @@ Baseline: WCAG AA, as defined in `guilds/ux-frontend.md`, "Accessibility baselin
 | 2026-12-26 | `/`, signed out | 100 | Lighthouse on production |
 | 2026-12-26 | `/`, signed out and signed in | 100 | Local Lighthouse, `next start`, made-up data |
 | 2026-12-26 | `/seasons/2027/draft`, `/seasons/2027` | 100 | Local Lighthouse, `next start`, made-up data |
+| 2026-12-26 | `/`, signed out | 100 | Lighthouse on production, after promoting `1bf5a1c` |
+| 2026-12-26 | `/` (signed out and in), `/names` | 100 | Local Lighthouse, `next start` of `1bf5a1c`, made-up data |
+| 2026-12-26 | `/seasons/2027/draft` (mid-draft, finished), `/seasons/2027` | 100 | As above |
+| 2026-12-26 | `/seasons/2026`, with listed and unlisted deaths and the scoreboard | 100 | As above |
 
 On 2026-12-26, axe (WCAG 2.x A and AA) on the signed-in pages of the local build, with no draft,
 mid-draft and with the draft finished, found 0 violations. It could not decide color contrast.
+
+On the local build of `1bf5a1c`, axe on the pages of the last three rows and their dialogs found 0
+violations. It could not decide color contrast.
+
+Not checked at that ship: signed-in pages on production, a real phone, Safari, Firefox and a screen
+reader.
 
 Not audited yet: signed-in pages on production. On pull requests, the `Accessibility` workflow is
 meant to audit `/` of the Vercel Preview and keep the report as an artifact.
@@ -24,6 +34,8 @@ fails on a score below 90 and that the pull request is not green before it ends.
 
 2026-12-26: still pending. The workflow has never run (0 runs over 17 pull requests). The likely
 cause, not confirmed, is that Vercel creates no GitHub deployments for this repository.
+
+2026-12-26, second ship (`1bf5a1c`): still pending. The workflow has still never run.
 
 ## Manual keyboard and screen-reader checks
 
