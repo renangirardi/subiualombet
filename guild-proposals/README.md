@@ -75,3 +75,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — AI/Agents, Architecture — subiualombet, 2026-12-26
 - [Native controls follow the theme](2026-12-26-native-controls-follow-the-theme.md)
   — UX/Frontend — subiualombet, 2026-12-26
+- [One pending state for queued actions](2026-12-26-one-pending-state-for-queued-actions.md)
+  — UX/Frontend — subiualombet, 2026-12-26

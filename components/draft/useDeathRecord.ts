@@ -1,24 +1,11 @@
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import type { Death, DeathResult } from "@/lib/draft/death";
 import type { DraftId } from "@/lib/draft/draftState";
 import { focusDeathOutcome, sendDeath, type DeathNotice } from "./deathCalls";
 import { DEATH_RECORD_ID, DEATH_SAVE_ID } from "./titleIds";
+import { useFocusRequest } from "./useFocusRequest";
 
 type Action = (formData: FormData) => Promise<DeathResult>;
-/** Run once the render that asked for it is on the page. */
-type Focus = { move: () => void; onlyIfLost: boolean };
-
-function useFocusRequest() {
-  const [request, setRequest] = useState<Focus | null>(null);
-  useEffect(() => {
-    if (!request) return;
-    if (request.onlyIfLost && document.activeElement !== document.body) return;
-    request.move();
-  }, [request]);
-  return (move: () => void, onlyIfLost = false) =>
-    setRequest({ move, onlyIfLost });
-}
-
 const focusId = (id: string) => () => document.getElementById(id)?.focus();
 
 /**
@@ -51,11 +38,11 @@ export function useDeathRecord(
     const late = !isOpen.current;
     if (notice.problem === "failed" && !late) {
       setFailed(true);
-      return focus(focusId(DEATH_SAVE_ID));
+      return focus({ move: focusId(DEATH_SAVE_ID) });
     }
     hide();
     onAnswer(notice);
-    focus(() => focusDeathOutcome(notice), late);
+    focus({ move: () => focusDeathOutcome(notice), onlyIfLost: late });
   }
 
   function save(target: DraftId & Death) {
@@ -73,7 +60,7 @@ export function useDeathRecord(
     // The dialog's own `close` event may follow an answer that closed it.
     if (!isOpen.current) return;
     hide();
-    focus(focusId(DEATH_RECORD_ID));
+    focus({ move: focusId(DEATH_RECORD_ID) });
   }
 
   return { open, failed, pending, show, save, back };

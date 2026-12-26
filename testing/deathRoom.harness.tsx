@@ -60,7 +60,7 @@ export function dead(...numbers: number[]): Death[] {
 
 export function drawLists(
   view: CaptainView = withDeaths(),
-  { open: datesAreOpen = true } = {},
+  { open: datesAreOpen = true, choose = vi.fn() } = {},
 ) {
   const actions = {
     record: recordCall,
@@ -68,7 +68,7 @@ export function drawLists(
     open: datesAreOpen,
   };
   const tree = (shown: CaptainView) => (
-    <CaptainRoom view={shown} action={vi.fn()} deaths={actions} />
+    <CaptainRoom view={shown} action={choose} deaths={actions} />
   );
   const drawn = render(tree(view));
   return {
@@ -78,6 +78,15 @@ export function drawLists(
 }
 
 export { PICKS };
+
+export const TEXTS = {
+  alreadyRecorded:
+    "Esta morte já estava registrada com outra data. Confira na lista.",
+  changed: "Este registro já tinha mudado. Confira a data antes de desfazer.",
+  undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
+  recordFailed: "Não foi possível registrar a morte. Tente novamente.",
+  undoFailed: "Não foi possível desfazer o registro. Tente novamente.",
+};
 
 export const button = (name: string) => screen.getByRole("button", { name });
 export const queryButton = (name: string) =>

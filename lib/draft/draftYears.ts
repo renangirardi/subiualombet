@@ -1,6 +1,6 @@
 import { isSeasonYear } from "./draftRules";
 
-const GAME_TIME_ZONE = "America/Sao_Paulo";
+export const GAME_TIME_ZONE = "America/Sao_Paulo";
 const DECEMBER = 12;
 
 const calendar = new Intl.DateTimeFormat("en-US", {

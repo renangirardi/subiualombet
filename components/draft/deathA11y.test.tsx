@@ -20,21 +20,13 @@ import {
   undoButton,
   withDeaths,
   setUpDeathRoom,
+  TEXTS,
 } from "@/testing/deathRoom.harness";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 
 setUpFakeDialog();
 setUpDeathRoom();
-
-const TEXTS = {
-  alreadyRecorded:
-    "Esta morte já estava registrada com outra data. Confira na lista.",
-  changed: "Este registro já tinha mudado. Confira a data antes de desfazer.",
-  undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
-  recordFailed: "Não foi possível registrar a morte. Tente novamente.",
-  undoFailed: "Não foi possível desfazer o registro. Tente novamente.",
-};
 
 describe("death-record criterion 6: automated accessibility", () => {
   const marked = () => withDeaths({ deaths: dead(1, 8), captains: [8] });

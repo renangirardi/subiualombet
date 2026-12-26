@@ -4,33 +4,19 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
 import type { CaptainResult } from "@/lib/draft/captain";
-import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
-import { TURN_COUNT } from "@/lib/draft/turnPosition";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
 import { chooseCaptain, type AskedCaptain } from "./chooseCaptain";
+import { toTurn, turnEntries, turnShape } from "./requestValues";
 
-// Exactly one value of each. The checks of the year and of the moment are those
-// of draftActions.ts, private to it.
-const captainValues = z.object({
-  year: z.tuple([z.string().regex(/^\d{4}$/)]),
-  startedAt: z.tuple([z.iso.datetime({ precision: 3 })]),
-  number: z.tuple([z.string().regex(/^\d{1,2}$/)]),
-});
+// Exactly one value of each.
+const captainValues = z.object(turnShape);
 
 /** The choice a form asks for, or null when it is malformed. */
 function readCaptain(formData: unknown): AskedCaptain | null {
   if (!(formData instanceof FormData)) return null;
-  const parsed = captainValues.safeParse({
-    year: formData.getAll("year"),
-    startedAt: formData.getAll("startedAt"),
-    number: formData.getAll("number"),
-  });
-  if (!parsed.success) return null;
-  const year = parseSeasonYear(parsed.data.year[0]);
-  const number = Number(parsed.data.number[0]);
-  if (year === null || number < 1 || number > TURN_COUNT) return null;
-  return { year, startedAt: parsed.data.startedAt[0], number };
+  const parsed = captainValues.safeParse(turnEntries(formData));
+  return parsed.success ? toTurn(parsed.data) : null;
 }
 
 /**

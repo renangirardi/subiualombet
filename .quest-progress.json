@@ -518,17 +518,25 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "approved"
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "1. components/draft/CaptainRoom.tsx, useDeaths.ts, useCaptainChoice.ts: a captain choice with no answer silently holds back a death record (dialog stays open, no message), and probably the reverse. Share one 'on its way' state; Escolher, Registrar morte and Desfazer are unavailable while it is true. A test for each order.",
+        "2. components/draft/useDeathRecord.ts:45 (old failure cleared on reopening) and :83 (a late close does not move focus): no test fails without them.",
+        "3. app/deathPrivacy.db.test.ts: the 'logs alike' test compares only field names, not values.",
+        "4. Duplicated code: GAME_TIME_ZONE (lib/draft/death.ts, draftYears.ts), the request checks of year, startedAt and number (app/deathActions.ts, captainActions.ts, draftActions.ts), useFocusRequest (useDeathRecord.ts, useCorrection.ts). The dialogs' shell is left for a later refactor, by the developer's choice.",
+        "5. TEXTS repeated, partly unused, in deathA11y, deathAnswers and deathPending tests: move to testing/deathRoom.harness.tsx.",
+        "6. guild-proposals/2026-12-26-native-controls-follow-the-theme.md: ask for color-scheme once at the root, not on each control."
+      ]
     }
   ],
   "deploys": [

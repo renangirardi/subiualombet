@@ -9,18 +9,14 @@ import {
   type DeathRequest,
   type DeathResult,
 } from "@/lib/draft/death";
-import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
-import { TURN_COUNT } from "@/lib/draft/turnPosition";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
 import { changeDeath } from "./changeDeath";
+import { toTurn, turnEntries, turnShape } from "./requestValues";
 
-// Exactly one value of each. The checks of the year and of the moment are those
-// of draftActions.ts, private to it.
+// Exactly one value of each.
 const deathValues = z.object({
-  year: z.tuple([z.string().regex(/^\d{4}$/)]),
-  startedAt: z.tuple([z.iso.datetime({ precision: 3 })]),
-  number: z.tuple([z.string().regex(/^\d{1,2}$/)]),
+  ...turnShape,
   date: z.tuple([z.string().refine(isDay)]),
 });
 
@@ -28,17 +24,12 @@ const deathValues = z.object({
 function readDeath(formData: unknown): DeathRequest | null {
   if (!(formData instanceof FormData)) return null;
   const parsed = deathValues.safeParse({
-    year: formData.getAll("year"),
-    startedAt: formData.getAll("startedAt"),
-    number: formData.getAll("number"),
+    ...turnEntries(formData),
     date: formData.getAll("date"),
   });
   if (!parsed.success) return null;
-  const year = parseSeasonYear(parsed.data.year[0]);
-  const number = Number(parsed.data.number[0]);
-  if (year === null || number < 1 || number > TURN_COUNT) return null;
-  const [startedAt] = parsed.data.startedAt;
-  return { year, startedAt, number, date: parsed.data.date[0] };
+  const turn = toTurn(parsed.data);
+  return turn && { ...turn, date: parsed.data.date[0] };
 }
 
 async function act(

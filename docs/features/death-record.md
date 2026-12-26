@@ -251,6 +251,9 @@ The closest that must hold unedited, and what each asks of the code:
 - **The dialog closed with the request on its way** (after 10 seconds): "Registrar morte" and every
   "Desfazer" do nothing until the answer. A message to record then goes below "Registrar morte", and
   focus moves only if it was lost.
+- **A captain's choice still on its way**, and the reverse: the browser sends one request at a time.
+  While any of the three is on its way, "Escolher", "Registrar morte" and every "Desfazer" do
+  nothing, and look so. Added on 2026-12-26, after the first review, with the developer's approval.
 - **The name is corrected while the dialog is open**: the record goes to that pick, and the page
   then shows the new name.
 - **An older page** may offer someone already recorded (`null` or `already_recorded`), or show a

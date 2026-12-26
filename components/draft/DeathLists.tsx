@@ -50,7 +50,7 @@ function Dialogs({ view, groups, deaths }: DialogsProps) {
         <RecordDeathDialog
           year={year}
           groups={groups}
-          pending={record.pending}
+          pending={deaths.pending}
           failed={record.failed}
           onSave={(death) => record.save({ ...death, year, startedAt })}
           onBack={record.back}
@@ -60,7 +60,7 @@ function Dialogs({ view, groups, deaths }: DialogsProps) {
         <ConfirmDeathUndo
           name={confirming.name}
           date={confirming.date}
-          pending={undo.pending}
+          pending={deaths.pending}
           onConfirm={() => undo.confirm(confirming)}
           onBack={undo.back}
         />

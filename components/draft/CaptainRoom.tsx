@@ -81,7 +81,8 @@ export function CaptainRoom({ view, action, deaths: actions }: Props) {
   const startedAt = "startedAt" in view ? view.startedAt : null;
   const { confirming, pending, problem, choose, confirm, back } =
     useCaptainChoice(action, startedAt);
-  const deaths = useDeaths(actions);
+  // One state for the choice, the record and the undo.
+  const deaths = useDeaths(actions, pending);
   // An undone draft is told of only once the year has a newer one.
   const replaced =
     deaths.notice?.problem === "undone" &&
@@ -105,10 +106,11 @@ export function CaptainRoom({ view, action, deaths: actions }: Props) {
             <OwnCaptainSection
               own={view.own}
               message={!atTop && message}
-              pending={pending}
-              onChoose={(name) =>
-                choose({ ...name, year: view.year, startedAt: view.startedAt })
-              }
+              pending={deaths.pending}
+              onChoose={(name) => {
+                if (deaths.pending) return;
+                choose({ ...name, year: view.year, startedAt: view.startedAt });
+              }}
             />
           )}
         </Over>
@@ -119,7 +121,7 @@ export function CaptainRoom({ view, action, deaths: actions }: Props) {
       {confirming !== null && (
         <ConfirmCaptain
           name={confirming.name}
-          pending={pending}
+          pending={deaths.pending}
           onConfirm={() => confirm(confirming)}
           onBack={back}
         />

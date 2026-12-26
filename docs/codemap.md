@@ -64,7 +64,8 @@ The files to open first.
   `components/draft/useDeathRecord.ts`, `components/draft/RecordDeathDialog.tsx`,
   `components/draft/ConfirmDeathUndo.tsx`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
-  `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
+  `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`,
+  `components/draft/useFocusRequest.ts`, `app/requestValues.ts` (checks of a request's fields)
 
 ## Entry points
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables

@@ -2,9 +2,8 @@
 // record or to undo one. The browser and the server share these, so each is
 // given the moment. Dates are written "2027-07-28" and compared as text: a
 // `Date` made from one is UTC, a day earlier in the game's time zone.
+import { GAME_TIME_ZONE } from "./draftYears";
 import { TURN_COUNT, turnPosition } from "./turnPosition";
-
-const GAME_TIME_ZONE = "America/Sao_Paulo";
 
 const calendar = new Intl.DateTimeFormat("en-US", {
   timeZone: GAME_TIME_ZONE,

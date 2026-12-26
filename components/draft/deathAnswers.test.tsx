@@ -23,6 +23,7 @@ import {
   undoButton,
   withDeaths,
   setUpDeathRoom,
+  TEXTS,
 } from "@/testing/deathRoom.harness";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 
@@ -37,14 +38,6 @@ const itemOf = (name: string) =>
 /** What comes right before the only alert. */
 const beforeAlert = () =>
   document.querySelector('[role="alert"]')!.previousElementSibling!;
-const TEXTS = {
-  alreadyRecorded:
-    "Esta morte já estava registrada com outra data. Confira na lista.",
-  changed: "Este registro já tinha mudado. Confira a data antes de desfazer.",
-  undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
-  recordFailed: "Não foi possível registrar a morte. Tente novamente.",
-  undoFailed: "Não foi possível desfazer o registro. Tente novamente.",
-};
 
 describe("death-record criterion 6: message and focus by answer, to record", () => {
   it("closes on already_recorded, says so below the button and focuses it", async () => {

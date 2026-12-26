@@ -55,13 +55,14 @@ function useDeathUndo(
 
 /**
  * The recording and the undoing of deaths, and the message left by the last one.
- * While a call of either is on its way, nothing else is opened.
+ * `pending` also covers the captain's choice (`choosing`): the browser sends one
+ * request at a time, so while any is on its way nothing else is opened or sent.
  */
-export function useDeaths(actions: DeathActions | undefined) {
+export function useDeaths(actions: DeathActions | undefined, choosing = false) {
   const [notice, setNotice] = useState<DeathNotice | null>(null);
   const record = useDeathRecord(actions?.record ?? NO_ACTION, setNotice);
   const undo = useDeathUndo(actions?.remove ?? NO_ACTION, notice, setNotice);
-  const pending = record.pending || undo.pending;
+  const pending = choosing || record.pending || undo.pending;
 
   function openRecord() {
     if (pending) return;
