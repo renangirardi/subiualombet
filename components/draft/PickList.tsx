@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, type RefObject } from "react";
+import { useCallback, useEffect, useId } from "react";
 import { useVisibleViewport } from "@/hooks/useVisibleViewport";
 import type { ListedTurn } from "@/lib/draft/listClosing";
 import { messages } from "@/lib/messages/messages";
@@ -22,7 +22,7 @@ function useSearchModal() {
   const { dialog, safe } = useModal<HTMLInputElement>();
   // After the one that opens and focuses, so that typing replaces the text.
   useEffect(() => safe.current?.select(), [safe]);
-  useVisibleViewport(dialog as RefObject<HTMLElement | null>);
+  useVisibleViewport(dialog);
   return { dialog, safe };
 }
 
