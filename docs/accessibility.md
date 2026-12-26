@@ -477,6 +477,9 @@ to the database. Not repeated on the built app.
 | 360x360, as the list opens: the saved name and reminder fill the dialog, so names show only after scrolling it | Noted |
 | axe (WCAG 2 A and AA): the list just opened, with both marks, "Usar a grafia", register offered, too long, an unregistered saved name; the confirmation plain and with each message | No violations |
 | Picking from the list: empty search, no description, its own mark, the pick saved | Pass |
+| The saved name changes and the focused name or "Usar a grafia" goes: focus on the search, ring shown, no scroll (360x780, 360x360, 1280) | Pass, after the fix of 2026-12-26 |
+| The same in the pick list, when a correction takes the typed name and the focused button to register goes | Pass, after the same fix |
+| Focus stays where the focused control does: "Voltar", a name whose mark goes, and a click away from a name | Pass |
 
 Not checked: a screen reader; a real phone and its keyboard; the built app, Safari, Firefox, forced
 colors, 180 px wide and enlarged text; JavaScript off; the disconnected and paused notices and a

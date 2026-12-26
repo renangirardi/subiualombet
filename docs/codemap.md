@@ -85,6 +85,7 @@ The files to open first.
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/BackLink.tsx`,
   `components/draft/draft.module.css`, `components/draft/useFocusRequest.ts`,
+  `components/draft/useKeptFocus.ts`,
   `app/requestValues.ts` (checks of a request's fields)
 
 ## Entry points

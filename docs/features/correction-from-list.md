@@ -92,7 +92,9 @@ told in that turn too.
 | The session is lost | The browser goes to `/` | The same |
 
 - Nothing here moves focus while the dialog stays, nor scrolls the page. Nothing is announced in
-  either step, nor between them.
+  either step, nor between them. **Exception, decided by the developer on 2026-12-26:** when the
+  focused control of the list leaves it, as the name or button may when the saved name changes,
+  focus goes to the search field.
 - `not_registered` follows the rule of `live-draft-room` for `name_taken` when the saved name
   changed on the way: the message is `changed`. A lost answer is still taken as saved.
 - A death recorded meanwhile changes nothing: it belongs to the pick, and a name with a recorded
