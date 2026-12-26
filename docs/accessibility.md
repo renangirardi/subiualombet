@@ -412,6 +412,7 @@ two or more made-up friends, made-up names and a local database, on Node 24, at 
 | Names found: the button and its hint follow the last one, secondary look; none found: above, main look (360, 360x360, 1280) | Pass |
 | The button after the names, by keyboard: Tab reaches it, ring whole, focus kept while sending and after a failure, message by it | Pass |
 | axe (WCAG 2 A and AA) with the button after the names, the same with the failure, and above | No violations |
+| A registration held, list closed and reopened (360): unavailable, read-only, no second send; free at 10 s; the late answer opens nothing | Pass |
 | 360x360: a focused 80-character name is taller than the list, so its end is out of view | Noted |
 | By keyboard alone: open, search, Tab to a name, confirmation, "Voltar" and Escape, focus on the button | Pass |
 | Enter in the search chooses nothing; the kept text is selected on reopening; Escape twice closes | Pass |
