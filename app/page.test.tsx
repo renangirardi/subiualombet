@@ -91,7 +91,7 @@ describe("HomePage", () => {
     expect(heading.textContent).toBe(messages.signedIn.greeting("Ana"));
     expect(heading.parentElement?.children).toHaveLength(2);
     expect(screen.getByRole("main").textContent).toBe(
-      `A${messages.signedIn.greeting("Ana")}${DRAFT_TEXT}${messages.signedIn.signOut}`,
+      `A${messages.signedIn.greeting("Ana")}${DRAFT_TEXT}${messages.names.title}${messages.signedIn.signOut}`,
     );
     expect(screen.getByRole("button").textContent).toBe(
       messages.signedIn.signOut,
