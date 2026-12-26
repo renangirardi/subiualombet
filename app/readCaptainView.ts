@@ -1,5 +1,6 @@
 import { findCaptainSeason } from "@/lib/db/captains";
 import { findDeaths } from "@/lib/db/deaths";
+import { findUnlistedDeaths } from "@/lib/db/unlistedDeaths";
 import { overView, type CaptainView } from "@/lib/draft/captain";
 import { nextTurn } from "@/lib/draft/turnPosition";
 import { errorCode } from "@/lib/logging/errorCode";
@@ -34,7 +35,8 @@ export async function readCaptainView(
       number: captainPick?.number ?? null,
     }));
     const deaths = await findDeaths(year, season.createdAt);
-    return overView(board, captains, deaths);
+    const unlisted = await findUnlistedDeaths(year, season.createdAt);
+    return { ...overView(board, captains, deaths), unlisted };
   } catch (error) {
     logEvent("error", "draft_read_failed", errorCode(error));
     return "unavailable";

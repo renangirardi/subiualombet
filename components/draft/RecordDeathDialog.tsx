@@ -1,9 +1,8 @@
 "use client";
 
-import { useId, useState, type FormEvent, type RefObject } from "react";
+import { useState, type FormEvent, type RefObject } from "react";
 import { Icon } from "@/components/art/Icon";
 import {
-  dateLimits,
   dateProblem,
   todayOfGame,
   type DateProblem,
@@ -11,13 +10,12 @@ import {
 } from "@/lib/draft/death";
 import { messages } from "@/lib/messages/messages";
 import { ConfirmButtons } from "./ConfirmButtons";
-import { useStalled } from "./ConfirmDialog";
 import form from "./correction.module.css";
-import own from "./death.module.css";
+import { DeathDateField } from "./DeathDateField";
+import { DeathDialog, useDeathDialog } from "./DeathDialog";
 import styles from "./draft.module.css";
 import field from "./pick.module.css";
 import { DEATH_SAVE_ID } from "./titleIds";
-import { useModal } from "./useModal";
 
 const NAME_ID = "death-name";
 const DATE_ID = "death-date";
@@ -56,8 +54,6 @@ type FieldsProps = Pick<Props, "year" | "groups"> & {
 
 /** The person and the date, as the friend leaves them. */
 function Fields({ year, groups, problem, first }: FieldsProps) {
-  // Once, as the dialog opens.
-  const [today] = useState(() => todayOfGame(new Date()));
   const wrong = (isName: boolean) =>
     problem !== null && (problem === "no_name") === isName
       ? { "aria-invalid": true, "aria-describedby": MESSAGE_ID }
@@ -85,16 +81,7 @@ function Fields({ year, groups, problem, first }: FieldsProps) {
           </optgroup>
         ))}
       </select>
-      <label htmlFor={DATE_ID}>{text.dateLabel}</label>
-      <input
-        id={DATE_ID}
-        name="date"
-        type="date"
-        className={`${field.input} ${own.date}`}
-        defaultValue={today.startsWith(`${year}-`) ? today : ""}
-        {...dateLimits(year, today)}
-        {...wrong(false)}
-      />
+      <DeathDateField id={DATE_ID} year={year} {...wrong(false)} />
     </>
   );
 }
@@ -166,35 +153,16 @@ function DeathForm(props: FormProps) {
 /** The dialog that records a death, in a native modal. */
 export function RecordDeathDialog(props: Props) {
   const { pending, onBack } = props;
-  const { dialog, safe } = useModal<HTMLSelectElement>();
-  const stalled = useStalled(pending);
-  const held = pending && !stalled;
-  const titleId = useId();
-  const detailId = useId();
-  const text = messages.death;
+  const { dialog, first, held } = useDeathDialog<HTMLSelectElement>(pending);
 
   return (
-    <dialog
-      ref={dialog}
-      className={styles.dialog}
-      aria-labelledby={titleId}
-      aria-describedby={detailId}
-      // Escape.
-      onCancel={(event) => {
-        event.preventDefault();
-        if (!held) onBack();
-      }}
-      // A browser may close it anyway; `open` tells that from a re-run effect.
-      onClose={() => {
-        if (!dialog.current?.open) onBack();
-      }}
+    <DeathDialog
+      dialog={dialog}
+      title={messages.death.title}
+      held={held}
+      onBack={onBack}
     >
-      <p id={titleId}>{text.title}</p>
-      <div id={detailId}>
-        <p>{text.check}</p>
-        <p>{text.forAll}</p>
-      </div>
-      <DeathForm {...props} held={held} first={safe} />
-    </dialog>
+      <DeathForm {...props} held={held} first={first} />
+    </DeathDialog>
   );
 }

@@ -6,6 +6,7 @@ import { messages } from "@/lib/messages/messages";
 import styles from "./death.module.css";
 import type { DeathNotice } from "./deathCalls";
 import buttons from "./draft.module.css";
+import { RecordSaid } from "./RecordSaid";
 import { DEATH_RECORD_ID } from "./titleIds";
 
 type Props = {
@@ -37,18 +38,7 @@ function Said({ notice, nameOf }: Pick<Props, "notice" | "nameOf">) {
   } else if (notice?.action === "record" && notice.problem === "failed") {
     problem = text.problems.recordFailed;
   }
-  return (
-    <>
-      <p role="status" className={styles.status}>
-        {done}
-      </p>
-      {problem && (
-        <p role="alert" className={buttons.message}>
-          {problem}
-        </p>
-      )}
-    </>
-  );
+  return <RecordSaid done={done} problem={problem} />;
 }
 
 /** "Registrar morte", or why there is none yet, above the lists. */

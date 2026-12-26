@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-26 by Artificer (name-removal).
+> of truth. Updated 2026-12-26 by Artificer (unlisted-death).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -73,6 +73,10 @@ The files to open first.
   `components/draft/DeathLists.tsx`, `components/draft/useDeaths.ts`,
   `components/draft/useDeathRecord.ts`, `components/draft/RecordDeathDialog.tsx`,
   `components/draft/ConfirmDeathUndo.tsx`
+- `unlisted-death` — `lib/draft/unlistedDeath.ts`, `lib/db/unlistedDeaths.ts`,
+  `app/changeUnlistedDeath.ts`, `components/draft/UnlistedDeaths.tsx`,
+  `components/draft/useUnlistedDeaths.ts`, `components/draft/RecordUnlistedDialog.tsx`,
+  `lib/messages/unlistedMessages.ts`
 - `scoreboard` — `lib/draft/scoreboard.ts`, `components/lists/Scoreboard.tsx`,
   `components/lists/scoreboard.module.css`
 - `name-register` — `components/names/NameRegister.tsx`, `components/names/useAddNames.ts`,
@@ -92,6 +96,10 @@ The files to open first.
   `components/draft/draft.module.css`, `components/draft/useFocusRequest.ts`,
   `components/draft/useKeptFocus.ts`,
   `app/requestValues.ts` (checks of a request's fields)
+- (shared by both kinds of death) — `components/draft/DeathDialog.tsx`,
+  `components/draft/DeathDateField.tsx`, `components/draft/useRecordDialog.ts`,
+  `components/draft/useConfirmedUndo.ts`, `components/draft/UndoButton.tsx`,
+  `components/draft/RecordSaid.tsx`, `components/draft/OverSeason.tsx` (both on the page)
 
 ## Entry points
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
@@ -110,6 +118,8 @@ The files to open first.
 - `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
 - `app/deathActions.ts` — server actions that record a death and undo the record
   (`app/changeDeath.ts`)
+- `app/unlistedDeathActions.ts` — server actions that record the death of someone in no list and
+  undo the record (`app/changeUnlistedDeath.ts`)
 - `app/names/page.tsx` — the registered names, the field that adds them and the search that removes
   (`app/readNames.ts`)
 - `app/nameActions.ts` — server actions that register names and remove one

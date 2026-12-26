@@ -1,10 +1,9 @@
 "use client";
 
-import { Icon } from "@/components/art/Icon";
 import { messages } from "@/lib/messages/messages";
 import type { DeathNotice } from "./deathCalls";
-import buttons from "./draft.module.css";
 import { deathUndoId } from "./titleIds";
+import { UndoButton } from "./UndoButton";
 
 type Props = {
   number: number;
@@ -25,26 +24,13 @@ function problemOf(notice: DeathNotice | null, number: number) {
 /** "Desfazer" beside a death's mark, and its message right below. */
 export function DeathUndo(props: Props) {
   const { number, name, pending, notice, onUndo } = props;
-  const text = messages.death;
-  const problem = problemOf(notice, number);
   return (
-    <>
-      <button
-        id={deathUndoId(number)}
-        type="button"
-        className={buttons.secondary}
-        aria-label={text.undoName(name)}
-        aria-disabled={pending}
-        onClick={onUndo}
-      >
-        <Icon name="undo" />
-        {text.undo}
-      </button>
-      {problem && (
-        <p role="alert" className={buttons.message}>
-          {problem}
-        </p>
-      )}
-    </>
+    <UndoButton
+      id={deathUndoId(number)}
+      name={name}
+      pending={pending}
+      problem={problemOf(notice, number)}
+      onUndo={onUndo}
+    />
   );
 }

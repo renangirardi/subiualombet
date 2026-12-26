@@ -10,6 +10,10 @@ import { recordDeathAction, removeDeathAction } from "../../deathActions";
 import { readCaptainView } from "../../readCaptainView";
 import { readFriend } from "../../readFriend";
 import { unavailableView } from "../../unavailableView";
+import {
+  recordUnlistedDeathAction,
+  removeUnlistedDeathAction,
+} from "../../unlistedDeathActions";
 
 export const metadata: Metadata = { title: messages.captain.tabTitle };
 
@@ -33,6 +37,10 @@ export default async function SeasonPage({ params }: Props) {
     remove: removeDeathAction,
     open: year !== null && datesOpen(year, today),
   };
+  const unlisted = {
+    record: recordUnlistedDeathAction,
+    remove: removeUnlistedDeathAction,
+  };
   // A year is over once the dates of the next one are open.
   const yearOver = year !== null && datesOpen(year + 1, today);
   return (
@@ -42,6 +50,7 @@ export default async function SeasonPage({ params }: Props) {
         view={view}
         action={captainAction}
         deaths={deaths}
+        unlisted={unlisted}
         yearOver={yearOver}
       />
     </NightView>

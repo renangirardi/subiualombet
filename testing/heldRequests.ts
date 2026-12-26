@@ -37,6 +37,7 @@ export async function releaseHolds() {
   await sql("DROP TRIGGER IF EXISTS held ON seasons");
   await sql("DROP TRIGGER IF EXISTS held ON season_players");
   await sql("DROP TRIGGER IF EXISTS held ON deaths");
+  await sql("DROP TRIGGER IF EXISTS held ON unlisted_deaths");
   await sql("DROP TRIGGER IF EXISTS held ON famous_names");
   await sql("DROP FUNCTION IF EXISTS held()");
 }

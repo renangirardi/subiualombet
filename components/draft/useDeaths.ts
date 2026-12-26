@@ -1,9 +1,9 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import type { Death, DeathResult } from "@/lib/draft/death";
 import type { DraftId } from "@/lib/draft/draftState";
 import { focusDeathOutcome, sendDeath, type DeathNotice } from "./deathCalls";
 import { deathUndoId } from "./titleIds";
-import { useConfirmedAction } from "./useConfirmedAction";
+import { useConfirmedUndo } from "./useConfirmedUndo";
 import { useDeathRecord } from "./useDeathRecord";
 
 type Action = (formData: FormData) => Promise<DeathResult>;
@@ -21,36 +21,25 @@ export type UndoTarget = DraftId & Death & { name: string };
 // For a page without these actions, which draws no control to call them.
 const NO_ACTION: Action = async () => ({ problem: "failed" });
 
+const focusAsked = ({ number }: UndoTarget) =>
+  document.getElementById(deathUndoId(number))?.focus();
+
 /** The undo of a death, confirmed first. */
 function useDeathUndo(
   action: Action,
   notice: DeathNotice | null,
   onAnswer: (notice: DeathNotice) => void,
 ) {
-  const [asked, setAsked] = useState<number | null>(null);
-
-  const focusOutcome = useCallback(() => {
-    if (notice?.action === "undo") focusDeathOutcome(notice);
-    else document.getElementById(deathUndoId(asked!))?.focus();
-  }, [notice, asked]);
-
-  const call = useConfirmedAction<UndoTarget, DeathResult>({
+  return useConfirmedUndo<UndoTarget, DeathResult["problem"], DeathNotice>({
     send: (target) => sendDeath(target, action),
-    // The message is forgotten by who asks.
-    onAsk: () => {},
-    onAnswer: ({ problem }, { year, startedAt, number, date }) => {
+    answered: notice?.action === "undo" ? notice : null,
+    onAnswer: ({ year, startedAt, number, date }, problem) => {
       const sent = { year, startedAt, number, date };
       onAnswer({ ...sent, action: "undo", problem });
     },
-    focusOutcome,
+    focusAnswered: focusDeathOutcome,
+    focusAsked,
   });
-
-  function ask(target: UndoTarget) {
-    setAsked(target.number);
-    call.ask(target);
-  }
-
-  return { ...call, ask };
 }
 
 /**

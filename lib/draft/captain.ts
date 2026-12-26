@@ -4,6 +4,7 @@
 import type { Death } from "./death";
 import type { BoardView, OrderPlayer } from "./draftState";
 import { TURN_COUNT, turnPosition } from "./turnPosition";
+import type { UnlistedDeath } from "./unlistedDeath";
 
 /** A player's place and the turn of their captain, if chosen. */
 export type StoredCaptain = { position: number; number: number | null };
@@ -34,6 +35,11 @@ export type OverView = {
   waiting: boolean;
   /** The recorded deaths. Their turns are no secret: the draft page has them. */
   deaths: readonly Death[];
+  /**
+   * The deaths of people in no list, latest first. Without them, the page has no
+   * section for them.
+   */
+  unlisted?: readonly UnlistedDeath[];
 };
 
 /** A year's lists and captains page as one friend sees it. */

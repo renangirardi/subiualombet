@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T14:57:17Z",
+  "updatedAt": "2026-12-26T19:20:07Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -680,6 +680,36 @@
         }
       },
       "note": "On 2026-12-26 the developer approved fixing the two problems Sentinel found (focus lost when a registration's page drops the focused Remover; a schema comment that CI refuses without a migration) and going on, up to the pull request, if the suite and the review are clean. The comment of FamousName is updated by unlisted-death. First review, 2026-12-26: two documentation-only findings (a line over the limit, a missing accessibility row), both fixed; code and tests sound. The developer approved the pull request without a second review pass. Owed to Loremaster: docs/architecture.md, as the Brief says. Not checked: a real phone, 1,000 names on a phone, Safari, Firefox, a screen reader."
+    },
+    {
+      "slug": "unlisted-death",
+      "brief": "docs/features/unlisted-death.md",
+      "status": "done",
+      "forgedAt": "2026-12-26T17:52:02Z",
+      "baseline": {
+        "recordedAt": "2026-12-26T17:50:02Z",
+        "passing": 3134,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "First review, 2026-12-26: nothing blocking, one minor finding (no test covered a record that comes back spelled differently), fixed without another review pass, by the developer's choice. The interface text is in lib/messages/unlistedMessages.ts, not a group of messages.ts as the Brief's table of shared files says: that file is at its 300-line limit. A message is cleared only by the buttons of its own section; the developer was told and asked for no change. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": [

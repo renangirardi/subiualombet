@@ -521,3 +521,26 @@ on a scratch page with the real components and stubbed actions, not in the app:
 Not checked: a screen reader, so that the count, the name of each "Remover" and the result are still
 to be heard; a real phone and its keyboard, so "no noticeable wait" with 1,000 names is open; the
 built app, Safari, Firefox, forced colors, 180 px wide and enlarged text.
+
+## Unlisted death, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/unlisted-death.md`, with made-up
+friends and names and a new local database, on Node 24, at 360x780 and 1280x800, server and browser
+on 26 December 2026. The draft, and the changes made under an open page, were written to the
+database. A request was held, or cut off, by the test browser. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Section empty, with three records and an 80-character name without spaces, the dialog and the confirmation: nothing overlaps or scrolls sideways | Pass, see below |
+| By keyboard: "Registrar outra pessoa", the dialog, Escape, "Voltar", "Desfazer" and its confirmation; a ring on each | Pass |
+| The form's own messages: focus on the field concerned, nothing sent | Pass |
+| `on_list`, `already_recorded`, `changed`, `failed` to record and to undo, a newer draft: message and focus | Pass |
+| A record, a listed death or a captain's choice on its way: the other buttons do nothing; after 10 seconds the dialog closes | Pass |
+| `<b>x</b>` as a name is text; JavaScript off: the names are in the page | Pass |
+| axe (WCAG 2 A and AA): section empty and filled, both dialogs, every message but that of a newer draft | No violations |
+
+The first capture showed, at 1280 px, the mark and "Desfazer" spread apart in a card shorter than
+its neighbours; fixed before the images were taken again.
+
+Not checked: a screen reader, a real phone and its keyboard, the built app, Safari, Firefox, forced
+colors, 180 px wide and enlarged text; the date field typed by hand (the check set its value).

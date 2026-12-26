@@ -322,7 +322,8 @@ such as one of an earlier year, is deleted from the `dev` database by hand, with
    );
    ```
 
-6. Delete that year's season. Its four players go with it:
+6. Delete that year's season. Its four players go with it, and so do the deaths recorded that
+   year of people in no list:
 
    ```sql
    DELETE FROM seasons
