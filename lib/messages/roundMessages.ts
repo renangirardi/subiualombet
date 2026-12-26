@@ -3,5 +3,5 @@
 
 export const roundMessages = {
   current: "Rodada atual",
-  ended: "Rodada encerrada",
+  finished: "Rodada encerrada",
 } as const;

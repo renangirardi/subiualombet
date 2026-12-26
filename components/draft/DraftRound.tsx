@@ -23,7 +23,7 @@ export function DraftRound(props: Props) {
   return (
     <div className={current ? `${styles.part} ${styles.current}` : styles.part}>
       {current && <p>{roundMessages.current}</p>}
-      {round.state === "finished" && <p>{roundMessages.ended}</p>}
+      {round.state === "finished" && <p>{roundMessages.finished}</p>}
       <div className={styles.roundTitle}>
         <h2 id={titleId} aria-current={current || undefined}>
           {messages.board.round(round.number)}
