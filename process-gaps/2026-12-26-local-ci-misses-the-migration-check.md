@@ -1,4 +1,4 @@
-## Entry: The local CI script misses the migration check
+## Entry: Local CI misses the migration check
 
 - **Logged by**: Sentinel, `/quest-forge name-removal`.
 - **What was observed**: CI runs `scripts/checkMigrations.mjs` on a pull request, but
