@@ -67,7 +67,8 @@ The files to open first.
   `lib/names/readNameLines.ts`, `lib/names/nameSaving.ts`, `lib/db/names.ts`,
   `components/names/NamesLink.tsx` (the way in from `/`)
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
-  `components/draft/PlayerIdentity.tsx`, `components/draft/draft.module.css`
+  `components/draft/PlayerIdentity.tsx`, `components/draft/BackLink.tsx`,
+  `components/draft/draft.module.css`
 
 ## Entry points
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables

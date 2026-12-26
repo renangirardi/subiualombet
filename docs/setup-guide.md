@@ -395,7 +395,8 @@ The app cannot fix or remove a name. Delete it by hand, in Neon:
    ```
 
 4. It must report **one** row deleted. None means the name differs from what you typed, by a
-   capital letter or an accent, for example. Reload `/names`.
+   capital letter or an accent, for example, or that the branch selected is not the one whose
+   page you read. Reload `/names`.
 
 Picks keep their own copy of a name, so this never changes a draft.
 
