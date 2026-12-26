@@ -167,7 +167,7 @@ The closest that hold unedited, and what they ask of the code:
 - **A lost session** goes to `/`, as today. **JavaScript off**: no updates, so no announcement.
 
 ## Open questions / assumptions
-**Herald's defaults, for the developer to confirm at this Brief's Checkpoint:**
+**Herald's defaults, all confirmed by the developer on 2026-12-26**, at this Brief's Checkpoint:
 1. **A modal dialog**: it covers the page and must be closed, up to 15 times per friend in a draft.
    Set aside: a box at the foot of the page that blocks nothing, takes no focus and may go unseen.
 2. **It waits for any other open dialog.** Set aside: opening on top of it.
