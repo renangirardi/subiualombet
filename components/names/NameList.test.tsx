@@ -9,6 +9,7 @@ describe("name-removal: the list and its search", () => {
     render(
       <NameList
         names={["Pelle", "Zico"]}
+        heading={createRef<HTMLHeadingElement>()}
         field={createRef<HTMLInputElement>()}
         list={createRef<HTMLUListElement>()}
         busy={false}

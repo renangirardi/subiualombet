@@ -4,7 +4,7 @@
 The draft of `docs/quest-brief.md` takes its names from a list the friends fill by hand, and a wrong
 name can only leave it through Neon's SQL editor. This feature lets a friend remove it on `/names`.
 It touches `app/`, `components/names/`, `components/art/`, `lib/db/`, `lib/messages/`, `testing/`,
-`docs/setup-guide.md` and one comment of `prisma/schema.prisma`. No migration, route or dependency.
+`docs/setup-guide.md`. No migration, route or dependency.
 
 ## Scope
 **On `/names`**, any signed-in friend can:
@@ -60,6 +60,9 @@ is what the friend saw. The answer holds only `problem`.
 - The confirmation is `ConfirmDialog`: focus starts on "Voltar". A removal is sent once, and the
   dialog holds for 10 seconds while it is on its way. After that it can be closed. A late answer
   then shows as above, and moves the focus only if it was lost.
+- **Decided by the developer on 2026-12-26:** when the page that a registration brings no longer has
+  the focused "Remover", because another friend removed that name, the focus goes to the search
+  field, or to the level 1 heading if no name is left.
 - **One request at a time.** While a removal or a registration is on its way, "Cadastrar" and every
   "Remover" do nothing, and look so.
 
@@ -241,7 +244,6 @@ its side is a guess. Neither should need the other, and either can merge first. 
 | --- | --- | --- |
 | `lib/messages/messages.ts` | The group `names`, and one hint in `pick.list` | Keeps both |
 | `components/art/Icon.tsx` | `remove`, if the other adds an icon too | Keeps both, in order |
-| `prisma/schema.prisma` | Only the comment of `FamousName` | Keeps both |
 | `docs/setup-guide.md` | "Delete one wrong name" | Keeps both |
 | `docs/codemap.md`, `docs/accessibility.md` | One entry or section | Keeps both |
 | `docs/feature-backlog.md`, `.quest-progress.json` | Its own entry | Keeps both |
@@ -258,7 +260,8 @@ For Artificer:
   `null` only.
 - The app declares no `color-scheme`, so the clear button that browsers draw in a `search` field may
   be dark on dark. Check it by hand, and set the scheme for this field only.
-- Update the comment of `FamousName`: the app still never changes a name, but can delete it.
+- The comment of `FamousName` in `prisma/schema.prisma` says the app never deletes a name. CI
+  refuses a change to that file without a migration, so `unlisted-death`, which has one, updates it.
 
 For Sentinel: `holdEach("AFTER", "DELETE ON famous_names")` holds a removal, and `releaseHolds`
 already clears that table. That a crossing registration waits and is then added is how Postgres

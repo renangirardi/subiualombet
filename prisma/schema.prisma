@@ -117,10 +117,9 @@ model Death {
   @@map("deaths")
 }
 
-/// The names the friends register to choose from. The app never changes one, but
-/// a friend can delete it, and no table refers to it. Who added a name is not
-/// stored. The range of the length of `name` is a check constraint, written by
-/// hand in its migration.
+/// The names the friends register to choose from. Never changed or deleted by the
+/// app, and no table refers to it. Who added a name is not stored. The range of
+/// the length of `name` is a check constraint, written by hand in its migration.
 model FamousName {
   id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   /// As cleaned by cleanPickName, in lib/draft/pickName.ts.

@@ -7,6 +7,7 @@ import {
   useState,
   type RefObject,
 } from "react";
+import { useKeptFocus } from "@/components/draft/useKeptFocus";
 import { messages } from "@/lib/messages/messages";
 import { indexNames, searchNames, searchWords } from "@/lib/names/searchNames";
 import { FoundNames } from "./FoundNames";
@@ -16,6 +17,7 @@ import type { Landings, Removal } from "./useRemoveName";
 
 type Props = {
   names: string[];
+  heading: Landings["heading"];
   field: Landings["field"];
   list: RefObject<HTMLUListElement | null>;
   busy: boolean;
@@ -46,7 +48,7 @@ function useSteady(onRemove: Props["onRemove"]): Props["onRemove"] {
 
 /** Every name, in the order given, with the search that leads to "Remover". */
 export function NameList(props: Props) {
-  const { names, field, list, busy, outcome, onSearch } = props;
+  const { names, heading, field, list, busy, outcome, onSearch } = props;
   const text = messages.names;
   const { search, setSearch, shown, searching } = useNameSearch(names);
   const remove = useSteady(props.onRemove);
@@ -56,9 +58,13 @@ export function NameList(props: Props) {
     failed !== null &&
     !(searching && shown.some(({ name }) => name === failed));
   const some = names.length > 0;
+  const section = useRef<HTMLElement>(null);
+  // Another friend may have removed the name whose "Remover" has the focus.
+  useKeptFocus(field, { box: section, fallback: heading });
 
   return (
     <section
+      ref={section}
       className={styles.registered}
       aria-labelledby={some ? "names-heading" : undefined}
     >

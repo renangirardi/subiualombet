@@ -221,8 +221,9 @@ describe("name-removal criterion 5: 10 seconds and a late answer", () => {
 
   it("puts the lost focus on the search when the late `failed` has no name to go to", async () => {
     const page = await leftBehind();
+    // As a click on an empty part of the page does.
+    await act(async () => remover("Pelle").blur());
     search("zico");
-    // Its "Remover" went with the search, and the focus with it.
     expect(document.activeElement).toBe(document.body);
     await page.failed();
     await wait(0);
@@ -268,9 +269,9 @@ describe("name-removal criterion 5: one request at a time", () => {
     expect(unavailable("Remover Pelé")).toBe("false");
   });
 
-  // Not a row of the table: another friend removed the focused name, and the
-  // focus is still to be visible (criterion 6).
-  it("keeps the focus on the page when the registration's page drops the focused `Remover`", async () => {
+  // The line of 2026-12-26 under the answers: another friend removed the
+  // focused name.
+  it("focuses the search when the registration's page drops the focused `Remover`", async () => {
     const page = openNamesPage();
     registerName();
     search("pel");
@@ -278,5 +279,26 @@ describe("name-removal criterion 5: one request at a time", () => {
     await page.registered(["Gal", "Pelé", "Zico"]);
     expect(listedNames()).toEqual(["Pelé"]);
     await focused(searchField);
+  });
+
+  it("focuses the heading when that page has no name left", async () => {
+    const page = openNamesPage();
+    registerName();
+    search("pel");
+    act(() => remover("Pelle").focus());
+    await page.registered([]);
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    await focused(() => screen.getByRole("heading", { level: 1 }));
+  });
+
+  it("does not take the focus back once the friend has left the `Remover`", async () => {
+    const page = openNamesPage();
+    registerName();
+    search("pel");
+    act(() => remover("Pelle").focus());
+    act(() => remover("Pelle").blur());
+    await page.registered(["Gal", "Pelé", "Zico"]);
+    expect(listedNames()).toEqual(["Pelé"]);
+    expect(document.activeElement).toBe(document.body);
   });
 });

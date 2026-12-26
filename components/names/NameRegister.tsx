@@ -45,6 +45,7 @@ export function NameRegister({ names, action, removeAction }: Props) {
       <BackLink />
       <NameList
         names={names}
+        heading={heading}
         field={field}
         list={list}
         busy={adding || pending}
