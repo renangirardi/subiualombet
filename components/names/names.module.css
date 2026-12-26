@@ -1,0 +1,76 @@
+/* The page of the registered names: the field, its button and the list. */
+.text {
+  margin: 0;
+}
+
+.form,
+.registered,
+.send {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+}
+
+.form {
+  gap: var(--spacing-sm);
+  margin: 0;
+}
+
+.form p,
+.registered h2,
+.registered p {
+  margin: 0;
+}
+
+.input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.input:focus-visible {
+  outline: var(--sizing-focus-ring) solid var(--color-moon);
+  outline-offset: var(--sizing-focus-gap);
+}
+
+/* The empty status takes no room: the space is the message's own. */
+.message {
+  padding: var(--spacing-md);
+  border: var(--sizing-border) solid var(--color-border-strong);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}
+
+.form .message {
+  margin-bottom: var(--spacing-sm);
+}
+
+.registered {
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.registered h2 {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+}
+
+/* A name has up to 80 characters, and may have no space to wrap at. */
+.list {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.list li {
+  padding-block: var(--spacing-sm);
+  border-bottom: var(--sizing-border) solid var(--color-border-strong);
+}
