@@ -1,6 +1,11 @@
 // Criterion 1 of docs/features/draft-board.md: the snake.
 import { describe, expect, it } from "vitest";
-import { draftRounds, nextTurn, turnPosition } from "./turnPosition";
+import {
+  boardRounds,
+  draftRounds,
+  nextTurn,
+  turnPosition,
+} from "./turnPosition";
 
 /** Every order the four can be drawn in. */
 function orders(names: string[]): string[][] {
@@ -104,4 +109,52 @@ describe("draft-picks criterion 1: the next turn", () => {
   it("is none once twenty picks are saved", () => {
     expect(nextTurn(20)).toBeNull();
   });
+});
+
+/** The Brief's table: the first pick count of each row, and its rounds. */
+const ORDER_AFTER: [number, number[], number | null][] = [
+  [0, [1, 2, 3, 4, 5], 1],
+  [4, [2, 3, 4, 5, 1], 2],
+  [8, [3, 4, 5, 1, 2], 3],
+  [12, [4, 5, 1, 2, 3], 4],
+  [16, [5, 1, 2, 3, 4], 5],
+  [20, [1, 2, 3, 4, 5], null],
+];
+const COUNTS = Array.from({ length: 21 }, (_, picked) => picked);
+
+describe("current-round-first criterion 1: the order of the rounds", () => {
+  it.each(COUNTS)("after %i picks follows the table", (picked) => {
+    const [, order] = ORDER_AFTER.findLast(([from]) => picked >= from)!;
+    const rounds = boardRounds(picked);
+    expect(rounds.map((round) => round.number)).toEqual(order);
+    // Each round keeps its turns and direction.
+    const byNumber = [...rounds].sort(
+      (one, other) => one.number - other.number,
+    );
+    expect(byNumber.map(({ state: _, ...round }) => round)).toEqual(
+      draftRounds(),
+    );
+  });
+});
+
+describe("current-round-first criterion 2: the state of each round", () => {
+  it.each(COUNTS)("after %i picks", (picked) => {
+    const [, , current] = ORDER_AFTER.findLast(([from]) => picked >= from)!;
+    for (const { number, state } of boardRounds(picked)) {
+      const expected =
+        current === null || number > current
+          ? null
+          : number === current
+            ? "current"
+            : "finished";
+      expect(state, `round ${number}`).toBe(expected);
+    }
+  });
+
+  it.each([-1, 1.5, Number.NaN])(
+    "refuses %s picks, which no draft has",
+    (picked) => {
+      expect(() => boardRounds(picked)).toThrow(RangeError);
+    },
+  );
 });
