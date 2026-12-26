@@ -253,7 +253,7 @@ The closest that must hold unedited, and what each asks of the code:
 **Decided by the developer on 2026-12-26**: the split in three, with this slice last. Set aside in
 that proposal: keeping free text, or removing the button.
 
-**For the developer to decide** at this Brief's Checkpoint; the text above follows the defaults:
+**Approved by the developer with this Brief on 2026-12-26**, each on its default:
 1. **A wrong accent or capital letter in a registered name.** Default: "Usar a grafia" changes that
    pick only. The board may then say "Pelé" while the list says "Pele", and the next pick of that
    name gets "Pele" again. Set aside: the correction also updates the registered spelling, which
