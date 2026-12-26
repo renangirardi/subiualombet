@@ -208,8 +208,9 @@ Never add a `NODE_ENV` variable on Vercel. Only `npm run dev` may run the app as
 **Auto-assign Custom Production Domains**. A merge to `main` then builds a "staged" deployment, and
 it goes live only when you promote it (`/quest-ship` does this).
 
-**Not checked:** that Hobby allows this and promoting. Vercel's pages name no plan restriction. If
-the option is unavailable, every merge goes live: tell the agent before the next `/quest-ship`.
+Checked on 2026-12-26: Hobby allows this and promoting. Production did not change on merge, only
+on promotion. If the option is ever unavailable, every merge goes live: tell the agent before the
+next `/quest-ship`.
 
 ### Redeploy
 

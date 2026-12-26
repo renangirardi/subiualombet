@@ -4,7 +4,17 @@ A yearly celebrity death pool, drafted live by four friends.
 
 The interface is in Brazilian Portuguese. Code, comments and documentation are in English.
 
-Status: scaffold only. No feature is implemented yet.
+**What it does**
+
+- Each of the four friends signs in with their own Google account; nobody else gets in.
+- A night-cemetery look, with each friend shown by their Google photo or initials.
+- Any friend draws the year's draft order, and can undo the draw until the first pick.
+- A draft board shows the 20 turns of the snake draft.
+- The friend on turn types a name and confirms it; a name already picked is refused.
+- A friend can correct the spelling of their own picks.
+- The home page and the draft page update by themselves as friends sign in, draw and pick.
+- After the draft, each friend chooses one captain, and the choice is final.
+- The four lists side by side, with captains marked.
 
 ## Quest Brief
 
@@ -19,15 +29,18 @@ npm install
 npm run dev
 ```
 
-The app runs at <http://localhost:3000>. `/api/health` needs a database: copy `.env.example` to
-`.env.local` and follow the [setup guide](docs/setup-guide.md), which also covers GitHub, Vercel,
-Neon, Google sign-in and the uptime monitor.
+The app runs at <http://localhost:3000>. It needs a database and the sign-in variables: copy
+`.env.example` to `.env.local`, then follow the [setup guide](docs/setup-guide.md), which also covers
+migrations, GitHub, Vercel, Neon, Google sign-in and the uptime monitor. To try a draft without four
+Google accounts, see its section "Play the four friends on your computer".
 
 ## Development
 
 | Command | What it does |
 | --- | --- |
 | `npm test` | Unit, component and database tests (the last need Docker or `TEST_DATABASE_URL`) |
+| `npm run lint` | Lints the code |
+| `npm run build` | Builds the app |
 | `npm run check:ci` | Every blocking CI check that runs locally |
 | `npm run format` | Formats the code |
 
@@ -39,7 +52,8 @@ database tests are skipped and the coverage threshold fails.
 
 ## Deployment
 
-Not deployed yet. Every pull request gets its own Vercel preview once the project is connected
+Production: <https://subiualombet.vercel.app>. Every pull request gets its own Vercel preview.
+Merging to `main` does not change production until the new deployment is promoted
 ([setup guide](docs/setup-guide.md)).
 
 ## Architecture notes

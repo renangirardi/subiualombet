@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T23:13:51Z",
+  "updatedAt": "2026-12-26T10:05:17Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -502,5 +502,40 @@
       "note": "First review clean of blocking findings, 2026-12-26; its two minor findings (the test of the wide page, a comment in components/draft/CaptainLink.tsx) were fixed without another review pass, by the developer's choice. The unused .said rule in components/draft/captain.module.css stays, because the Brief holds its test. scoreboard and season-history must keep the rule on who sees a captain (docs/features/captain-choice.md, \"What the page shows\"). Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
-  "deploys": []
+  "deploys": [
+    {
+      "deployedAt": "2026-12-26T09:57:31Z",
+      "checkpoint": "approved",
+      "steps": {
+        "quartermaster": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "scribe": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "commit": "5f4da481d0b1878b519e07a967559d5a143c7521",
+      "featuresIncluded": [
+        "google-sign-in",
+        "friend-records",
+        "test-sign-in",
+        "visual-theme",
+        "welcome-illustration",
+        "icon-set",
+        "friend-avatar",
+        "draft-order",
+        "draft-undo",
+        "draft-board",
+        "draft-picks",
+        "pick-correction",
+        "live-draft-room",
+        "live-home",
+        "captain-choice",
+        "season-lists"
+      ],
+      "note": "First deploy. Promoted by the developer in the Vercel dashboard; deployedAt is when they reported it, and production was confirmed right after. The Accessibility workflow never ran: Lighthouse scored 100 on production, signed out, and on a local build, signed in."
+    }
+  ]
 }
