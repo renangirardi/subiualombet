@@ -135,6 +135,9 @@ export const messages = {
     saved: "Nome salvo:",
     hint: "Corrija só a grafia. Trocar de pessoa não vale.",
     label: "Nome corrigido",
+    useSpelling: (name: string) => `Usar a grafia “${name}”`,
+    spellingHint: (listed: string) =>
+      `Muda só esta escolha. Na lista, o nome continua “${listed}”.`,
     save: "Salvar correção",
     problems: {
       ...NAME_PROBLEMS,
