@@ -21,7 +21,7 @@
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
 | `components/draft/` | Draft, captain and death UI | `components/{art,lists}/`, `hooks/`, see ¹ |
-| `components/lists/` | Four lists, captains and deaths marked | `components/art/`, see ¹ |
+| `components/lists/` | Scoreboard and four lists, captains and deaths | `components/art/`, see ¹ |
 | `components/names/` | Name register UI, way in included | `components/{art,draft}/`, see ⁴ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/`, `app/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
@@ -72,6 +72,8 @@ The files to open first.
   `components/draft/DeathLists.tsx`, `components/draft/useDeaths.ts`,
   `components/draft/useDeathRecord.ts`, `components/draft/RecordDeathDialog.tsx`,
   `components/draft/ConfirmDeathUndo.tsx`
+- `scoreboard` — `lib/draft/scoreboard.ts`, `components/lists/Scoreboard.tsx`,
+  `components/lists/scoreboard.module.css`
 - `name-register` — `components/names/NameRegister.tsx`, `components/names/useAddNames.ts`,
   `lib/names/readNameLines.ts`, `lib/names/nameSaving.ts`, `lib/db/names.ts`,
   `components/names/NamesLink.tsx` (the way in from `/`)
@@ -97,8 +99,8 @@ The files to open first.
 - `app/icon.svg` — browser-tab icon, linked by Next.js on every page
 - `app/seasons/[year]/draft/page.tsx` — a year's draft turn by turn, where the friend on turn
   picks; it follows the draft by itself
-- `app/seasons/[year]/page.tsx` — a year's four lists and captains (`app/readCaptainView.ts`):
-  the friend chooses one and sees everyone's names
+- `app/seasons/[year]/page.tsx` — a year's scoreboard, four lists and captains
+  (`app/readCaptainView.ts`): the friend chooses one and sees everyone's names
 - `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
 - `app/deathActions.ts` — server actions that record a death and undo the record
   (`app/changeDeath.ts`)

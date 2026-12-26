@@ -81,3 +81,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — subiualombet, 2026-12-26
 - [Flush effects before asserting on them](2026-12-26-flush-effects-before-asserting.md)
   — Testing/QA — subiualombet, 2026-12-26
+- [Figures from what the viewer may see](2026-12-26-figures-from-what-the-viewer-may-see.md)
+  — Security, Product/Ideation — subiualombet, 2026-12-26

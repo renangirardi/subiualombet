@@ -74,7 +74,7 @@ One request split in three, in this order; the developer approved the split on 2
   pre-filled with today and can be changed.
 - **unlisted-death** (`planned`): Friends can also record the death of someone who was not on the
   initial lists.
-- **scoreboard** (`planned`): Points per friend, with 1 for a correct pick and 2 for a correct
+- **scoreboard** (`done`): Points per friend, with 1 for a correct pick and 2 for a correct
   captain. Friends tied for first place all win.
 - **season-history** (`planned`): Past years stay available, with their lists and results.
 - **notifications** (`planned`): Friends are told when something happens in the game, such as a
