@@ -17,7 +17,7 @@
 | `lib/friends/` | Friends' initials, from their names | — |
 | `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/names/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
-| `hooks/` | Live state by polling, the names asked, the visible viewport | `lib/{contracts,draft,names}/` |
+| `hooks/` | Polled state, names asked, visible viewport | `lib/{contracts,draft,names}/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
 | `components/draft/` | Draft UI: order to captains | `components/{art,lists}/`, `hooks/`, see ¹ |
