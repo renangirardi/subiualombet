@@ -26,6 +26,7 @@ model User {
   startedSeasons Season[]
   seasonPlayers  SeasonPlayer[]
   recordedDeaths Death[]
+  unlistedDeaths UnlistedDeath[]
 
   @@map("users")
 }
@@ -39,9 +40,10 @@ model Season {
   createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  startedBy User           @relation(fields: [startedByUserId], references: [id], onDelete: Restrict)
-  players   SeasonPlayer[]
-  picks     Pick[]
+  startedBy      User            @relation(fields: [startedByUserId], references: [id], onDelete: Restrict)
+  players        SeasonPlayer[]
+  picks          Pick[]
+  unlistedDeaths UnlistedDeath[]
 
   @@map("seasons")
 }
@@ -115,6 +117,30 @@ model Death {
   recordedBy User @relation(fields: [recordedByUserId], references: [id], onDelete: Restrict)
 
   @@map("deaths")
+}
+
+/// The death, in a season's year, of someone in no list: worth no points, and no
+/// pick. Deleted when the record is undone, or with its season. The ranges of the
+/// length of `name` and of `died_on` are check constraints, written by hand in its
+/// migration.
+model UnlistedDeath {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  seasonId         String   @map("season_id") @db.Uuid
+  /// As cleaned by cleanPickName, in lib/draft/pickName.ts.
+  name             String
+  /// Only finds duplicates, and never leaves the server.
+  normalizedName   String   @map("normalized_name")
+  /// The day the friends agree on, with no time and no time zone.
+  diedOn           DateTime @map("died_on") @db.Date
+  recordedByUserId String   @map("recorded_by_user_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  season     Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  recordedBy User   @relation(fields: [recordedByUserId], references: [id], onDelete: Restrict)
+
+  @@unique([seasonId, normalizedName])
+  @@map("unlisted_deaths")
 }
 
 /// The names the friends register to choose from. Never changed or deleted by the

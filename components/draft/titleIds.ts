@@ -11,3 +11,5 @@ export const captainButtonId = (turn: number) => `draft-captain-${turn}`;
 export const DEATH_RECORD_ID = "death-record";
 export const DEATH_SAVE_ID = "death-record-save";
 export const deathUndoId = (turn: number) => `death-undo-${turn}`;
+export const UNLISTED_RECORD_ID = "unlisted-record";
+export const UNLISTED_SAVE_ID = "unlisted-record-save";

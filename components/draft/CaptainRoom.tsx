@@ -1,23 +1,24 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { CaptainResult, CaptainView, OverView } from "@/lib/draft/captain";
+import type { CaptainResult, CaptainView } from "@/lib/draft/captain";
 import { messages } from "@/lib/messages/messages";
-import { Scoreboard } from "../lists/Scoreboard";
-import { SeasonLists } from "../lists/SeasonLists";
 import { CaptainWays } from "./CaptainWays";
 import { ConfirmCaptain } from "./ConfirmCaptain";
-import { DeathLists } from "./DeathLists";
 import styles from "./draft.module.css";
+import { OverSeason } from "./OverSeason";
 import { OwnCaptainSection } from "./OwnCaptainSection";
 import { useCaptainChoice } from "./useCaptainChoice";
-import { useDeaths, type DeathActions, type DeathControls } from "./useDeaths";
+import type { DeathActions } from "./useDeaths";
+import { useRecords, type UnlistedActions } from "./useUnlistedDeaths";
 
 type Props = {
   view: CaptainView;
   action: (formData: FormData) => Promise<CaptainResult>;
   /** Without them, the lists only show. */
   deaths?: DeathActions;
+  /** For the deaths of people in no list. */
+  unlisted?: UnlistedActions;
   /** Whether the lists' year has ended. Without it, there is no scoreboard. */
   yearOver?: boolean;
 };
@@ -34,6 +35,14 @@ function reasonOf(view: CaptainView) {
   return view.kind === "not_over" ? messages.captain.notOver : null;
 }
 
+function Alert({ children }: { children: ReactNode }) {
+  return (
+    <p role="alert" className={styles.message}>
+      {children}
+    </p>
+  );
+}
+
 /** Left out when empty: an empty part would still take its gap. */
 function Notices(props: {
   message: ReactNode;
@@ -46,36 +55,34 @@ function Notices(props: {
   return (
     <div className={styles.part}>
       {message}
-      {replaced && (
-        <p role="alert" className={styles.message}>
-          {messages.death.problems.undone}
-        </p>
-      )}
+      {replaced && <Alert>{messages.death.problems.undone}</Alert>}
       {reason && <p>{reason}</p>}
     </div>
   );
 }
 
-/** Once the draft is over: one's own part, the scoreboard and the four lists. */
-function Over(props: {
-  view: OverView;
-  actions?: DeathActions;
-  deaths: DeathControls;
-  yearOver?: boolean;
-  children: ReactNode;
-}) {
-  const { view, actions, deaths, yearOver, children } = props;
-  return (
-    <div className={styles.draft}>
-      {children}
-      {yearOver !== undefined && <Scoreboard view={view} yearOver={yearOver} />}
-      {actions ? (
-        <DeathLists view={view} actions={actions} deaths={deaths} />
-      ) : (
-        <SeasonLists view={view} />
-      )}
-    </div>
+/** An undone draft is told of only once the year has a newer one. */
+function isReplaced(
+  startedAt: string | null,
+  notices: readonly ({ problem: string | null; startedAt: string } | null)[],
+) {
+  return notices.some(
+    (notice) =>
+      notice?.problem === "undone" &&
+      startedAt !== null &&
+      startedAt !== notice.startedAt,
   );
+}
+
+/** The captain's choice and the deaths, which hold each other back. */
+function useRoom({ view, action, deaths, unlisted }: Props) {
+  const startedAt = "startedAt" in view ? view.startedAt : null;
+  const choice = useCaptainChoice(action, startedAt);
+  // One state for the choice, the records and the undos.
+  const records = useRecords(deaths, unlisted, choice.pending);
+  const notices = [records.deaths.notice, records.unlisted.notice];
+  const replaced = isReplaced(startedAt, notices);
+  return { startedAt, choice, records, replaced };
 }
 
 /**
@@ -83,21 +90,13 @@ function Over(props: {
  * outlives the names it was about.
  */
 export function CaptainRoom(props: Props) {
-  const { view, action, deaths: actions, yearOver } = props;
-  const startedAt = "startedAt" in view ? view.startedAt : null;
-  const { confirming, pending, problem, choose, confirm, back } =
-    useCaptainChoice(action, startedAt);
-  // One state for the choice, the record and the undo.
-  const deaths = useDeaths(actions, pending);
-  // An undone draft is told of only once the year has a newer one.
-  const replaced =
-    deaths.notice?.problem === "undone" &&
-    startedAt !== null &&
-    startedAt !== deaths.notice.startedAt;
+  const { view, deaths: actions, yearOver } = props;
+  const room = useRoom(props);
+  const { startedAt, records, replaced } = room;
+  const { confirming, problem, choose, confirm, back } = room.choice;
+  const { deaths } = records;
   const message = problem && (
-    <p role="alert" className={styles.message}>
-      {messages.captain.problems[problem]}
-    </p>
+    <Alert>{messages.captain.problems[problem]}</Alert>
   );
   const atTop = problem === "undone" || view.kind !== "over" || !view.own;
   const reason = reasonOf(view);
@@ -107,7 +106,13 @@ export function CaptainRoom(props: Props) {
       <h1>{headingOf(view)}</h1>
       <Notices message={atTop && message} replaced={replaced} reason={reason} />
       {view.kind === "over" && (
-        <Over view={view} actions={actions} deaths={deaths} yearOver={yearOver}>
+        <OverSeason
+          view={view}
+          actions={actions}
+          records={records}
+          unlistedActions={props.unlisted}
+          yearOver={yearOver}
+        >
           {view.own && (
             <OwnCaptainSection
               own={view.own}
@@ -119,7 +124,7 @@ export function CaptainRoom(props: Props) {
               }}
             />
           )}
-        </Over>
+        </OverSeason>
       )}
       <CaptainWays
         draftYear={startedAt !== null && "year" in view ? view.year : null}

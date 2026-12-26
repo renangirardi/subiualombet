@@ -58,7 +58,7 @@ describe.skipIf(!testDatabaseUrl)("scoreboard on the season page", () => {
       await draftWithPicks();
       const html = await openCaptains(await enterEva());
       expect([...html.matchAll(/<h2[^>]*>([^<]*)</g)].map((m) => m[1])).toEqual(
-        ["Placar", "As quatro listas"],
+        ["Placar", "As quatro listas", "Fora das listas"],
       );
     });
 
