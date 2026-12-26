@@ -75,3 +75,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — AI/Agents, Architecture — subiualombet, 2026-12-26
 - [End every held asynchronous action](2026-12-26-end-every-held-async-action.md)
   — Testing/QA — subiualombet, 2026-12-26
+- [Flush effects before asserting on them](2026-12-26-flush-effects-before-asserting.md)
+  — Testing/QA — subiualombet, 2026-12-26
