@@ -267,4 +267,16 @@ describe("name-removal criterion 5: one request at a time", () => {
     expect(unavailable("Cadastrar")).toBe("false");
     expect(unavailable("Remover Pelé")).toBe("false");
   });
+
+  // Not a row of the table: another friend removed the focused name, and the
+  // focus is still to be visible (criterion 6).
+  it("keeps the focus on the page when the registration's page drops the focused `Remover`", async () => {
+    const page = openNamesPage();
+    registerName();
+    search("pel");
+    act(() => remover("Pelle").focus());
+    await page.registered(["Gal", "Pelé", "Zico"]);
+    expect(listedNames()).toEqual(["Pelé"]);
+    await focused(searchField);
+  });
 });
