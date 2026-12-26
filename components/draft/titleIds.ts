@@ -7,3 +7,6 @@ export const CORRECTION_SAVE_ID = "draft-correction-save";
 export const correctButtonId = (turn: number) => `draft-correct-${turn}`;
 export const CAPTAIN_LINE_ID = "draft-captain";
 export const captainButtonId = (turn: number) => `draft-captain-${turn}`;
+export const DEATH_RECORD_ID = "death-record";
+export const DEATH_SAVE_ID = "death-record-save";
+export const deathUndoId = (turn: number) => `death-undo-${turn}`;

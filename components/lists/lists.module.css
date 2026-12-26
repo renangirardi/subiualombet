@@ -80,3 +80,13 @@
   gap: var(--spacing-xs);
   font-weight: 700;
 }
+
+/* A death's mark, its "Desfazer" and what is said of it: a line of their own. */
+.death {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}

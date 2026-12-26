@@ -148,6 +148,44 @@ export const messages = {
       failed: "Não foi possível salvar o capitão. Tente novamente.",
     },
   },
+  death: {
+    button: "Registrar morte",
+    notOpen: (year: number) =>
+      `As mortes de ${year} podem ser registradas a partir de 1º de janeiro.`,
+    title: "Quem subiu a lomba?",
+    nameLabel: "Nome",
+    dateLabel: "Data da morte",
+    noOne: "Escolha um nome",
+    check:
+      "Confira a notícia antes: tem famoso que ressuscita no dia seguinte.",
+    forAll: "O registro vale para os quatro, e dá para desfazer.",
+    confirm: "Registrar",
+    formProblems: {
+      no_name: "Escolha quem subiu a lomba.",
+      no_date: "Escreva a data completa, com dia, mês e ano.",
+      wrong_year: (year: number) => `A data precisa ser de ${year}.`,
+      future: "Essa data ainda não chegou.",
+    },
+    mark: (date: string) => `Subiu a lomba em ${date}`,
+    recorded: (name: string, date: string) =>
+      `Morte registrada: ${name}, ${date}.`,
+    undo: "Desfazer",
+    undoName: (name: string) => `Desfazer o registro da morte de ${name}`,
+    undoQuestion: "Desfazer este registro?",
+    undoLoss: "O registro será apagado para os quatro.",
+    undoConfirm: "Sim, desfazer",
+    removed: (name: string) => `Registro desfeito: ${name}.`,
+    reload: "Para ver mortes que os outros registraram, recarregue a página.",
+    problems: {
+      already_recorded:
+        "Esta morte já estava registrada com outra data. Confira na lista.",
+      changed:
+        "Este registro já tinha mudado. Confira a data antes de desfazer.",
+      undone: NAME_PROBLEMS.undone,
+      recordFailed: "Não foi possível registrar a morte. Tente novamente.",
+      undoFailed: "Não foi possível desfazer o registro. Tente novamente.",
+    },
+  },
   live: {
     disconnected: DISCONNECTED,
     paused:

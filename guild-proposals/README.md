@@ -73,3 +73,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — subiualombet, 2026-12-25
 - [A step applies owed design updates](2026-12-26-owed-design-updates-have-a-step.md)
   — AI/Agents, Architecture — subiualombet, 2026-12-26
+- [Native controls follow the theme](2026-12-26-native-controls-follow-the-theme.md)
+  — UX/Frontend — subiualombet, 2026-12-26

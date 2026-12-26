@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { NightView } from "@/components/auth/NightView";
 import { CaptainRoom } from "@/components/draft/CaptainRoom";
+import { datesOpen, todayOfGame } from "@/lib/draft/death";
 import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
 import { messages } from "@/lib/messages/messages";
 import { captainAction } from "../../captainActions";
+import { recordDeathAction, removeDeathAction } from "../../deathActions";
 import { readCaptainView } from "../../readCaptainView";
 import { readFriend } from "../../readFriend";
 import { unavailableView } from "../../unavailableView";
@@ -25,9 +27,19 @@ export default async function SeasonPage({ params }: Props) {
       ? ({ kind: "no_year" } as const)
       : await readCaptainView(year, friend.email);
   if (view === "unavailable") return unavailableView();
+  const deaths = {
+    record: recordDeathAction,
+    remove: removeDeathAction,
+    open: year !== null && datesOpen(year, todayOfGame(new Date())),
+  };
   return (
     <NightView wide={view.kind === "over"}>
-      <CaptainRoom key={year} view={view} action={captainAction} />
+      <CaptainRoom
+        key={year}
+        view={view}
+        action={captainAction}
+        deaths={deaths}
+      />
     </NightView>
   );
 }

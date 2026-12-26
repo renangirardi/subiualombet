@@ -1,18 +1,22 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { CaptainResult, CaptainView } from "@/lib/draft/captain";
+import type { CaptainResult, CaptainView, OverView } from "@/lib/draft/captain";
 import { messages } from "@/lib/messages/messages";
 import { SeasonLists } from "../lists/SeasonLists";
 import { CaptainWays } from "./CaptainWays";
 import { ConfirmCaptain } from "./ConfirmCaptain";
+import { DeathLists } from "./DeathLists";
 import styles from "./draft.module.css";
 import { OwnCaptainSection } from "./OwnCaptainSection";
 import { useCaptainChoice } from "./useCaptainChoice";
+import { useDeaths, type DeathActions, type DeathControls } from "./useDeaths";
 
 type Props = {
   view: CaptainView;
   action: (formData: FormData) => Promise<CaptainResult>;
+  /** Without them, the lists only show. */
+  deaths?: DeathActions;
 };
 
 function headingOf(view: CaptainView) {
@@ -28,13 +32,43 @@ function reasonOf(view: CaptainView) {
 }
 
 /** Left out when empty: an empty part would still take its gap. */
-function Notices(props: { message: ReactNode; reason: string | null }) {
-  const { message, reason } = props;
-  if (!message && !reason) return null;
+function Notices(props: {
+  message: ReactNode;
+  /** The draft a death was about is gone, and this is a newer one. */
+  replaced: boolean;
+  reason: string | null;
+}) {
+  const { message, replaced, reason } = props;
+  if (!message && !replaced && !reason) return null;
   return (
     <div className={styles.part}>
       {message}
+      {replaced && (
+        <p role="alert" className={styles.message}>
+          {messages.death.problems.undone}
+        </p>
+      )}
       {reason && <p>{reason}</p>}
+    </div>
+  );
+}
+
+/** Once the draft is over: one's own part, and the four lists below it. */
+function Over(props: {
+  view: OverView;
+  actions?: DeathActions;
+  deaths: DeathControls;
+  children: ReactNode;
+}) {
+  const { view, actions, deaths, children } = props;
+  return (
+    <div className={styles.draft}>
+      {children}
+      {actions ? (
+        <DeathLists view={view} actions={actions} deaths={deaths} />
+      ) : (
+        <SeasonLists view={view} />
+      )}
     </div>
   );
 }
@@ -43,10 +77,16 @@ function Notices(props: { message: ReactNode; reason: string | null }) {
  * A year's lists and captains page. It goes around every view of it, so that a message
  * outlives the names it was about.
  */
-export function CaptainRoom({ view, action }: Props) {
+export function CaptainRoom({ view, action, deaths: actions }: Props) {
   const startedAt = "startedAt" in view ? view.startedAt : null;
   const { confirming, pending, problem, choose, confirm, back } =
     useCaptainChoice(action, startedAt);
+  const deaths = useDeaths(actions);
+  // An undone draft is told of only once the year has a newer one.
+  const replaced =
+    deaths.notice?.problem === "undone" &&
+    startedAt !== null &&
+    startedAt !== deaths.notice.startedAt;
   const message = problem && (
     <p role="alert" className={styles.message}>
       {messages.captain.problems[problem]}
@@ -58,9 +98,9 @@ export function CaptainRoom({ view, action }: Props) {
   return (
     <>
       <h1>{headingOf(view)}</h1>
-      <Notices message={atTop && message} reason={reason} />
+      <Notices message={atTop && message} replaced={replaced} reason={reason} />
       {view.kind === "over" && (
-        <div className={styles.draft}>
+        <Over view={view} actions={actions} deaths={deaths}>
           {view.own && (
             <OwnCaptainSection
               own={view.own}
@@ -71,8 +111,7 @@ export function CaptainRoom({ view, action }: Props) {
               }
             />
           )}
-          <SeasonLists view={view} />
-        </div>
+        </Over>
       )}
       <CaptainWays
         draftYear={startedAt !== null && "year" in view ? view.year : null}

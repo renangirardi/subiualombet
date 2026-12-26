@@ -25,6 +25,7 @@ model User {
 
   startedSeasons Season[]
   seasonPlayers  SeasonPlayer[]
+  recordedDeaths Death[]
 
   @@map("users")
 }
@@ -90,9 +91,28 @@ model Pick {
   seasonPlayer SeasonPlayer @relation(fields: [seasonPlayerId], references: [id], onDelete: Restrict)
   /// At most its own player, by the pair that the captain's key refers to.
   captainOf    SeasonPlayer[] @relation("captain")
+  death        Death?
 
   @@unique([id, seasonPlayerId])
   @@unique([seasonId, number])
   @@unique([seasonId, normalizedName])
   @@map("picks")
+}
+
+/// The death of the person of a pick, one at most. Deleted when the record is
+/// undone, or with its pick. The range of `died_on` is also a check constraint,
+/// written by hand in its migration.
+model Death {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  pickId           String   @unique @map("pick_id") @db.Uuid
+  /// The day the friends agree on, with no time and no time zone.
+  diedOn           DateTime @map("died_on") @db.Date
+  recordedByUserId String   @map("recorded_by_user_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  pick       Pick @relation(fields: [pickId], references: [id], onDelete: Cascade)
+  recordedBy User @relation(fields: [recordedByUserId], references: [id], onDelete: Restrict)
+
+  @@map("deaths")
 }
