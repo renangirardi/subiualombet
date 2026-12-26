@@ -634,7 +634,7 @@
       "steps": {
         "herald": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "artificer": {
           "status": "pending",

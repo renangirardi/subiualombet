@@ -187,9 +187,8 @@ not run. **No existing assertion changes**, if the code respects these:
 - **Rollback to the previous version**: the button goes; nothing stored changes.
 
 ## Open questions / assumptions
-**The developer asked for** an image of the scoreboard to share on WhatsApp, and nothing more.
-Everything below is a proposed default, **awaiting confirmation** at this Brief's Checkpoint,
-most consequential first:
+**Herald's defaults, all confirmed by the developer on 2026-12-26**, at this Brief's Checkpoint, most
+consequential first:
 1. **Until all four have a captain, the image counts every death as 1 and names no winner**, whoever
    makes it. Otherwise 2 points for one death would tell the group who the captain is. The cost: a
    friend who has chosen may see other points on the page, and one friend who never chooses keeps
@@ -207,7 +206,7 @@ most consequential first:
 5. **Whoever sees the scoreboard can make the image**, a friend who is not a player included. Set
    aside: players only.
 
-**Smaller defaults, awaiting confirmation with them:**
+**Smaller defaults, confirmed with them:**
 
 6. **Portrait, 1080 x 1350 px**, which fills a phone's chat well. Set aside: square; a tall story.
 7. **The date of the points is in the image.** Set aside: also the time.
