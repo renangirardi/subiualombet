@@ -649,7 +649,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "On 2026-12-26 the developer approved fixing the focus defect Sentinel found and going on, up to the pull request, if the suite and the review are clean. First review, 2026-12-26: nothing blocking, four minor findings, waiting for the developer."
+      "note": "On 2026-12-26 the developer approved fixing the focus defect Sentinel found and going on, up to the pull request, if the suite and the review are clean. First review, 2026-12-26: nothing blocking, four minor findings, all fixed by the developer's choice, who also approved opening the pull request if the second review is clean."
     }
   ],
   "deploys": [
