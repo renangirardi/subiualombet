@@ -80,9 +80,10 @@ rules, limits and logs there do not change: a comma is part of the name. The ans
 
 - After `repeated`, the confirmation opens with the spelling registered. If that name was picked
   meanwhile, the list stays, with it marked. If the names cannot be read, the failure above shows.
-- While the request is on its way, the text is read-only and only "Voltar" and Escape work. An
-  answer that arrives after the dialog closed opens nothing. The name stays registered either way,
-  also if the friend then goes back from the confirmation.
+- While the request is on its way, the text is read-only and only "Voltar" and Escape work, for up
+  to 10 seconds, also in a list opened again meanwhile. An answer that arrives after the dialog
+  closed opens nothing. The name stays registered either way, also if the friend then goes back from
+  the confirmation.
 
 **The server** accepts only registered names. The request of a pick still has four values, and
 `problem` gains `not_registered`. Steps 1 to 8 of "The request" in `draft-picks` stand, in that
@@ -91,8 +92,9 @@ order. Then:
 - 10. Save **the registered spelling**. If the database refuses, decide again as step 9 there says.
 
 So a retry of a saved pick is still `null`, and a name already picked is `name_taken`, whether or
-not it is registered. "The same `name`" in step 5 still compares the text sent, so a retry in another
-spelling than the one saved gets `turn_over`; see "Edge cases". The pick keeps its own copy of the name and refers to no registered name. Saved picks do not change.
+not it is registered. "The same `name`" in step 5 still compares the text sent, so a retry in
+another spelling than the one saved gets `turn_over`; see "Edge cases". The pick keeps its own copy
+of the name and refers to no registered name. Saved picks do not change.
 
 | `problem` | Message | Focus |
 | --- | --- | --- |
