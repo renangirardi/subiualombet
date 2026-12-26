@@ -517,18 +517,27 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "B1 (Sentinel): components/names/AddNames.test.tsx:40 is flaky; wait for the focus too, or drop the test, which AddNames.screen.test.tsx duplicates; then repeat components/names under parallel load.",
+        "M1 (Artificer): process-gaps/2026-12-26-result-lost-when-reread-fails.md: record the developer's acceptance, archive the entry and remove its index line.",
+        "M2 (Artificer): the comments of components/draft/BackLink.tsx:6 and components/draft/draft.module.css:1-5 do not say that /names uses them.",
+        "M3 (Artificer): docs/codemap.md, (shared), lacks components/draft/BackLink.tsx.",
+        "M4 (Artificer): components/names/AddNames.tsx:35: move Message to NamesMessage.tsx, with result renamed resultText.",
+        "M5 (Artificer): docs/setup-guide.md, Delete one wrong name, step 4: 0 rows can also mean the wrong branch."
+      ],
+      "note": "Accepted by the developer on 2026-12-26, at the Sentinel Checkpoint: when the names are saved but reading the list again fails, the unavailable view replaces the result (process-gaps/archive/2026-12-26-result-lost-when-reread-fails.md)."
     }
   ],
   "deploys": [
