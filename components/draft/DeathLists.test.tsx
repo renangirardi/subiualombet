@@ -24,4 +24,19 @@ describe("DeathLists", () => {
     fireEvent.click(screen.getByRole("button", { name: "Registrar morte" }));
     expect(screen.getAllByRole("group", { hidden: true })).toHaveLength(4);
   });
+
+  it("names a friend with no name as the lists do", () => {
+    function Nameless() {
+      const deaths = useDeaths(actions);
+      const view = overOf({ names: ["", "Ana", "Duda", "Bia"] });
+      return <DeathLists view={view} actions={actions} deaths={deaths} />;
+    }
+    render(<Nameless />);
+    fireEvent.click(screen.getByRole("button", { name: "Registrar morte" }));
+    const [first] = screen.getAllByRole("group", { hidden: true });
+    expect(first.getAttribute("label")).toBe(
+      screen.getAllByRole("heading", { level: 3 })[0].textContent,
+    );
+    expect(first.getAttribute("label")).not.toBe("");
+  });
 });

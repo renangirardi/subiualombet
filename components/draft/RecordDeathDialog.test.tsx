@@ -24,4 +24,20 @@ describe("RecordDeathDialog", () => {
     );
     expect(onSave).not.toHaveBeenCalled();
   });
+
+  it("goes back when the browser closes the dialog by itself", async () => {
+    const onBack = vi.fn();
+    render(
+      <RecordDeathDialog
+        year={2027}
+        groups={[]}
+        pending={false}
+        failed={false}
+        onSave={() => {}}
+        onBack={onBack}
+      />,
+    );
+    screen.getByRole<HTMLDialogElement>("dialog").close();
+    await vi.waitFor(() => expect(onBack).toHaveBeenCalledOnce());
+  });
 });
