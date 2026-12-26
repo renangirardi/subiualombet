@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import type { Notice } from "@/hooks/seasonPoller";
 import type { Shown } from "@/lib/draft/liveBoard";
 import { Announcement } from "./Announcement";
@@ -30,11 +31,17 @@ export function Announcer({ board, notice, ownSave }: Props) {
   const { picks, open, close } = useNewPicks(board, held);
   const page = { board, notice };
   const said = useAnnouncement(page, held, ownSave, picks.length > 0);
+  const status = useRef<HTMLParagraphElement>(null);
   return (
     <>
-      <Spoken {...said} />
+      <Spoken {...said} ref={status} />
       {open && board && (
-        <Announcement board={board} picks={picks} onClose={close} />
+        <Announcement
+          board={board}
+          picks={picks}
+          onClose={close}
+          outlives={status}
+        />
       )}
     </>
   );

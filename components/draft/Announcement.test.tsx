@@ -1,6 +1,6 @@
 // The announcement's dialog by itself (docs/features/pick-announcement.md).
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { StrictMode } from "react";
+import { StrictMode, useRef, type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 import type { ToldPick } from "@/lib/draft/announcement";
 import { dialogs, live, shown } from "@/testing/announcement.harness";
@@ -21,10 +21,23 @@ const PELE: ToldPick = { number: 1, friend: "Caio", name: "Pelé" };
 const ZICO: ToldPick = { number: 2, friend: "Ana", name: "Zico" };
 const two = boardOf({ own: 3, picks: ["Pelé", "Zico"] });
 
+type PageProps = Omit<ComponentProps<typeof Announcement>, "outlives">;
+
+/** The dialog, beside an element that stays when it goes. */
+function Page(props: PageProps) {
+  const stays = useRef<HTMLParagraphElement>(null);
+  return (
+    <>
+      <p ref={stays} />
+      <Announcement {...props} outlives={stays} />
+    </>
+  );
+}
+
 function draw(picks = [PELE], board = two, onClose = vi.fn()) {
   const view = render(
     <StrictMode>
-      <Announcement board={board} picks={picks} onClose={onClose} />
+      <Page board={board} picks={picks} onClose={onClose} />
     </StrictMode>,
   );
   return { ...view, onClose };

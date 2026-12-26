@@ -16,12 +16,12 @@ export function useNewPicks(board: Shown, held: boolean) {
   const wanted = !held && picks.length > 0;
   const [open, setOpen] = useState(false);
   if (open && !wanted) setOpen(false);
-  // Later than wanted: a dialog that just closed moves the focus in an effect,
-  // which must come before the announcement takes it.
+  // Opened by an effect, so drawn one draw after it is wanted: a dialog that
+  // just closed moves the focus in an effect, which runs before that draw.
   useEffect(() => {
     if (!wanted) return;
     let still = true;
-    // After every effect of this draw, the parents' ones included.
+    // Only for the lint rule `react-hooks/set-state-in-effect`.
     queueMicrotask(() => {
       if (still) setOpen(true);
     });

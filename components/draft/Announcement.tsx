@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type RefObject } from "react";
 import { isOwnPick, type ToldPick } from "@/lib/draft/announcement";
 import { turnNews } from "@/lib/draft/describeChange";
 import type { BoardView } from "@/lib/draft/draftState";
@@ -25,19 +25,28 @@ function giveFocusBack(before: Element | null) {
   else focusTurnLine({ preventScroll: true });
 }
 
-/** The modal, with the focus on its button, and given back as it goes. */
-function useAnnouncementModal() {
+/** An element of the page that stays when the dialog goes. */
+type Outlives = RefObject<Element | null>;
+
+/**
+ * The modal, with the focus on its button, and given back as it closes, not as
+ * the page is left.
+ */
+function useAnnouncementModal(outlives: Outlives) {
   const { dialog, safe } = useModal();
   // Read as the dialog is first drawn, before it takes the focus.
   const [before] = useState(() => document.activeElement);
 
   useEffect(() => {
     const box = dialog.current!;
+    // Read now: React empties the ref before it runs the cleanup.
+    const page = outlives.current;
     return () => {
-      // Still there when React only runs the effect again.
-      if (!box.isConnected) giveFocusBack(before);
+      // The dialog is still there when React only runs the effect again. The
+      // cleanup runs after the removal, so `page` is gone if the page was left.
+      if (!box.isConnected && page?.isConnected) giveFocusBack(before);
     };
-  }, [dialog, before]);
+  }, [dialog, before, outlives]);
 
   return { dialog, safe };
 }
@@ -55,11 +64,16 @@ function turnSentence(board: BoardView) {
   return turn.kind === "yours" ? text.yourTurn : turnText(turn);
 }
 
-type Props = { board: BoardView; picks: ToldPick[]; onClose: () => void };
+type Props = {
+  board: BoardView;
+  picks: ToldPick[];
+  onClose: () => void;
+  outlives: Outlives;
+};
 
 /** Who picked what since the friend was last told, and whose turn it is. */
-export function Announcement({ board, picks, onClose }: Props) {
-  const { dialog, safe } = useAnnouncementModal();
+export function Announcement({ board, picks, onClose, outlives }: Props) {
+  const { dialog, safe } = useAnnouncementModal(outlives);
   const nameId = useId();
   const restId = useId();
   const lines = picks.map((pick) => ({
