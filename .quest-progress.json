@@ -504,7 +504,7 @@
     {
       "slug": "name-register",
       "brief": "docs/features/name-register.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T10:38:00Z",
       "baseline": {
         "recordedAt": "2026-12-26T10:32:53Z",
@@ -525,19 +525,11 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        "B1 (Sentinel): components/names/AddNames.test.tsx:40 is flaky; wait for the focus too, or drop the test, which AddNames.screen.test.tsx duplicates; then repeat components/names under parallel load.",
-        "M1 (Artificer): process-gaps/2026-12-26-result-lost-when-reread-fails.md: record the developer's acceptance, archive the entry and remove its index line.",
-        "M2 (Artificer): the comments of components/draft/BackLink.tsx:6 and components/draft/draft.module.css:1-5 do not say that /names uses them.",
-        "M3 (Artificer): docs/codemap.md, (shared), lacks components/draft/BackLink.tsx.",
-        "M4 (Artificer): components/names/AddNames.tsx:35: move Message to NamesMessage.tsx, with result renamed resultText.",
-        "M5 (Artificer): docs/setup-guide.md, Delete one wrong name, step 4: 0 rows can also mean the wrong branch."
-      ],
-      "note": "Accepted by the developer on 2026-12-26, at the Sentinel Checkpoint: when the names are saved but reading the list again fails, the unavailable view replaces the result (process-gaps/archive/2026-12-26-result-lost-when-reread-fails.md)."
+      "note": "Second review clean, 2026-12-26; the developer had approved finishing and opening the pull request if it was. Accepted by the developer on 2026-12-26, at the Sentinel Checkpoint: when the names are saved but reading the list again fails, the unavailable view replaces the result (process-gaps/archive/2026-12-26-result-lost-when-reread-fails.md). The developer's real list never goes into the public repository unless they decide so. Next: pick-from-list, then correction-from-list. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     }
   ],
   "deploys": [
