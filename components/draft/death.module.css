@@ -1,0 +1,17 @@
+/* The recording of a death: what is below the lists' heading, and its dialog. */
+.record {
+  align-self: flex-start;
+}
+
+/*
+ * On the page before its first text, so that it is read out. Out of the flow
+ * while empty, so that it takes no gap.
+ */
+.status:empty {
+  position: absolute;
+}
+
+/* The browser's calendar icon is then drawn light, to show on the dark field. */
+.date {
+  color-scheme: dark;
+}

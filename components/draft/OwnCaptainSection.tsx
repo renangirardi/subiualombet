@@ -12,7 +12,7 @@ type Props = {
   own: OwnCaptain;
   /** What went wrong, shown right above the names or the captain. */
   message: ReactNode;
-  /** While a choice is on its way, no name can be chosen. */
+  /** While a choice, a record or an undo is on its way, none can be chosen. */
   pending: boolean;
   onChoose: (name: OwnName) => void;
 };

@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-26 by Artificer (name-register).
+> of truth. Updated 2026-12-26 by Artificer (death-record).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -10,7 +10,7 @@
 | `prisma/` | Database schema history | — |
 | `lib/logging/` | JSON log lines | — |
 | `lib/config/` | Validated environment variables | — |
-| `lib/draft/` | Draft rules as pure functions, names included, and the draft's types | — |
+| `lib/draft/` | Draft and death rules as pure functions, names included, and their types | — |
 | `lib/names/` | The registered names: lines read, rows saved, order shown | `lib/draft/` |
 | `lib/contracts/` | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | — |
@@ -20,8 +20,8 @@
 | `hooks/` | Live season and `/` state by polling | `lib/contracts/`, `lib/draft/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
 | `components/art/` | Shared visuals, friend's picture included | `lib/friends/`, `styles/` |
-| `components/draft/` | Draft UI: order to captains | `components/{art,lists}/`, `hooks/`, see ¹ |
-| `components/lists/` | The four lists side by side, captains marked | `components/art/`, see ¹ |
+| `components/draft/` | Draft, captain and death UI | `components/{art,lists}/`, `hooks/`, see ¹ |
+| `components/lists/` | Four lists, captains and deaths marked | `components/art/`, see ¹ |
 | `components/names/` | Name register UI, way in included | `components/{art,draft}/`, see ⁴ |
 | `app/api/` | HTTP routes | `lib/*` except `lib/messages/`, `app/` |
 | `app/` | Pages and their server actions | `components/*`, `styles/`, `lib/*` |
@@ -63,12 +63,17 @@ The files to open first.
 - `season-lists` — `components/lists/SeasonLists.tsx`, `components/lists/lists.module.css`,
   `lib/draft/captain.ts` (`overView`), `components/draft/CaptainLink.tsx` (the way in from `/`),
   `components/auth/NightView.tsx` (the wide page)
+- `death-record` — `lib/draft/death.ts`, `lib/db/deaths.ts`, `app/changeDeath.ts`,
+  `components/draft/DeathLists.tsx`, `components/draft/useDeaths.ts`,
+  `components/draft/useDeathRecord.ts`, `components/draft/RecordDeathDialog.tsx`,
+  `components/draft/ConfirmDeathUndo.tsx`
 - `name-register` — `components/names/NameRegister.tsx`, `components/names/useAddNames.ts`,
   `lib/names/readNameLines.ts`, `lib/names/nameSaving.ts`, `lib/db/names.ts`,
   `components/names/NamesLink.tsx` (the way in from `/`)
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/BackLink.tsx`,
-  `components/draft/draft.module.css`
+  `components/draft/draft.module.css`, `components/draft/useFocusRequest.ts`,
+  `app/requestValues.ts` (checks of a request's fields)
 
 ## Entry points
 - `app/layout.tsx` — loads the fonts and publishes the tokens as CSS variables
@@ -85,6 +90,8 @@ The files to open first.
 - `app/seasons/[year]/page.tsx` — a year's four lists and captains (`app/readCaptainView.ts`):
   the friend chooses one and sees everyone's names
 - `app/captainActions.ts` — server action that saves a captain (`app/chooseCaptain.ts`)
+- `app/deathActions.ts` — server actions that record a death and undo the record
+  (`app/changeDeath.ts`)
 - `app/names/page.tsx` — the registered names and the field that adds them (`app/readNames.ts`)
 - `app/nameActions.ts` — server action that registers names
 - `app/api/seasons/[year]/route.ts` — a year's draft as its page shows it, asked every 2 seconds

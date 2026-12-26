@@ -371,3 +371,25 @@ made-up names and a local database, at 360 and 1280 px, on Node 24. Not repeated
 Not checked: a screen reader, so that the result is spoken is still to be heard; axe on the
 over-the-limit message; the built app, Safari, Firefox, a real phone, forced colors, 180 px wide and
 enlarged text.
+
+## Death record, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/death-record.md`, with
+made-up friends and a local database, at 360 and 1280 px, with 80-character names without spaces.
+The draft of 2026 was written straight to the database. Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| Lists with marks, both dialogs, the form's messages and `failed`: no overlap or sideways scroll | Pass |
+| `already_recorded`, `changed`, `undone`, 20 deaths and before 1 January: no sideways scroll | Pass |
+| axe (WCAG 2 A and AA) on those views, dialogs and messages | No violations |
+| Keyboard: Tab reaches "Registrar morte", with the focus ring; Enter opens on the name field | Pass |
+| Escape on each dialog saves and erases nothing, and returns focus to its button, with the ring | Pass |
+| The focus ring on the name and date fields; the date field's calendar icon on the dark surface | Pass |
+| Each form problem: message in the dialog, focus on its field | Pass |
+| Offline, to record and to undo: message and focus as in the Brief | Pass |
+| Answer delayed: sent once, the dialog holds for 10 seconds, then the buttons do nothing | Pass |
+| JavaScript off: the marks show | Pass |
+
+Not checked: the built app, Safari, Firefox, a real phone (their date and list pickers), a screen
+reader, forced colors, 180 px wide, enlarged text and a date typed only in part.

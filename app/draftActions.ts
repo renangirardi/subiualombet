@@ -10,19 +10,20 @@ import type {
   StartResult,
   UndoResult,
 } from "@/lib/draft/draftState";
-import { TURN_COUNT } from "@/lib/draft/turnPosition";
-import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
 import { cleanPickName } from "@/lib/draft/pickName";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
 import { correctPick, type AskedCorrection } from "./correctPick";
 import { pickDraft, type AskedPick } from "./pickDraft";
+import {
+  startedAtValues,
+  toTurn,
+  turnEntries,
+  turnShape,
+  yearValues,
+} from "./requestValues";
 import { startDraft } from "./startDraft";
 import { undoDraft } from "./undoDraft";
-
-// Exactly one value: of four digits, or a moment with milliseconds in UTC.
-const yearValues = z.tuple([z.string().regex(/^\d{4}$/)]);
-const startedAtValues = z.tuple([z.iso.datetime({ precision: 3 })]);
 
 function readYear(formData: unknown): number | null {
   if (!(formData instanceof FormData)) return null;
@@ -39,30 +40,20 @@ function readDraftId(formData: unknown): DraftId | null {
   return parsed.success ? { year, startedAt: parsed.data[0] } : null;
 }
 
-const pickValues = z.object({
-  year: yearValues,
-  startedAt: startedAtValues,
-  number: z.tuple([z.string().regex(/^\d{1,2}$/)]),
-  name: z.tuple([z.string()]),
-});
+const pickValues = z.object({ ...turnShape, name: z.tuple([z.string()]) });
 
 /** The pick a form asks for, its name cleaned, or null when it is malformed. */
 function readPick(formData: unknown): AskedPick | null {
   if (!(formData instanceof FormData)) return null;
   const parsed = pickValues.safeParse({
-    year: formData.getAll("year"),
-    startedAt: formData.getAll("startedAt"),
-    number: formData.getAll("number"),
+    ...turnEntries(formData),
     name: formData.getAll("name"),
   });
   if (!parsed.success) return null;
-  const year = parseSeasonYear(parsed.data.year[0]);
-  const number = Number(parsed.data.number[0]);
+  const turn = toTurn(parsed.data);
   const cleaned = cleanPickName(parsed.data.name[0]);
-  if (year === null || number < 1 || number > TURN_COUNT) return null;
-  if (cleaned.problem !== null) return null;
-  const [startedAt] = parsed.data.startedAt;
-  return { year, startedAt, number, name: cleaned.name };
+  if (!turn || cleaned.problem !== null) return null;
+  return { ...turn, name: cleaned.name };
 }
 
 const currentValues = z.tuple([z.string()]);

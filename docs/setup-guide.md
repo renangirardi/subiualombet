@@ -310,7 +310,8 @@ such as one of an earlier year, is deleted from the `dev` database by hand, with
    );
    ```
 
-5. Delete that year's picks, if it has any. They keep the season from being deleted:
+5. Delete that year's picks, if it has any. They keep the season from being deleted. Deaths
+   recorded on them go with them:
 
    ```sql
    DELETE FROM picks
