@@ -48,10 +48,12 @@ export type PickResult = {
 /**
  * The answer to a correction of a pick's name; null when it is saved, now or by
  * an earlier copy of the request. `changed`: the pick no longer has the name the
- * friend saw. `undone`: that draft is gone.
+ * friend saw. `undone`: that draft is gone. `not_registered`: no registered name
+ * is the new one in any spelling.
  */
 export type CorrectionResult = {
-  problem: "name_taken" | "changed" | "undone" | "failed" | null;
+  problem:
+    "name_taken" | "changed" | "not_registered" | "undone" | "failed" | null;
 };
 
 /** A year's draft as its own page shows it to one friend. */

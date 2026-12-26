@@ -12,6 +12,10 @@ const NAME_PROBLEMS = {
   undone: "O draft que você viu foi desfeito. Este é de um novo sorteio.",
 } as const;
 
+// Said of a pick and of a correction.
+const NOT_REGISTERED =
+  "Este nome não está na lista. Escolha outro ou cadastre este.";
+
 // Said on the screen and read out as one.
 const DISCONNECTED = [
   "Sem conexão com o draft. Esta página pode estar desatualizada.",
@@ -103,8 +107,7 @@ export const messages = {
       name_taken: "Este nome já foi escolhido neste draft. Escolha outro.",
       turn_over:
         "Essa vez já tinha um nome salvo. O draft abaixo está atualizado.",
-      not_registered:
-        "Este nome não está na lista. Escolha outro ou cadastre este.",
+      not_registered: NOT_REGISTERED,
       failed: "Não foi possível salvar a escolha. Tente novamente.",
     },
     list: {
@@ -141,6 +144,7 @@ export const messages = {
     save: "Salvar correção",
     problems: {
       ...NAME_PROBLEMS,
+      not_registered: NOT_REGISTERED,
       name_taken:
         "Este nome já é de outra escolha deste draft. Confira a grafia.",
       changed:
