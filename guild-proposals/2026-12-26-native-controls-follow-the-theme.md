@@ -1,4 +1,4 @@
-## Proposal: A native control on a dark surface declares its color scheme
+## Proposal: An app with a dark theme declares its color scheme at the root
 
 **Guild**: UX/Frontend
 **Context**: The app is dark and declared no `color-scheme`. The browser then draws the parts of
