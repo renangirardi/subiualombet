@@ -4,12 +4,14 @@
 import { revalidatePath } from "next/cache";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
+import { findName } from "@/lib/db/names";
 import { savePick } from "@/lib/db/picks";
 import { deleteSeason, findSeasons } from "@/lib/db/seasons";
 import { pickAction, undoDraftAction } from "./draftActions";
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/lib/auth/getSignedInFriend", () => ({ getSignedInFriend: vi.fn() }));
+vi.mock("@/lib/db/names", () => ({ findName: vi.fn() }));
 vi.mock("@/lib/db/picks", () => ({ savePick: vi.fn() }));
 vi.mock("@/lib/db/seasons", () => ({
   findSeasons: vi.fn(),
@@ -50,6 +52,7 @@ beforeEach(() => {
     listPosition: 0,
   });
   vi.mocked(findSeasons).mockResolvedValue([EMPTY]);
+  vi.mocked(findName).mockResolvedValue("Elis");
   vi.mocked(savePick).mockResolvedValue("season-1");
   for (const level of ["info", "warn", "error"] as const) {
     vi.spyOn(console, level).mockImplementation((line: string) => {

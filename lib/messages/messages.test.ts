@@ -28,3 +28,21 @@ describe("messages.names", () => {
     );
   });
 });
+
+describe("messages.pick.list", () => {
+  const text = messages.pick.list;
+
+  it("counts the names with no search and those found, 1.000 written so", () => {
+    expect([text.total(1), text.total(312), text.total(1000)]).toEqual([
+      "1 nome",
+      "312 nomes",
+      "1.000 nomes",
+    ]);
+    expect([0, 1, 3, 1000].map(text.found)).toEqual([
+      "Nenhum nome encontrado.",
+      "1 nome encontrado.",
+      "3 nomes encontrados.",
+      "1.000 nomes encontrados.",
+    ]);
+  });
+});

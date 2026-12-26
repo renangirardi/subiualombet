@@ -562,6 +562,36 @@
       "note": "Second review, 2026-12-26: nothing blocking; its one finding (a proposal's title) was fixed without another review pass, by the developer's choice. Left for a later refactor, also the developer's choice: the shell repeated in ConfirmDialog, CorrectionDialog and RecordDeathDialog (components/draft/). A person recorded as dead can still be chosen as captain (Brief, open question 1): scoreboard should bear it in mind. Every recorded date is in the draft's year, so scoreboard can count them all. Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone, Safari, Firefox, a screen reader."
     },
     {
+      "slug": "pick-from-list",
+      "brief": "docs/features/pick-from-list.md",
+      "status": "done",
+      "forgedAt": "2026-12-26T12:05:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-26T11:47:00Z",
+        "passing": 2403,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Second review, 2026-12-26: nothing blocking. Accepted by the developer: a list opened again while a registration is on its way is held for up to 10 seconds without saying why. Also by their choice, components/draft/PickList.tsx is a fourth copy of the dialog shell, with ConfirmDialog, CorrectionDialog and RecordDeathDialog; left for the same later refactor. To publish together with correction-from-list, after the initial list is in and not during a draft (Brief, open question 5). Owed to Loremaster: docs/architecture.md, the points listed at the end of the Brief. Not checked: a real phone and its keyboard, Safari, Firefox, a screen reader."
+    },
+    {
       "slug": "scoreboard",
       "brief": "docs/features/scoreboard.md",
       "status": "in-progress",

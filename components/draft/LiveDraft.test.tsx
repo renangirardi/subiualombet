@@ -23,13 +23,12 @@ import {
   onTheWay,
   openCorrection,
   pickAction,
-  pickField,
+  pickButton,
   press,
   requests,
   tick,
   turnLine,
   turnTab,
-  type,
   update,
   setUpFakeRoute,
 } from "@/testing/liveDraft.harness";
@@ -77,7 +76,7 @@ function server(first: Shown) {
 const text = (value: string) => () => onScreen(value) !== null;
 
 describe("live-draft-room criterion 1: within 5 seconds", () => {
-  it("shows Caio's pick on Ana's page, with her turn and field", async () => {
+  it("shows Caio's pick on Ana's page, with her turn and button", async () => {
     const ana = boardOf({ own: 2 });
     drawLive(ana);
     const route = server(ana);
@@ -85,7 +84,7 @@ describe("live-draft-room criterion 1: within 5 seconds", () => {
     const delay = await route.delayOf(picked, text("Pelé"));
     expect(delay).toBeLessThanOrEqual(5000);
     expect(screen.getByText(TEXTS.yourTurn)).toBeDefined();
-    expect(pickField()).not.toBeNull();
+    expect(pickButton()).not.toBeNull();
   });
 
   it("shows a correction", async () => {
@@ -147,7 +146,6 @@ describe("live-draft-room criterion 2: the page that asks", () => {
   it("pauses at 30 minutes although the friend types and presses", async () => {
     drawLive(boardOf());
     for (let minute = 0; minute < 30; minute += 1) {
-      type(pickField()!, `Pelé ${minute}`);
       await choose(`Pelé ${minute}`);
       await press("Voltar");
       expect(onScreen(TEXTS.paused)).toBeNull();

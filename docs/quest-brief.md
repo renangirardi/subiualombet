@@ -30,7 +30,7 @@ The first version (v1) covers:
 - The resulting lists, visible to all four friends.
 - A rich visual style with color, icons and, where possible, illustrations.
 
-Names are typed by hand. The app is hosted on Vercel, on free plans.
+Names are chosen from a list the friends fill by hand. The app is hosted on Vercel, on free plans.
 
 **Interface language**: all interface text is in Brazilian Portuguese; code, comments and
 documentation stay in English. This is an exception to the Code Style Guild's "Language" rule,
@@ -66,7 +66,7 @@ Not planned:
    and all four see the same order.
 3. Rounds 1, 3 and 5 follow the generated order; rounds 2 and 4 follow it in reverse.
 4. Only the friend whose turn it is can pick, and each turn adds exactly one name.
-5. Before a pick is saved, a confirmation screen shows the typed name. Going back from it saves
+5. Before a pick is saved, a confirmation screen shows the chosen name. Going back from it saves
    nothing and keeps the turn.
 6. A name already picked in the draft, by anyone, is refused with a message saying so.
 7. After a pick is saved, its author, and nobody else, can correct the spelling. A correction

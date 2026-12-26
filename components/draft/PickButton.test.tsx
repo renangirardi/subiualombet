@@ -1,40 +1,49 @@
-// Criterion 2 of docs/features/draft-picks.md: the field, what it refuses before
-// asking, and the confirmation. What follows an answer is in
-// PickProvider.test.tsx.
+// Criterion 2 of docs/features/draft-picks.md, chosen from the list since
+// docs/features/pick-from-list.md: what is refused before asking, and the
+// confirmation. What follows an answer is in PickProvider.test.tsx.
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { PickResult } from "@/lib/draft/draftState";
+import { cleanPickName } from "@/lib/draft/pickName";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog } from "@/testing/fakeDialog";
-import { PickField } from "./PickField";
+import {
+  chooseFromList,
+  openList,
+  register,
+  search,
+  searchField as field,
+  useFakeNames,
+} from "@/testing/pickList.harness";
+import { PickButton } from "./PickButton";
 import { PickProvider } from "./PickProvider";
 
 const STARTED = "2027-01-05T12:00:00.000Z";
-const NO_LETTER = "Escreva um nome com pelo menos uma letra ou número.";
 const TOO_LONG = "O nome pode ter no máximo 80 caracteres.";
 
 const action = vi.fn<(data: FormData) => Promise<PickResult>>();
 
 const button = (name: string) => screen.getByRole("button", { name });
-const choose = () => button("Escolher este nome");
-const field = () =>
-  screen.getByLabelText<HTMLInputElement>("Nome da pessoa famosa");
+const choose = () => button("Escolher um nome");
 const sent = () =>
   action.mock.calls.map(([data]) => Object.fromEntries(data.entries()));
 
 function draw() {
   action.mockReset().mockResolvedValue({ problem: null });
   return render(
-    <PickProvider action={action}>
-      <PickField year={2027} startedAt={STARTED} number={3} />
+    <PickProvider action={action} addNames={vi.fn()}>
+      <PickButton year={2027} startedAt={STARTED} number={3} picks={[]} />
     </PickProvider>,
   );
 }
 
-function type(text: string) {
-  fireEvent.change(field(), { target: { value: text } });
-  fireEvent.click(choose());
-}
+/** Searches this text in the list and presses the registered name it finds. */
+const type = (text: string) => chooseFromList(nameOf(text), text);
+
+const nameOf = (text: string) => {
+  const cleaned = cleanPickName(text);
+  return cleaned.problem === null ? cleaned.name : text;
+};
 
 const escape = () =>
   fireEvent(
@@ -57,23 +66,25 @@ function unanswered() {
 
 describe("draft-picks criterion 2: confirm, then save", () => {
   useFakeDialog();
+  useFakeNames();
 
   it.each([
-    ["an empty field", "", NO_LETTER],
-    ["punctuation only", "...", NO_LETTER],
+    ["an empty search", "", null],
+    ["punctuation only", "...", null],
     ["81 characters", "a".repeat(81), TOO_LONG],
-  ])("says what is wrong with %s, asking nothing", (_, text, message) => {
+  ])("asks nothing for %s", async (_, text, message) => {
     draw();
-    type(text);
-    expect(screen.getByRole("alert").textContent).toBe(message);
-    expect(field().getAttribute("aria-invalid")).toBe("true");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await openList();
+    search(text);
+    expect(screen.queryByRole("alert")?.textContent ?? null).toBe(message);
+    expect(screen.queryByText("Confirmar esta escolha?")).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Cadastrar/ })).toBeNull();
     expect(action).not.toHaveBeenCalled();
   });
 
   it("asks about the name as it will be saved, sending nothing yet", async () => {
     const { container } = draw();
-    type("  Pelé   Silva ");
+    await type("  Pelé   Silva ");
     expect(
       screen.getByRole("dialog", {
         name: "Confirmar esta escolha?",
@@ -84,49 +95,48 @@ describe("draft-picks criterion 2: confirm, then save", () => {
     await expectNoA11yViolations(container);
   });
 
-  it("closes on Voltar, keeping the typed text", () => {
+  it("closes on Voltar, keeping the typed text", async () => {
     draw();
-    type("  Pelé ");
+    await type("  Pelé ");
     fireEvent.click(button("Voltar"));
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(field().value).toBe("  Pelé ");
     expect(document.activeElement).toBe(choose());
+    await openList();
+    expect(field().value).toBe("  Pelé ");
     expect(action).not.toHaveBeenCalled();
   });
 
   it("sends the draft, the turn and the clean name, once, on confirm", async () => {
     draw();
-    type("  Pelé ");
-    await act(async () => {
-      fireEvent.click(button("Confirmar escolha"));
-    });
+    await type("  Pelé ");
+    await confirm();
     expect(sent()).toEqual([
       { year: "2027", startedAt: STARTED, number: "3", name: "Pelé" },
     ]);
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  // jsdom submits no form on Enter. A browser does, through the form's one
-  // submit button, so both are checked here and Enter itself by hand.
-  it("opens the confirmation when the form is submitted, as Enter does", () => {
+  // jsdom submits no form on Enter. A browser would, so there must be none
+  // around the search field, and Enter itself is checked by hand.
+  it("chooses nothing when Enter is pressed in the search", async () => {
     draw();
-    fireEvent.change(field(), { target: { value: "  Pelé " } });
-    const form = field().closest("form")!;
-    expect([...form.querySelectorAll("button")]).toEqual([choose()]);
-    expect(choose().getAttribute("type")).toBe("submit");
-    fireEvent.submit(form);
-    expect(screen.getByRole("dialog")).toBeDefined();
-    expect(document.activeElement).toBe(button("Voltar"));
+    register("Pelé");
+    await openList();
+    search("  Pelé ");
+    expect(field().closest("form")).toBeNull();
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(screen.queryByText("Confirmar esta escolha?")).toBeNull();
     expect(action).not.toHaveBeenCalled();
   });
 
-  it("closes on Escape, keeping the typed text", () => {
+  it("closes on Escape, keeping the typed text", async () => {
     draw();
-    type("  Pelé ");
+    await type("  Pelé ");
     escape();
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(field().value).toBe("  Pelé ");
     expect(document.activeElement).toBe(choose());
+    await openList();
+    expect(field().value).toBe("  Pelé ");
     expect(action).not.toHaveBeenCalled();
   });
 
@@ -135,44 +145,43 @@ describe("draft-picks criterion 2: confirm, then save", () => {
     ["80 characters of two code units each", "𝐀".repeat(80)],
   ])("asks about a name of %s, and sends it whole", async (_, name) => {
     draw();
-    type(name);
+    await type(name);
     expect(screen.queryByRole("alert")).toBeNull();
     await confirm();
     expect(sent()).toMatchObject([{ name }]);
   });
 
-  it("drops the message of the last name when the button is pressed again", () => {
+  it("drops the message of the last name when the search changes", async () => {
     draw();
-    type("...");
+    await openList();
+    search("a".repeat(81));
     expect(screen.getByRole("alert")).toBeDefined();
-    type("Gal");
+    search("Gal");
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(field().getAttribute("aria-invalid")).toBeNull();
-    expect(field().getAttribute("aria-describedby")).toBeNull();
   });
 
   it.each([
-    ["no_letter", "..."],
-    ["too_long", "a".repeat(81)],
-  ])("ties the %s message to the field, accessibly", async (_, text) => {
+    ["no_letter", "...", 0],
+    ["too_long", "a".repeat(81), 1],
+  ])("has no violation in the list for %s", async (_, text, messages) => {
     const { container } = draw();
-    type(text);
-    const described = field().getAttribute("aria-describedby")!;
-    expect(document.getElementById(described)).toBe(screen.getByRole("alert"));
+    await openList();
+    search(text);
+    expect(screen.queryAllByRole("alert")).toHaveLength(messages);
     await expectNoA11yViolations(container);
   });
 
-  it("shows markup typed as a name as text", () => {
+  it("shows markup typed as a name as text", async () => {
     draw();
-    type("<b>x</b>");
+    await type("<b>x</b>");
     const dialog = screen.getByRole("dialog");
     expect(dialog.textContent).toContain("<b>x</b>");
     expect(dialog.querySelector("b")).toBeNull();
   });
 
-  it("marks both of its buttons with the check mark", () => {
+  it("marks both of its buttons with the check mark", async () => {
     draw();
-    type("Gal");
+    await type("Gal");
     for (const each of [choose(), button("Confirmar escolha")]) {
       const icon = each.querySelector("svg")!;
       expect(icon.classList.contains("lucide-check")).toBe(true);
@@ -183,11 +192,12 @@ describe("draft-picks criterion 2: confirm, then save", () => {
 
 describe("draft-picks criterion 6: a pick on its way", () => {
   useFakeDialog();
+  useFakeNames();
 
   it("is sent once however often it is confirmed, and holds the confirmation", async () => {
     draw();
     const answer = unanswered();
-    type("Gal");
+    await type("Gal");
     await confirm();
     fireEvent.click(button("Confirmar escolha"));
     fireEvent.click(button("Voltar"));
@@ -206,7 +216,7 @@ describe("draft-picks criterion 6: a pick on its way", () => {
     try {
       draw();
       const answer = unanswered();
-      type("Gal");
+      await type("Gal");
       await confirm();
       await act(async () => vi.advanceTimersByTime(9_999));
       fireEvent.click(button("Voltar"));
@@ -215,11 +225,10 @@ describe("draft-picks criterion 6: a pick on its way", () => {
       fireEvent.click(button("Voltar"));
       expect(screen.queryByRole("dialog")).toBeNull();
       expect(document.activeElement).toBe(choose());
-      expect(field().value).toBe("Gal");
       expect(choose().getAttribute("aria-disabled")).toBe("true");
       // `disabled` would drop the focus it has just been given.
       expect(choose().hasAttribute("disabled")).toBe(false);
-      type("Elis");
+      await type("Elis");
       expect(screen.queryByRole("dialog")).toBeNull();
       expect(action).toHaveBeenCalledOnce();
       await answer({ problem: "failed" });
@@ -227,6 +236,9 @@ describe("draft-picks criterion 6: a pick on its way", () => {
         "Não foi possível salvar a escolha. Tente novamente.",
       );
       expect(choose().getAttribute("aria-disabled")).toBe("false");
+      // The search text is there on reopening.
+      await openList();
+      expect(field().value).toBe("Gal");
     } finally {
       vi.useRealTimers();
     }

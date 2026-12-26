@@ -5,6 +5,13 @@ import { describe, expect, it, vi } from "vitest";
 import type { PickResult } from "@/lib/draft/draftState";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog } from "@/testing/fakeDialog";
+import {
+  chooseFromList,
+  openList,
+  search,
+  searchField,
+  useFakeNames,
+} from "@/testing/pickList.harness";
 import { DraftBoard } from "./DraftBoard";
 import { NoDraft } from "./NoDraft";
 import { PickProvider } from "./PickProvider";
@@ -21,9 +28,7 @@ const STARTED = "2027-01-05T12:00:00.000Z";
 const action = vi.fn<(data: FormData) => Promise<PickResult>>();
 
 const button = (name: string) => screen.getByRole("button", { name });
-const choose = () => button("Escolher este nome");
-const field = () =>
-  screen.getByLabelText<HTMLInputElement>("Nome da pessoa famosa");
+const choose = () => button("Escolher um nome");
 const turnLine = () => document.getElementById(TURN_LINE_ID);
 const focused = () => document.activeElement;
 
@@ -41,21 +46,28 @@ const board = (onTurn: boolean, picks: string[] = [], startedAt = STARTED) => (
 function draw(answer: () => Promise<PickResult>) {
   action.mockReset().mockImplementation(answer);
   const page = (content: React.ReactNode) => (
-    <PickProvider action={action}>{content}</PickProvider>
+    <PickProvider action={action} addNames={vi.fn()}>
+      {content}
+    </PickProvider>
   );
   const view = render(page(board(true)));
   const show = (content: React.ReactNode) => view.rerender(page(content));
   return { ...view, show };
 }
 
-/** Types a name and confirms; `meanwhile` is the page the answer brings. */
+/** Chooses a name and confirms; `meanwhile` is the page the answer brings. */
 async function pick(meanwhile = () => {}) {
-  fireEvent.change(field(), { target: { value: "Pelé" } });
-  fireEvent.click(choose());
+  await chooseFromList("Pelé");
   await act(async () => {
     fireEvent.click(button("Confirmar escolha"));
     meanwhile();
   });
+}
+
+/** The search text, read by opening the list. */
+async function searchKept() {
+  await openList();
+  return searchField().value;
 }
 
 const answers = (problem: PickResult["problem"]) => () =>
@@ -63,6 +75,7 @@ const answers = (problem: PickResult["problem"]) => () =>
 
 describe("draft-picks: what follows a pick", () => {
   useFakeDialog();
+  useFakeNames();
 
   it("moves focus to the turn line after a saved pick, with no message", async () => {
     const { show } = draw(answers(null));
@@ -71,15 +84,16 @@ describe("draft-picks: what follows a pick", () => {
     expect(focused()).toBe(turnLine());
   });
 
-  it("keeps the text of a name already taken, with focus on the field", async () => {
+  it("keeps the text of a name already taken, with focus on the button", async () => {
     const { container } = draw(answers("name_taken"));
     await pick();
     expect(screen.getByRole("alert").textContent).toBe(
       "Este nome já foi escolhido neste draft. Escolha outro.",
     );
-    expect(field().value).toBe("Pelé");
-    expect(focused()).toBe(field());
+    expect(screen.getByRole("alert").nextElementSibling).toBe(choose());
+    expect(focused()).toBe(choose());
     await expectNoA11yViolations(container);
+    expect(await searchKept()).toBe("Pelé");
   });
 
   it.each([
@@ -91,8 +105,21 @@ describe("draft-picks: what follows a pick", () => {
     expect(screen.getByRole("alert").textContent).toBe(
       "Não foi possível salvar a escolha. Tente novamente.",
     );
-    expect(field().value).toBe("Pelé");
     expect(focused()).toBe(choose());
+    expect(await searchKept()).toBe("Pelé");
+  });
+
+  it("tells of a name not registered right before the button, which takes focus", async () => {
+    const { container } = draw(answers("not_registered"));
+    await pick();
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toBe(
+      "Este nome não está na lista. Escolha outro ou cadastre este.",
+    );
+    expect(alert.nextElementSibling).toBe(choose());
+    expect(focused()).toBe(choose());
+    await expectNoA11yViolations(container);
+    expect(await searchKept()).toBe("Pelé");
   });
 
   it("tells of a turn already used below the turn line, which takes focus", async () => {
@@ -120,6 +147,7 @@ const AGAIN = "2027-01-05T12:05:00.000Z";
 
 describe("draft-picks: a newer draft, the next turn and a late answer", () => {
   useFakeDialog();
+  useFakeNames();
 
   it("tells of a newer draft below the turn line, for who is not on turn in it", async () => {
     const { show, container } = draw(answers("undone"));
@@ -131,32 +159,34 @@ describe("draft-picks: a newer draft, the next turn and a late answer", () => {
     await expectNoA11yViolations(container);
   });
 
-  it("tells of a newer draft before the button of an empty field, for who is on turn in it", async () => {
+  it("tells of a newer draft before the button, with an empty search, for who is on turn in it", async () => {
     const { show, container } = draw(answers("undone"));
     await pick(() => show(board(true, [], AGAIN)));
     const alert = screen.getByRole("alert");
     expect(alert.textContent).toBe(NEWER_DRAFT);
     expect(alert.nextElementSibling).toBe(choose());
-    expect(field().value).toBe("");
     expect(focused()).toBe(turnLine());
     await expectNoA11yViolations(container);
+    expect(await searchKept()).toBe("");
   });
 
-  it("gives an empty field to a friend who also has the next turn", async () => {
+  it("gives an empty search to a friend who also has the next turn", async () => {
     const { show } = draw(answers(null));
     show(board(true, ["A", "B", "C"]));
     await pick(() => show(board(true, ["A", "B", "C", "Pelé"])));
     expect(screen.getByText("É a sua vez!")).toBeDefined();
-    expect(field().value).toBe("");
     expect(screen.queryByRole("alert")).toBeNull();
     expect(focused()).toBe(turnLine());
+    expect(await searchKept()).toBe("");
   });
 
-  it("empties the field for another turn, typed but not sent", () => {
+  it("empties the search for another turn, typed but not sent", async () => {
     const { show } = draw(answers(null));
-    fireEvent.change(field(), { target: { value: "Gal" } });
+    await openList();
+    search("Gal");
+    fireEvent.click(button("Voltar"));
     show(board(true, ["A", "B", "C", "D"]));
-    expect(field().value).toBe("");
+    expect(await searchKept()).toBe("");
   });
 
   it.each(["name_taken", "failed"] as const)(
@@ -165,7 +195,7 @@ describe("draft-picks: a newer draft, the next turn and a late answer", () => {
       draw(answers(problem));
       await pick();
       expect(screen.getByRole("alert")).toBeDefined();
-      fireEvent.click(choose());
+      await openList();
       fireEvent.click(button("Voltar"));
       expect(screen.queryByRole("alert")).toBeNull();
     },
@@ -191,7 +221,7 @@ describe("draft-picks: a newer draft, the next turn and a late answer", () => {
       await pick();
       await act(async () => vi.advanceTimersByTime(10_000));
       fireEvent.click(button("Voltar"));
-      // The focused button goes with its field, as the saved pick arrives.
+      // The focused button goes with its turn, as the saved pick arrives.
       await act(async () => {
         show(board(false, ["Pelé"]));
         answer({ problem: null });

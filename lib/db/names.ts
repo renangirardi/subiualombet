@@ -7,6 +7,15 @@ export async function findNames(): Promise<string[]> {
   return rows.map((row) => row.name);
 }
 
+/** The registered spelling of a normalized name, or null when none has it. */
+export async function findName(normalizedName: string): Promise<string | null> {
+  const row = await getDb().famousName.findUnique({
+    where: { normalizedName },
+    select: { name: true },
+  });
+  return row?.name ?? null;
+}
+
 /**
  * Saves the rows whose normalized name is not there yet, in one statement and in
  * the order given, and returns the normalized names it took. When it fails,

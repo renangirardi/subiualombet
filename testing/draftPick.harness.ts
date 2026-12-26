@@ -3,8 +3,11 @@
 // `next/cache` as that one asks.
 import { expect } from "vitest";
 import { pickAction } from "@/app/draftActions";
+import { insertNames } from "@/lib/db/names";
 import { getDb } from "@/lib/db/getDb";
 import type { DraftId } from "@/lib/draft/draftState";
+import { cleanPickName } from "@/lib/draft/pickName";
+import { namesToSave } from "@/lib/names/nameSaving";
 import { storeDraft } from "@/testing/draftBoard.harness";
 import { NAMES, enterAll } from "@/testing/draftPage.harness";
 import { draftLogs } from "@/testing/draftUndo.harness";
@@ -54,12 +57,17 @@ export function pickForm(draft: DraftId, number: number, name: string) {
   });
 }
 
-export function pick(
+/** Sends a pick of this name, registered first when it is a valid one. */
+export async function pick(
   browser: Browser,
   draft: DraftId,
   number: number,
   name: string,
 ) {
+  const cleaned = cleanPickName(name);
+  if (cleaned.problem === null) {
+    await insertNames(namesToSave([cleaned.name]));
+  }
   switchTo(browser);
   return pickAction(pickForm(draft, number, name));
 }
@@ -111,7 +119,7 @@ export function readTurns(html: string) {
     turnLine: [...(line ?? "").matchAll(/<p[^>]*>(.*?)<\/p>/g)].map((match) =>
       textOf(match[1]),
     ),
-    field: html.includes('id="draft-pick-name"'),
+    button: html.includes('id="draft-pick-name"'),
     explanation: html.includes("Cada um escolhe um nome por vez"),
     /** Turn by turn: the friend, and the picked name after it, if any. */
     turns: [...html.matchAll(/<li>(.*?)<\/li>/g)].map(([, item]) =>

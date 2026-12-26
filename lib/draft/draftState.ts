@@ -38,9 +38,11 @@ export type UndoResult = { problem: "replaced" | "picked" | "failed" | null };
 /**
  * The answer to a pick; null when it is saved, now or by an earlier copy of the
  * request. `undone`: that draft is gone. `turn_over`: the turn has passed.
+ * `not_registered`: the name is not in the list of registered names.
  */
 export type PickResult = {
-  problem: "name_taken" | "turn_over" | "undone" | "failed" | null;
+  problem:
+    "name_taken" | "not_registered" | "turn_over" | "undone" | "failed" | null;
 };
 
 /**
