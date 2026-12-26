@@ -72,7 +72,7 @@ The developer asked for these on 2026-12-26, to be built before the entries in "
 entries because each one works on its own. The Brief of `pick-announcement` must settle how its
 dialog fits the rule of `live-draft-room` that an update disturbs nothing a friend has in hand.
 
-- **current-round-first** (`in-progress`): On the draft page, the round being played stands out at
+- **current-round-first** (`done`): On the draft page, the round being played stands out at
   the top of the list of rounds. The rounds already finished go to the bottom of the page.
 - **pick-announcement** (`planned`): Each time a friend picks a name, the other friends see a
   dialog such as "Caio escolheu: Pelé", with a button to continue.

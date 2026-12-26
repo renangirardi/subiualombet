@@ -714,7 +714,7 @@
     {
       "slug": "current-round-first",
       "brief": "docs/features/current-round-first.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T21:11:57Z",
       "baseline": {
         "recordedAt": "2026-12-26T21:11:57Z",
@@ -736,9 +736,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "First review, 2026-12-26: nothing blocking, three minor findings (no test covered the border of the current round, a lint warning in a test, two names for one state), fixed without another review pass, by the developer's choice. The labels are in lib/messages/roundMessages.ts: messages.ts is at its 300-line limit. Left open, by the developer's choice: the part of criterion 5 that needs a screen reader. Not checked: a real phone, Safari, Firefox."
     }
   ],
   "deploys": [
