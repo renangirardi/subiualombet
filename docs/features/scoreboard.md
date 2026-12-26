@@ -188,7 +188,7 @@ The closest that must hold unedited, and what each asks of the code:
 - **Rollback to the previous version**: the section goes; nothing stored changes.
 
 ## Open questions / assumptions
-**Herald's defaults, awaiting the developer's confirmation** at this Brief's Checkpoint, most
+**Herald's defaults, all confirmed by the developer on 2026-12-26**, at this Brief's Checkpoint, most
 consequential first:
 1. **Before choosing a captain, a friend sees every death worth 1**, with a sentence saying so.
    Without this, 2 points for one death would tell who Ana's captain is. Set aside: hiding the
@@ -207,7 +207,7 @@ consequential first:
 5. **Between "Seu capitão" and the lists**, on the page where deaths are recorded. Set aside: a page
    of its own; the points only inside each list; also a line on `/`, which needs new data there.
 
-**Smaller defaults, awaiting confirmation with them:**
+**Smaller defaults, confirmed with them:**
 
 6. **Ties share a place and the next is skipped** (1º, 1º, 3º). Set aside: 1º, 1º, 2º.
 7. **The change of points is not read out** after a record or an undo; the message about the death
