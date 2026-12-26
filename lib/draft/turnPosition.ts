@@ -47,3 +47,25 @@ export function draftRounds(): Round[] {
     return { number: round, reversed: isReversed(round), turns };
   });
 }
+
+/** What a round of the board says about itself, or null for nothing. */
+export type RoundState = "current" | "finished" | null;
+
+export type BoardRound = Round & { state: RoundState };
+
+/**
+ * The rounds as the board lists them after `picked` saved picks: the one of the
+ * next turn, those to come, then the finished ones. A finished draft lists them
+ * from 1 to 5, with nothing to say of any.
+ */
+export function boardRounds(picked: number): BoardRound[] {
+  const turn = nextTurn(picked);
+  const rounds = draftRounds();
+  if (!turn) return rounds.map((round) => ({ ...round, state: null }));
+  const current = Math.ceil(turn.number / PLAYER_COUNT);
+  const marked = rounds.map((round): BoardRound => {
+    if (round.number === current) return { ...round, state: "current" };
+    return { ...round, state: round.number < current ? "finished" : null };
+  });
+  return [...marked.slice(current - 1), ...marked.slice(0, current - 1)];
+}

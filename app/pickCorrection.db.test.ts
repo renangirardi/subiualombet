@@ -63,14 +63,14 @@ describe.skipIf(!testDatabaseUrl)("pick-correction: the record", () => {
       expect(await turnsWithButton(friends)).toEqual({
         Ana: [2, 7],
         Bia: [4, 5],
-        Caio: [1, 8, 9],
+        Caio: [9, 1, 8],
         Duda: [3, 6],
       });
       const html = await openBoard(friends.Caio, "2027");
       expect(buttonsOf(html)).toEqual([
+        [9, "Corrigir Famoso 9"],
         [1, "Corrigir Famoso 1"],
         [8, "Corrigir Famoso 8"],
-        [9, "Corrigir Famoso 9"],
       ]);
     });
 

@@ -86,7 +86,7 @@ const names = () =>
 describe("pick-correction criterion 1: the buttons of the board", () => {
   it.each<[number, number | null, number[]]>([
     [0, 1, []],
-    [9, 1, [1, 8, 9]],
+    [9, 1, [9, 1, 8]],
     [20, 2, [2, 7, 10, 15, 18]],
     [20, 4, [4, 5, 12, 13, 20]],
     [20, null, []],

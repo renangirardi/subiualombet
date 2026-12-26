@@ -47,13 +47,16 @@ function expected(count: number, friend: string) {
           ...(count === 0 ? ["Quem começa: Caio"] : []),
           ...(count > 0 && !onTurn ? [`Agora é a vez de: ${turn}`] : []),
         ];
+  const turns = OWNERS.map((owner, index) =>
+    index < count ? [owner, FAMOUS[index]] : [owner],
+  );
+  // In page order: the current round first (current-round-first).
+  const first = count === 20 ? 0 : count - (count % 4);
   return {
     turnLine: line,
     button: count < 20 && onTurn,
     explanation: count < 20,
-    turns: OWNERS.map((owner, index) =>
-      index < count ? [owner, FAMOUS[index]] : [owner],
-    ),
+    turns: [...turns.slice(first), ...turns.slice(0, first)],
   };
 }
 

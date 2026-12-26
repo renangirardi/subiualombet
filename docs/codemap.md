@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-26 by Artificer (unlisted-death).
+> of truth. Updated 2026-12-26 by Artificer (current-round-first).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -46,7 +46,8 @@ The files to open first.
   `components/draft/StartDraft.tsx`, `components/draft/useDraftStart.ts`
 - `draft-undo` — `components/draft/UndoDraft.tsx`, `components/draft/useDraftUndo.ts`
 - `draft-board` — `components/draft/DraftBoard.tsx`, `components/draft/DraftRound.tsx`,
-  `components/draft/NoDraft.tsx`
+  `components/draft/NoDraft.tsx`, `lib/draft/turnPosition.ts` (`boardRounds`: the order and state
+  of the rounds), `lib/messages/roundMessages.ts`
 - `draft-picks` — `components/draft/PickProvider.tsx`, `components/draft/useDraftPick.ts`,
   `components/draft/PickButton.tsx`, `components/draft/TurnLine.tsx`
 - `pick-correction` — `components/draft/CorrectionProvider.tsx`,

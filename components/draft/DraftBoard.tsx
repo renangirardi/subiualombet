@@ -1,5 +1,5 @@
 import type { OrderPlayer } from "@/lib/draft/draftState";
-import { draftRounds, nextTurn } from "@/lib/draft/turnPosition";
+import { boardRounds, nextTurn } from "@/lib/draft/turnPosition";
 import { messages } from "@/lib/messages/messages";
 import { BackLink } from "./BackLink";
 import { CaptainLink } from "./CaptainLink";
@@ -51,7 +51,7 @@ export function DraftBoard(props: Props) {
         <BackLink />
       </div>
       <div className={styles.draft}>
-        {draftRounds().map((round) => (
+        {boardRounds(picks.length).map((round) => (
           <DraftRound
             key={round.number}
             draft={{ year, startedAt }}

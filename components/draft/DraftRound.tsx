@@ -1,13 +1,14 @@
 import type { DraftId, OrderPlayer } from "@/lib/draft/draftState";
-import type { Round } from "@/lib/draft/turnPosition";
+import type { BoardRound } from "@/lib/draft/turnPosition";
 import { messages } from "@/lib/messages/messages";
+import { roundMessages } from "@/lib/messages/roundMessages";
 import styles from "./draft.module.css";
 import { PlayerIdentity } from "./PlayerIdentity";
 import { TurnCorrection } from "./TurnCorrection";
 
 type Props = {
   draft: DraftId;
-  round: Round;
+  round: BoardRound;
   players: OrderPlayer[];
   picks: string[];
   /** The place of the friend looking, who may correct its picks. */
@@ -18,10 +19,15 @@ export function DraftRound(props: Props) {
   const { draft, round, players, picks, ownPosition } = props;
   const titleId = `draft-round-${round.number}`;
   const first = round.turns[0].number;
+  const current = round.state === "current";
   return (
-    <div className={styles.part}>
+    <div className={current ? `${styles.part} ${styles.current}` : styles.part}>
+      {current && <p>{roundMessages.current}</p>}
+      {round.state === "finished" && <p>{roundMessages.finished}</p>}
       <div className={styles.roundTitle}>
-        <h2 id={titleId}>{messages.board.round(round.number)}</h2>
+        <h2 id={titleId} aria-current={current || undefined}>
+          {messages.board.round(round.number)}
+        </h2>
         {round.reversed && <p>{messages.board.reversed}</p>}
       </div>
       <ol
