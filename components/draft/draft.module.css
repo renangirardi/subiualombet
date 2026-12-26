@@ -108,6 +108,13 @@
   gap: var(--spacing-md);
 }
 
+/* The round being played. Its edge is inside, and thinner than a focus ring. */
+.current {
+  padding: var(--spacing-md);
+  border: var(--sizing-border) solid var(--color-moon);
+  border-radius: var(--radius-surface);
+}
+
 .years {
   display: flex;
   flex-wrap: wrap;

@@ -41,9 +41,11 @@ function turnLine(): string[] {
   });
 }
 
+/** The turns by number: turn 1 first, wherever its round is on the page. */
 const turns = () =>
   screen
-    .getAllByRole("list")
+    .getAllByRole<HTMLOListElement>("list")
+    .sort((one, other) => one.start - other.start)
     .flatMap((list) => within(list).getAllByRole("listitem"));
 
 const pickButton = () =>
