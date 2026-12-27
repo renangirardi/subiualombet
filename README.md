@@ -10,12 +10,15 @@ The interface is in Brazilian Portuguese. Code, comments and documentation are i
 - A night-cemetery look, with each friend shown by their Google photo or initials.
 - Any friend draws the year's draft order, and can undo the draw until the first pick.
 - A draft board shows the 20 turns of the snake draft.
+- During the draft, the round being played comes first, marked as current.
 - The friends keep a shared list of famous people's names, added one or many at a time.
 - Any friend can remove a wrong name from that list; saved picks keep theirs.
 - The friend on turn searches that list, or registers a missing name, and confirms the pick; a name
   already picked is refused.
 - A friend can correct the spelling of their own picks, also from the list.
 - The home page and the draft page update by themselves as friends sign in, draw and pick.
+- On the draft page, a dialog tells each friend what the others picked and whose turn it is, with the
+  latest name large and a tiny photo or initials of who picked it.
 - After the draft, each friend chooses one captain, and the choice is final.
 - The four lists side by side, with captains marked.
 - Any friend records the death of a listed person, with its date, and can undo the record.

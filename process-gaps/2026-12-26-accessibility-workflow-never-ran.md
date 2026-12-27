@@ -10,4 +10,6 @@
   connection, before the next feature with a UI.
 - **More evidence (Scribe, second `/quest-ship`, 2026-12-26)**: still never run. Seven more features
   with a UI shipped, audited only by hand on a local build.
+- **More evidence (Scribe, third `/quest-ship`, 2026-12-27)**: still never run. Three more features
+  with a UI shipped, audited the same way.
 - **Status**: logged, not yet reviewed.
