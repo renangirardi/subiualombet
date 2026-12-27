@@ -67,6 +67,7 @@ the highlighted name is found twice, on the board and in the dialog. **Only thes
 | `currentRoundLive.test.tsx:69, 178` | The same | Its text, exact |
 | `LiveDraft.test.tsx:84, 116, 186, 222` | Name sought outside the dialog | On the board; in 5 s |
 | `components/art/friendAvatarEntryPoint.test.tsx:149` | One more prop: size | No email or `id` |
+| `styles/tokens.test.ts:7-17` | One more row: `moon` on `surface`, as text | Every pair, at 4.5:1 |
 
 What tests that hold ask of the code: the picture is outside the `p` that names the dialog
 (`Announcement.test.tsx:54`); no new `p` or `li` (`shown`); no `<b>` (`Announcement.test.tsx:91`);
