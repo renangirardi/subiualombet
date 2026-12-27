@@ -14,6 +14,10 @@ Baseline: WCAG AA, as defined in `guilds/ux-frontend.md`, "Accessibility baselin
 | 2026-12-26 | `/` (signed out and in), `/names` | 100 | Local Lighthouse, `next start` of `1bf5a1c`, made-up data |
 | 2026-12-26 | `/seasons/2027/draft` (mid-draft, finished), `/seasons/2027` | 100 | As above |
 | 2026-12-26 | `/seasons/2026`, with listed and unlisted deaths and the scoreboard | 100 | As above |
+| 2026-12-27 | `/`, signed out and signed in | 100 | Local Lighthouse 12, `next start` of `2cf34e3`, made-up data |
+| 2026-12-27 | Draft page: 5 picks (round 2 first, round 1 last) and finished | 100 | As above |
+| 2026-12-27 | Announcement: one pick, several, 15 lines with the draft's end | 100 | As above, snapshot mode |
+| 2026-12-27 | Announcement with a loaded photo, 360 px only | 100 | As above, snapshot mode |
 
 On 2026-12-26, axe (WCAG 2.x A and AA) on the signed-in pages of the local build, with no draft,
 mid-draft and with the draft finished, found 0 violations. It could not decide color contrast.
@@ -23,6 +27,22 @@ violations. It could not decide color contrast.
 
 Not checked at that ship: signed-in pages on production, a real phone, Safari, Firefox and a screen
 reader.
+
+On the local build of `2cf34e3`, from a clean clone, axe (WCAG 2.0 to 2.2, A and AA) on the pages and
+dialogs of the 2026-12-27 rows found 0 violations. It could not decide color contrast on these views.
+The audits ran at 360 and 1280 px unless a row says otherwise.
+
+The dialog was also used on that build in Chromium, the friends in separate browser contexts. Focus
+starts on "Continuar" and Escape closes the dialog. Focus then goes to "Escolher um nome" on one's own
+turn, else to the turn line. There were no console errors beyond the expected ones.
+
+Seen there, and by design:
+
+- With 15 lines at 360x780 the dialog opens at its top, so the latest pick is below the fold.
+- A correction left open while the round completes scrolls the page to the bottom when closed.
+
+Not checked at that ship: a screen reader (a pick said once included), a real phone, Safari, Firefox,
+signed-in pages on production and runtime logs.
 
 Not audited yet: signed-in pages on production. On pull requests, the `Accessibility` workflow is
 meant to audit `/` of the Vercel Preview and keep the report as an artifact.
@@ -36,6 +56,8 @@ fails on a score below 90 and that the pull request is not green before it ends.
 cause, not confirmed, is that Vercel creates no GitHub deployments for this repository.
 
 2026-12-26, second ship (`1bf5a1c`): still pending. The workflow has still never run.
+
+2026-12-27, third ship (`2cf34e3`): still pending. The workflow has still never run.
 
 ## Manual keyboard and screen-reader checks
 
