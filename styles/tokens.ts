@@ -70,6 +70,8 @@ export const sizing = {
   // Width and height of an icon beside a label.
   icon: 20,
   photo: 64,
+  // The picture in the announcement of new picks.
+  photoSmall: 32,
   photoBorder: 3,
   border: 1,
   focusRing: 3,

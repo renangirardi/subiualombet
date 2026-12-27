@@ -75,13 +75,19 @@ function server(first: Shown) {
 
 const text = (value: string) => () => onScreen(value) !== null;
 
+/** A text of the board: the announcement repeats the picked name. */
+const onBoard = (value: string) =>
+  screen.queryByText(value, {
+    ignore: "dialog *, [role=status], [role=status] *",
+  });
+
 describe("live-draft-room criterion 1: within 5 seconds", () => {
   it("shows Caio's pick on Ana's page, with her turn and button", async () => {
     const ana = boardOf({ own: 2 });
     drawLive(ana);
     const route = server(ana);
     const picked = boardOf({ own: 2, picks: ["Pelé"] });
-    const delay = await route.delayOf(picked, text("Pelé"));
+    const delay = await route.delayOf(picked, () => onBoard("Pelé") !== null);
     expect(delay).toBeLessThanOrEqual(5000);
     expect(screen.getByText(TEXTS.yourTurn)).toBeDefined();
     expect(pickButton()).not.toBeNull();
@@ -113,7 +119,7 @@ describe("live-draft-room criterion 1: within 5 seconds", () => {
     drawLive(boardOf());
     for (let count = 1; count <= 20; count += 1) {
       await update(boardOf({ picks: TWENTY.slice(0, count) }));
-      expect(screen.getByText(`Nome ${count}`)).toBeDefined();
+      expect(onBoard(`Nome ${count}`)).not.toBeNull();
     }
     const made = requests.length;
     await tick(31 * MINUTE);
@@ -183,7 +189,7 @@ describe("live-draft-room criterion 2: the page that asks", () => {
     expect(onScreen(TEXTS.paused)).toBeNull();
     expect(requests).toHaveLength(made + 1);
     await answerNow(boardOf({ picks: ["Pelé", "Zico"] }));
-    expect(onScreen("Zico")).not.toBeNull();
+    expect(onBoard("Zico")).not.toBeNull();
     expect(requests).toHaveLength(made + 1);
   });
 
@@ -219,7 +225,7 @@ describe("live-draft-room criterion 2: the page that asks", () => {
       }
       await update(boardOf({ picks: ["a", "Zico"] }));
       await answer(null, () => view.page(boardOf({ picks: ["a"] })));
-      expect(onScreen("Zico")).not.toBeNull();
+      expect(onBoard("Zico")).not.toBeNull();
     },
   );
 

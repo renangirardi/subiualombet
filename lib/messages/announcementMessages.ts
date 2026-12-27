@@ -3,6 +3,8 @@
 
 export const announcementMessages = {
   pick: (friend: string, name: string) => `${friend} escolheu: ${name}`,
+  /** The same line without the name, which the highlight sets apart. */
+  said: (friend: string) => `${friend} escolheu:`,
   several: "Novas escolhas:",
   yourTurn: "Agora é a sua vez!",
   close: "Continuar",

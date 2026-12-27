@@ -2,6 +2,7 @@
 // captains, with 20 picks only, and also when pick 20 arrives by itself.
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { textOf } from "@/testing/announcement.harness";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 import {
   boardOf,
@@ -37,7 +38,7 @@ describe("captain-choice criterion 1: the draft page's link", () => {
     await update(boardOf({ picks: TWENTY }));
     expect(link()!.getAttribute("href")).toBe("/seasons/2027");
     // The news of pick 20 is in the announcement.
-    expect(screen.getByRole("dialog").textContent).toBe(
+    expect(textOf(screen.getByRole("dialog"))).toBe(
       "Bia escolheu: Nome 20O draft terminou: cada um tem seus cinco nomes.Continuar",
     );
   });

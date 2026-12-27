@@ -3,6 +3,7 @@
 import { act, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Shown } from "@/lib/draft/liveBoard";
+import { textOf } from "@/testing/announcement.harness";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 import {
   AGAIN,
@@ -41,8 +42,10 @@ const duda = (options: Parameters<typeof boardOf>[0] = {}) =>
 type Row = [string, Shown, Shown, string | { dialog: string }];
 
 /** The whole text of the open dialog, without its button's. */
-const shownInDialog = () =>
-  dialog()?.textContent?.replace(/Continuar$/, "") ?? null;
+const shownInDialog = () => {
+  const box = dialog();
+  return box ? textOf(box).replace(/Continuar$/, "") : null;
+};
 const rows: Row[] = [
   [
     "one new pick",

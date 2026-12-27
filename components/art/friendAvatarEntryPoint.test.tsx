@@ -132,7 +132,7 @@ describe("friend-avatar criterion 5: only through FriendAvatar", () => {
     expect(bypasses("components/auth/Fine.tsx", source)).toEqual([]);
   });
 
-  it("takes a position, a name and a photo address, no email and no id", () => {
+  it("takes a position, a name, a photo address and a size, no email and no id", () => {
     const path = "components/art/FriendAvatar.tsx";
     const file = ts.createSourceFile(
       path,
@@ -146,6 +146,11 @@ describe("friend-avatar criterion 5: only through FriendAvatar", () => {
     const members = (props.type as ts.TypeLiteralNode).members.map((member) =>
       member.name!.getText(),
     );
-    expect(members.sort()).toEqual(["listPosition", "name", "photoUrl"]);
+    expect(members.sort()).toEqual([
+      "listPosition",
+      "name",
+      "photoUrl",
+      "size",
+    ]);
   });
 });

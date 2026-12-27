@@ -2,6 +2,7 @@
 // happens around the open dialog, on a page whose updates the test holds.
 import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { textOf } from "@/testing/announcement.harness";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 import {
   AGAIN,
@@ -231,7 +232,7 @@ describe("correction-from-list criterion 5: the list as the draft changes under 
     expect(heard()).toEqual([]);
     expect(announcer().textContent).toBe("");
     await press("Voltar");
-    expect(dialog()?.textContent).toBe(
+    expect(textOf(dialog()!)).toBe(
       "Novas escolhas:Ana escolheu: ZicoDuda escolheu: ElisAgora é a vez de: Bia.Continuar",
     );
     expect(heard()).toEqual([]);
