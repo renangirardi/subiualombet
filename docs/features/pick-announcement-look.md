@@ -12,7 +12,7 @@ of `docs/quest-brief.md`, "Scope". It touches `components/draft/`, `components/a
 | --- | --- |
 | Photo | `FriendAvatar`, 32 px, to the left of the highlight's text |
 | "Caio escolheu:" | Size `md`, regular, in `text` |
-| "Pelé" | On its own line below: size `2xl`, weight 700, in `text` |
+| "Pelé" | On its own line below: size `2xl`, weight 700, in `moon` |
 | The turn, or the end of the draft | Below all picks: size `md`, regular, in `text-muted` |
 
 - **One pick**: the highlight, then the turn.
@@ -79,16 +79,18 @@ rules stay as they are (`FriendAvatar.test.tsx:88-97`, `FriendSubstitute.test.ts
 - **Two picks in a row by Bia**: only the later one is highlighted, with her photo.
 - **A photo that failed** may be tried once more when the highlight moves to another line.
 - **Enlarged text**: the circle keeps its size and may clip the initials; the name is beside it.
-- **Forced colors**: the substitute may lose its fill. The name stands out by size and weight.
+- **Forced colors**: the substitute may lose its fill. The name loses its color, and stands out
+  by size and weight.
 
 ## Open questions / assumptions
-Herald's defaults, for the developer to confirm at this Brief's Checkpoint:
+Decided by the developer on 2026-12-27, from a preview of both colors: the name in `moon` (4).
+Herald's other defaults were all confirmed then, at this Brief's Checkpoint:
 1. **"The chosen name" is the famous person's**, not the friend's. Set aside: highlighting both.
 2. **With several picks, only the last has photo and big name.** Set aside: a photo on every line,
    or the latest pick on top, which breaks the turn order.
 3. **32 px photo, with the initials or ghost as substitute.** Set aside: 24 px, too small for
    initials; no picture when there is no photo.
-4. **The name in the text color, 24 px bold.** Set aside: the moon's yellow, or the heading font.
+4. **The name in the moon's yellow, 24 px bold.** Set aside: the text color, or the heading font.
 5. **The turn is quieter, also on one's own turn.** Set aside: "Agora é a sua vez!" in full color.
 
 For Artificer: find the player on the board by the pick's number. Name the size in `sizing`. Update
