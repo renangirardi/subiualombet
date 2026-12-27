@@ -46,8 +46,15 @@ describe("pick-announcement-look criterion 3: the picture", () => {
     expect(src()).toEqual([ANA]);
     expect(pictures()[0].getAttribute("alt")).toBe("");
     expect(pictures()[0].classList.contains(avatar.small)).toBe(true);
-    // Outside the paragraph and beside the words, never inside them.
-    expect(pictures()[0].closest("p")).toBeNull();
+  });
+
+  it("keeps the photo out of the words that name the dialog", async () => {
+    await announce({ 1: CAIO });
+    const name = dialog()!.getAttribute("aria-labelledby")!;
+    const words = document.getElementById(name)!;
+    expect(textOf(words)).toBe("Caio escolheu: Pelé");
+    expect(src()).toEqual([CAIO]);
+    expect(words.contains(pictures()[0])).toBe(false);
   });
 
   it("shows the small initials when there is no photo", async () => {
