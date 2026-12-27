@@ -39,7 +39,7 @@ function useAnnouncementModal(outlives: Outlives) {
 
   useEffect(() => {
     const box = dialog.current!;
-    // Read now: React empties the ref before it runs the cleanup.
+    // Copied here only for the lint rule `react-hooks/exhaustive-deps`.
     const page = outlives.current;
     return () => {
       // The dialog is still there when React only runs the effect again. The
