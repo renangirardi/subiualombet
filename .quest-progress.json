@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-27T02:32:03Z",
+  "updatedAt": "2026-12-27T02:36:00Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -774,7 +774,7 @@
     {
       "slug": "pick-announcement-look",
       "brief": "docs/features/pick-announcement-look.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-27T02:06:33Z",
       "baseline": {
         "recordedAt": "2026-12-27T00:20:59Z",
@@ -796,9 +796,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "Review, 2026-12-27: nothing blocking; two minor findings (a test that could not fail, a text written twice) fixed without another review pass, by the developer's choice. Not checked: a screen reader, a real phone, Safari, Firefox, the built app in a browser."
     }
   ],
   "deploys": [
