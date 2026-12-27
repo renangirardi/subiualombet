@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-26 by Artificer (pick-announcement).
+> of truth. Updated 2026-12-27 by Artificer (pick-announcement-look).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -63,6 +63,8 @@ The files to open first.
 - `pick-announcement` — `components/draft/Announcer.tsx`, `components/draft/useNewPicks.ts`,
   `components/draft/Announcement.tsx`, `lib/draft/announcement.ts`,
   `lib/messages/announcementMessages.ts`, `components/draft/announcement.module.css`
+- `pick-announcement-look` — `components/draft/Announcement.tsx` (the highlight),
+  `components/draft/announcement.module.css`, `components/art/FriendAvatar.tsx` (the small size)
 - `live-home` — `components/draft/LiveHome.tsx`, `hooks/useLiveHome.ts`,
   `hooks/useLivePolled.ts`, `hooks/poller.ts`, `lib/draft/liveHome.ts`,
   `components/draft/useHomeActions.ts`, `components/draft/HomeAnnouncer.tsx`

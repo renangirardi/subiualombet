@@ -27,6 +27,14 @@
   line-height: var(--line-height-2xl);
 }
 
+/* After the two above, whose size it replaces. */
+.small {
+  width: var(--sizing-photo-small);
+  height: var(--sizing-photo-small);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
 .substitute svg {
   width: 100%;
   height: 100%;

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-27T00:16:12Z",
+  "updatedAt": "2026-12-27T02:36:00Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -770,6 +770,36 @@
         }
       },
       "note": "First review, 2026-12-26: nothing blocking; the focus moved on leaving the page and a wrong comment were fixed in a full pass. Second review: one comment, fixed without another pass, by the developer's choice. Left as is, by their choice: an own pick from another device that arrives with the dialog open changes the turn with nothing read out. Left open: the part of criterion 6 that needs a screen reader. Not checked: a real phone, Safari, Firefox, the built app in a browser."
+    },
+    {
+      "slug": "pick-announcement-look",
+      "brief": "docs/features/pick-announcement-look.md",
+      "status": "done",
+      "forgedAt": "2026-12-27T02:06:33Z",
+      "baseline": {
+        "recordedAt": "2026-12-27T00:20:59Z",
+        "passing": 3669,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Review, 2026-12-27: nothing blocking; two minor findings (a test that could not fail, a text written twice) fixed without another review pass, by the developer's choice. Not checked: a screen reader, a real phone, Safari, Firefox, the built app in a browser."
     }
   ],
   "deploys": [

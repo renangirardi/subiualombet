@@ -2,6 +2,7 @@
 // criteria 3 and 4, and the edge cases.
 import { fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { textOf } from "@/testing/announcement.harness";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 import {
   AGAIN,
@@ -66,7 +67,7 @@ describe("current-round-first criterion 3: it follows the draft", () => {
     for (const name of four) {
       expect(within(first).getByText(name)).toBeDefined();
     }
-    expect(dialog()?.textContent).toBe(
+    expect(textOf(dialog()!)).toBe(
       "Bia escolheu: Nome 4Agora é a vez de: Bia.Continuar",
     );
     expect(heard()).toEqual([]);
@@ -175,7 +176,7 @@ describe("current-round-first criterion 4: nothing in hand is lost", () => {
       name: "Edson",
     });
     // Only the announcement is open: the correction's dialog is closed.
-    expect(dialog()?.textContent).toBe(
+    expect(textOf(dialog()!)).toBe(
       "Bia escolheu: Nome 4Agora é a vez de: Bia.Continuar",
     );
   });

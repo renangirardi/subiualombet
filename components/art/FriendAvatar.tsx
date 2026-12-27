@@ -6,6 +6,8 @@ type Props = {
   listPosition: number | null;
   name: string;
   photoUrl: string | null;
+  /** 32 px instead of 64 px. */
+  size?: "small";
 };
 
 /**
@@ -13,11 +15,18 @@ type Props = {
  * there is none or it fails to load. Decorative, so the friend's name must be
  * visible text beside it.
  */
-export function FriendAvatar({ listPosition, name, photoUrl }: Props) {
+export function FriendAvatar({ listPosition, name, photoUrl, size }: Props) {
   const substitute = (
-    <FriendSubstitute listPosition={listPosition} name={name} />
+    <FriendSubstitute listPosition={listPosition} name={name} size={size} />
   );
   if (!photoUrl) return substitute;
-  // Keyed, so that a new address is tried after one has failed.
-  return <FriendPhoto key={photoUrl} src={photoUrl} fallback={substitute} />;
+  return (
+    // Keyed, so that a new address is tried after one has failed.
+    <FriendPhoto
+      key={photoUrl}
+      src={photoUrl}
+      fallback={substitute}
+      size={size}
+    />
+  );
 }

@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { StrictMode, useRef, type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 import type { ToldPick } from "@/lib/draft/announcement";
-import { dialogs, live, shown } from "@/testing/announcement.harness";
+import { dialogs, live, shown, textOf } from "@/testing/announcement.harness";
 import { expectNoA11yViolations } from "@/testing/expectNoA11yViolations";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 import {
@@ -58,9 +58,10 @@ describe("Announcement", () => {
   it("is named 'Novas escolhas:' and lists several picks", () => {
     draw([PELE, ZICO]);
     expect(described("aria-labelledby")).toBe("Novas escolhas:");
-    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(
-      ["Caio escolheu: Pelé", "Ana escolheu: Zico"],
-    );
+    expect(screen.getAllByRole("listitem").map(textOf)).toEqual([
+      "Caio escolheu: Pelé",
+      "Ana escolheu: Zico",
+    ]);
   });
 
   it.each([

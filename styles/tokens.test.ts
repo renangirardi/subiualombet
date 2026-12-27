@@ -9,6 +9,7 @@ const textPairs = [
   ["textMuted", "background"],
   ["text", "surface"],
   ["textMuted", "surface"],
+  ["moon", "surface"],
   ["onPrimary", "primary"],
   ["onPrimary", "success"],
   ["onPrimary", "textMuted"],

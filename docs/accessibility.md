@@ -608,3 +608,26 @@ again after the review's fix, with Next's own navigation (no full page load), to
 
 Not checked: a screen reader, so that a pick said once is still to be heard; a real phone, Safari,
 Firefox, the built app, forced colors, 180 px wide and enlarged text.
+
+## Pick announcement look, by-hand checks (2026-12-27)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/pick-announcement-look.md`,
+with made-up friends and names, a drawn cartoon as the only photo and a new local database, on Node
+24, at 360x780, 360x360 and 1280x800. The picks were written to the database under the open page.
+Not repeated on the built app.
+
+| Check | Result |
+| --- | --- |
+| One pick with a photo and without; with no friend's name, the ghost: a 32 px circle, initials 12 px | Pass |
+| The picked name on its own line, 24 px bold in the moon's color; the turn below, muted | Pass |
+| From one line to two and back: the highlight moves, the dialog and the focus on "Continuar" stay | Pass |
+| A photo that fails shows the initials; a new address shows under the open dialog, nothing read out | Pass |
+| Name and description of the dialog in the browser's accessibility tree: the texts, no initials | Pass |
+| 60-character friends' names and 80-character picks without spaces: they wrap, nothing scrolls sideways | Pass |
+| The photo stays 32x32 beside them; the board's pictures stay 64 px | Pass |
+| 15 lines: the dialog scrolls inside, opens at its top, "Continuar" in sight | Pass |
+| Forced colors, as Chromium emulates them: the name stands out by size and weight | Pass |
+| axe (WCAG 2 A and AA), with 1 and with 15 lines | No violations |
+
+Not checked: a screen reader, a real phone, Safari, Firefox, a real high-contrast mode, the built
+app, 180 px wide and enlarged text.

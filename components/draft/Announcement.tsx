@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useId, useState, type RefObject } from "react";
+import { FriendAvatar } from "@/components/art/FriendAvatar";
 import { isOwnPick, type ToldPick } from "@/lib/draft/announcement";
 import { turnNews } from "@/lib/draft/describeChange";
 import type { BoardView } from "@/lib/draft/draftState";
+import { turnPosition } from "@/lib/draft/turnPosition";
 import { announcementMessages as text } from "@/lib/messages/announcementMessages";
 import own from "./announcement.module.css";
 import styles from "./draft.module.css";
@@ -64,6 +66,79 @@ function turnSentence(board: BoardView) {
   return turn.kind === "yours" ? text.yourTurn : turnText(turn);
 }
 
+type HighlightProps = {
+  board: BoardView;
+  pick: ToldPick;
+  /** What holds the words: a paragraph alone, a part of a list's line. */
+  as: "p" | "span";
+  id?: string;
+};
+
+/** The latest pick: who made it, with their picture, and the name large. */
+function Highlight({ board, pick, as: Words, id }: HighlightProps) {
+  const position = turnPosition(pick.number);
+  const player = board.players.find((each) => each.position === position)!;
+  return (
+    <>
+      <FriendAvatar
+        size="small"
+        listPosition={player.listPosition}
+        name={player.name}
+        photoUrl={player.imageUrl}
+      />
+      <Words id={id}>
+        {text.said(named(pick.friend))}{" "}
+        <span className={own.name}>{pick.name}</span>
+      </Words>
+    </>
+  );
+}
+
+type PicksProps = {
+  board: BoardView;
+  picks: ToldPick[];
+  nameId: string;
+  restId: string;
+};
+
+/**
+ * The picks and the turn: what names the dialog, one pick or the title of
+ * several, and what describes it.
+ */
+function Picks({ board, picks, nameId, restId }: PicksProps) {
+  const latest = picks[picks.length - 1];
+  const one = picks.length === 1;
+  return (
+    <>
+      {one ? (
+        <div className={own.highlight}>
+          <Highlight board={board} pick={latest} as="p" id={nameId} />
+        </div>
+      ) : (
+        <p id={nameId}>{text.several}</p>
+      )}
+      <div id={restId}>
+        {!one && (
+          <ul className={own.lines}>
+            {picks.map((pick) =>
+              pick === latest ? (
+                <li key={pick.number} className={own.highlight}>
+                  <Highlight board={board} pick={pick} as="span" />
+                </li>
+              ) : (
+                <li key={pick.number}>
+                  {text.pick(named(pick.friend), pick.name)}
+                </li>
+              ),
+            )}
+          </ul>
+        )}
+        <p className={own.turn}>{turnSentence(board)}</p>
+      </div>
+    </>
+  );
+}
+
 type Props = {
   board: BoardView;
   picks: ToldPick[];
@@ -76,12 +151,6 @@ export function Announcement({ board, picks, onClose, outlives }: Props) {
   const { dialog, safe } = useAnnouncementModal(outlives);
   const nameId = useId();
   const restId = useId();
-  const lines = picks.map((pick) => ({
-    number: pick.number,
-    line: text.pick(named(pick.friend), pick.name),
-  }));
-  const one = lines.length === 1;
-
   return (
     <dialog
       ref={dialog}
@@ -98,17 +167,7 @@ export function Announcement({ board, picks, onClose, outlives }: Props) {
         if (!dialog.current?.open) onClose();
       }}
     >
-      <p id={nameId}>{one ? lines[0].line : text.several}</p>
-      <div id={restId}>
-        {!one && (
-          <ul className={own.lines}>
-            {lines.map(({ number, line }) => (
-              <li key={number}>{line}</li>
-            ))}
-          </ul>
-        )}
-        <p>{turnSentence(board)}</p>
-      </div>
+      <Picks board={board} picks={picks} nameId={nameId} restId={restId} />
       <Arrived board={board} />
       <div className={own.actions}>
         <button

@@ -8,11 +8,18 @@ import type { Shown } from "@/lib/draft/liveBoard";
 export const duda = (options: Parameters<typeof boardOf>[0] = {}) =>
   boardOf({ own: 3, ...options });
 
+/** An element's text without its `aria-hidden` parts: a picture's initials. */
+export function textOf(element: Element): string {
+  const copy = element.cloneNode(true) as Element;
+  for (const part of copy.querySelectorAll("[aria-hidden=true]")) part.remove();
+  return copy.textContent ?? "";
+}
+
 /** The open dialog's texts, one by one, without what it reads out. */
 export const shown = () =>
   Array.from(
     dialog()?.querySelectorAll("p:not([aria-live]), li") ?? [],
-    (each) => each.textContent,
+    textOf,
   );
 
 /** How many dialogs the page has, open or not. */
