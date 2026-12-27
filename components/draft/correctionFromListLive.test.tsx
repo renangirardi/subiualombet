@@ -231,7 +231,10 @@ describe("correction-from-list criterion 5: the list as the draft changes under 
     expect(heard()).toEqual([]);
     expect(announcer().textContent).toBe("");
     await press("Voltar");
-    expect(heard()).toEqual(["2 novas escolhas. Agora é a vez de: Bia."]);
+    expect(dialog()?.textContent).toBe(
+      "Novas escolhas:Ana escolheu: ZicoDuda escolheu: ElisAgora é a vez de: Bia.Continuar",
+    );
+    expect(heard()).toEqual([]);
   });
 });
 

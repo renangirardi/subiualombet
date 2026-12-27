@@ -578,3 +578,33 @@ Full-page captures with forced colors mixed both palettes, so the check used a t
 
 Not checked: a screen reader, so that the current round's heading is still to be heard as the
 current one; a real phone, Safari, Firefox, the built app, 180 px wide and enlarged text.
+
+## Pick announcement, by-hand checks (2026-12-26)
+
+`next dev` with the test sign-in in headless Chromium, `docs/features/pick-announcement.md`, with
+made-up friends and names and a new local database, on Node 24, at 360x780, 360x360 and 1280x800.
+The draft, and the picks by others, were written to the database under the open page. A hidden tab
+was stood in for by overriding `visibilityState`, the 30 minutes by the test browser's clock, a
+disconnection by taking it offline, and a call on its way by holding the request. Not repeated on
+the built app.
+
+| Check | Result |
+| --- | --- |
+| Picks made while the tab was hidden, after the pause and while offline: announced on return; no request while hidden | Pass |
+| Offline: the notice stays in `status` behind the dialog; on closing, "Conexão recuperada." | Pass |
+| A correction closed by saving: one announcement with the picks that waited, then focus on that "Corrigir" | Pass |
+| A pick or correction held more than 10 seconds: left by "Voltar", the announcement opens; the late answer leaves it open, with the focus | Pass |
+| Deleted until no line is left: it closes; the turn saved again is announced | Pass |
+| Back or forward button with the dialog open: the dialog goes with the page; the focus is moved nowhere | Pass, see below |
+| Back or forward to an old draft page: nothing at once, then the first update announces what was missing | Pass |
+| 1 and 15 lines, 60-character friends' names and 80-character picks without spaces: nothing scrolls sideways; "Continuar" seen and reached | Pass |
+| A press outside closes nothing, but the focus leaves "Continuar" for the dialog itself (the browser's own) | Noted |
+| Tab does not reach the page behind | Pass |
+| axe (WCAG 2 A and AA), with 1 and with 15 lines | No violations |
+
+With the dialog open, back and forward leave the focus on nothing, as they do without it. Checked
+again after the review's fix, with Next's own navigation (no full page load), together with
+"Continuar", Escape, one's own turn and a draft undone or replaced under the dialog.
+
+Not checked: a screen reader, so that a pick said once is still to be heard; a real phone, Safari,
+Firefox, the built app, forced colors, 180 px wide and enlarged text.

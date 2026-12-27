@@ -15,10 +15,10 @@ export type Change =
   | { kind: "drawn" | "redrawn"; year: number; turn: TurnNews }
   | { kind: "undone"; year: number };
 
-const friendAt = (board: BoardView, position: number) =>
+export const friendAt = (board: BoardView, position: number) =>
   board.players.find((player) => player.position === position)?.name ?? "";
 
-function turnNews(board: BoardView): TurnNews {
+export function turnNews(board: BoardView): TurnNews {
   const turn = nextTurn(board.picks.length);
   if (!turn) return { kind: "over" };
   if (board.onTurn) return { kind: "yours" };

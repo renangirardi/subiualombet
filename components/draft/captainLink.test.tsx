@@ -4,7 +4,6 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { useFakeDialog as setUpFakeDialog } from "@/testing/fakeDialog";
 import {
-  announcer,
   boardOf,
   drawLive,
   setUpFakeRoute,
@@ -37,9 +36,9 @@ describe("captain-choice criterion 1: the draft page's link", () => {
     drawLive(boardOf({ picks: nineteen }));
     await update(boardOf({ picks: TWENTY }));
     expect(link()!.getAttribute("href")).toBe("/seasons/2027");
-    // The announcement of pick 20 does not change.
-    expect(announcer().textContent).toBe(
-      "Bia escolheu Nome 20. O draft terminou: cada um tem seus cinco nomes.",
+    // The news of pick 20 is in the announcement.
+    expect(screen.getByRole("dialog").textContent).toBe(
+      "Bia escolheu: Nome 20O draft terminou: cada um tem seus cinco nomes.Continuar",
     );
   });
 });

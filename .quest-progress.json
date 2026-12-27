@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-26T20:53:30Z",
+  "updatedAt": "2026-12-27T00:16:12Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -740,6 +740,36 @@
         }
       },
       "note": "First review, 2026-12-26: nothing blocking, three minor findings (no test covered the border of the current round, a lint warning in a test, two names for one state), fixed without another review pass, by the developer's choice. The labels are in lib/messages/roundMessages.ts: messages.ts is at its 300-line limit. Left open, by the developer's choice: the part of criterion 5 that needs a screen reader. Not checked: a real phone, Safari, Firefox."
+    },
+    {
+      "slug": "pick-announcement",
+      "brief": "docs/features/pick-announcement.md",
+      "status": "done",
+      "forgedAt": "2026-12-26T22:29:23Z",
+      "baseline": {
+        "recordedAt": "2026-12-26T22:29:23Z",
+        "passing": 3566,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "First review, 2026-12-26: nothing blocking; the focus moved on leaving the page and a wrong comment were fixed in a full pass. Second review: one comment, fixed without another pass, by the developer's choice. Left as is, by their choice: an own pick from another device that arrives with the dialog open changes the turn with nothing read out. Left open: the part of criterion 6 that needs a screen reader. Not checked: a real phone, Safari, Firefox, the built app in a browser."
     }
   ],
   "deploys": [

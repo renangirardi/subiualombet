@@ -118,9 +118,7 @@ describe("live-draft-room criterion 1: within 5 seconds", () => {
     const made = requests.length;
     await tick(31 * MINUTE);
     expect(requests).toHaveLength(made);
-    expect(screen.queryByRole("status")?.textContent).toContain(
-      "O draft terminou",
-    );
+    expect(dialog()?.textContent).toContain("O draft terminou");
   });
 });
 

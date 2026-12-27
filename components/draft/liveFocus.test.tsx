@@ -88,8 +88,11 @@ describe("live-draft-room criterion 3: focus and scroll on an update", () => {
     link().focus();
     watched.focus.mockClear();
     await update(boardOf({ picks: ["Zico", "Elis"] }));
+    await press("Continuar");
     expect(focused()).toBe(link());
-    expect(watched.focus).not.toHaveBeenCalled();
+    expect(watched.focus.mock.calls.at(-1)).toEqual([{ preventScroll: true }]);
+    expect(watched.scrollTo).not.toHaveBeenCalled();
+    expect(watched.scrollIntoView).not.toHaveBeenCalled();
   });
 
   it("moves no focus while a dialog is open", async () => {

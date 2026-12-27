@@ -1,0 +1,25 @@
+/* The announcement of new picks, on top of `.dialog` of `draft.module.css`. */
+/* The element too, so that this padding wins over that of the shared rule. */
+dialog.dialog {
+  /* Names and picks may be long words. */
+  overflow-wrap: anywhere;
+  padding-bottom: 0;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-sm) 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Stays in sight while a long list of lines scrolls under it. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  padding: var(--spacing-lg) 0;
+  background: var(--color-surface);
+}
