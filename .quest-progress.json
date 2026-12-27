@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-27T00:06:26Z",
+  "updatedAt": "2026-12-27T00:16:12Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -744,7 +744,7 @@
     {
       "slug": "pick-announcement",
       "brief": "docs/features/pick-announcement.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-26T22:29:23Z",
       "baseline": {
         "recordedAt": "2026-12-26T22:29:23Z",
@@ -766,13 +766,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "fixFindings": [
-        "Minor: components/draft/Announcement.tsx:34-40, leaving the page with the dialog open runs giveFocusBack on the next page, whose h1 gets the focus. Give the focus back only while something of the draft page that outlives the dialog is still connected; test it by swapping LiveDraft for another page with an h1; correct the 'Back button' row and the paragraph below the table in docs/accessibility.md.",
-        "Minor: components/draft/useNewPicks.ts:19-32, the comment gives the wrong reason. The effect gives the order; the microtask is there only for the lint rule react-hooks/set-state-in-effect. Correct the comment, keep the code."
-      ]
+      "note": "First review, 2026-12-26: nothing blocking; the focus moved on leaving the page and a wrong comment were fixed in a full pass. Second review: one comment, fixed without another pass, by the developer's choice. Left as is, by their choice: an own pick from another device that arrives with the dialog open changes the turn with nothing read out. Left open: the part of criterion 6 that needs a screen reader. Not checked: a real phone, Safari, Firefox, the built app in a browser."
     }
   ],
   "deploys": [
