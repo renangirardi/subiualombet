@@ -76,6 +76,8 @@ dialog fits the rule of `live-draft-room` that an update disturbs nothing a frie
   the top of the list of rounds. The rounds already finished go to the bottom of the page.
 - **pick-announcement** (`done`): Each time a friend picks a name, the other friends see a
   dialog such as "Caio escolheu: Pelé", with a button to continue.
+- **pick-announcement-look** (`in-progress`): In that dialog, the picked name stands out, with a
+  tiny photo of the friend who picked last beside it. The developer asked for it on 2026-12-27.
 
 ### Later
 
