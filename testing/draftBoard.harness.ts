@@ -54,7 +54,6 @@ export function readBoard(html: string) {
         html,
       )?.[1] ?? null,
     rounds: rounds.map(([, title]) => title),
-
     reversed: rounds.map(([, , , note]) => note === "<p>Ordem inversa</p>"),
     starts: rounds.map(([, , , , start]) => Number(start)),
     names: rounds.map(([, , , , , items]) => names(items)),

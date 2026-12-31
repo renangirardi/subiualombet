@@ -137,7 +137,6 @@ describe.skipIf(!testDatabaseUrl)("extra-round draft page", () => {
     it("tells an ended year with a turn left, and shows the friend and no name", async () => {
       const { friends } = await exampleWorld();
       vi.setSystemTime(new Date("2028-01-02T15:00:00Z"));
-      // The sign-in of the example is three days old.
       const html = await openBoard(friends.Ana, "2027");
       expect(readTurns(html).turnLine).toEqual([
         "O ano acabou, e a rodada extra foi encerrada.",
