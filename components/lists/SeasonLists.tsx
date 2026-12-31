@@ -3,6 +3,7 @@ import { FriendAvatar } from "@/components/art/FriendAvatar";
 import { Icon } from "@/components/art/Icon";
 import type { FriendCaptain, OverView } from "@/lib/draft/captain";
 import { showDate, turnsOf, type Death } from "@/lib/draft/death";
+import { TURN_LIMIT } from "@/lib/draft/turnPosition";
 import { messages } from "@/lib/messages/messages";
 import styles from "./lists.module.css";
 
@@ -32,13 +33,13 @@ type ListProps = {
 };
 
 /**
- * A friend's five names, with the deaths marked, and the captain where it may be
+ * A friend's names, with the deaths marked, and the captain where it may be
  * seen.
  */
 function FriendList({ friend, deaths, undoOf }: ListProps) {
   const { player, names, chosen, captain } = friend;
   const text = messages.captain;
-  const turns = turnsOf(player.position);
+  const turns = turnsOf(player.position, TURN_LIMIT);
   const deathAt = (turn: number) => deaths.find((each) => each.number === turn);
   return (
     <li className={styles.card}>

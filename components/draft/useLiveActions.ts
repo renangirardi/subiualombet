@@ -68,7 +68,10 @@ export function useLiveActions(options: Options) {
     const asked = read(data);
     const answer = await answerOf(correctAction, data);
     const { problem } = answer;
-    const refusal = problem === "name_taken" || problem === "not_registered";
+    const refusal =
+      problem === "name_taken" ||
+      problem === "not_registered" ||
+      problem === "already_dead";
     if (problem !== "failed" && !refusal) return answer;
     if (problem === "failed" && showsPick(shown.current, asked)) {
       return { problem: null };

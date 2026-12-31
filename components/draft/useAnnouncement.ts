@@ -4,6 +4,7 @@ import { describeChange, type TurnNews } from "@/lib/draft/describeChange";
 import { describeHomeChange } from "@/lib/draft/describeHomeChange";
 import type { DraftState } from "@/lib/draft/draftState";
 import type { Shown } from "@/lib/draft/liveBoard";
+import { extraRoundMessages } from "@/lib/messages/extraRoundMessages";
 import { messages } from "@/lib/messages/messages";
 
 type OwnSave = Parameters<typeof describeChange>[2];
@@ -15,6 +16,8 @@ export const noticeText = (notice: NonNullable<Notice>) =>
 
 export function turnText(turn: TurnNews): string {
   if (turn.kind === "over") return messages.board.over;
+  if (turn.kind === "extraClosed") return extraRoundMessages.closed;
+  if (turn.kind === "extraFull") return extraRoundMessages.full(turn.names);
   if (turn.kind === "yours") return messages.board.yourTurn;
   return text[turn.kind](named(turn.friend));
 }

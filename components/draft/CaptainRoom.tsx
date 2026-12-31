@@ -91,9 +91,8 @@ function useRoom({ view, action, deaths, unlisted }: Props) {
  */
 export function CaptainRoom(props: Props) {
   const { view, deaths: actions, yearOver } = props;
-  const room = useRoom(props);
-  const { startedAt, records, replaced } = room;
-  const { confirming, problem, choose, confirm, back } = room.choice;
+  const { startedAt, choice, records, replaced } = useRoom(props);
+  const { confirming, problem, choose, confirm, back } = choice;
   const { deaths } = records;
   const message = problem && (
     <Alert>{messages.captain.problems[problem]}</Alert>
@@ -116,6 +115,7 @@ export function CaptainRoom(props: Props) {
           {view.own && (
             <OwnCaptainSection
               own={view.own}
+              extra={view.extraRounds !== undefined}
               message={!atTop && message}
               pending={deaths.pending}
               onChoose={(name) => {
