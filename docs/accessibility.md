@@ -653,3 +653,19 @@ Not repeated on the built app.
 
 Not checked: a screen reader, a real phone, Safari, Firefox, a real high-contrast mode, the built
 app, 180 px wide and enlarged text.
+
+## Extra round, by-hand checks (2026-12-31)
+
+`next dev` with four made-up friends and a disposable local database, in Chromium, at 360 px and
+1280 px: a draft of 2027 with 16 rounds, 63 names of 80 characters (half of them one unbroken word)
+and two deaths.
+
+- Neither the draft's page nor `/seasons/2027` scrolls sideways, and no paragraph, heading, list
+  line or button is wider than its box. The dialog that records a death does not either.
+- Screenshots of the first 2,200 px of both pages showed no overlap. The rest was measured, not
+  looked at.
+- The extra round's states (under way, full, closed by the year end), the refusal of a name in
+  "Fora das listas" and the death date before the pick were looked at with short names.
+
+Not checked: a screen reader, a real phone, Safari, Firefox, the built app, 180 px wide and
+enlarged text.

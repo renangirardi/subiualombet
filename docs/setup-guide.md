@@ -340,6 +340,23 @@ such as one of an earlier year, is deleted from the `dev` database by hand, with
 **A deleted real draft cannot be drawn again in the same order.** Never remove the address
 condition, and check the branch before running anything.
 
+**Try an extra round.** Nothing in the app opens one yet. On a complete draft of 2027 (20 picks),
+started by a made-up friend, run this in the `dev` database, checking as in steps 1 to 3 above that
+it is `dev`. It opens round 6 for January; the friend on turn then picks on the draft's page. Delete
+this draft with steps 4 to 6, which take the round with it.
+
+```sql
+INSERT INTO extra_rounds (season_id, number, dry_month, opened_by_user_id)
+SELECT s.id, 6, 1, s.started_by_user_id
+FROM seasons s
+JOIN users u ON u.id = s.started_by_user_id
+WHERE s.year = 2027
+  AND u.email LIKE '%@example.com'
+  AND (SELECT count(*) FROM picks p WHERE p.season_id = s.id) >= 20;
+```
+
+**Never run a statement by hand in production.**
+
 ## Check sign-in with real Google
 
 The automated tests use a fake Google, so check the real one by hand, with one Google account that

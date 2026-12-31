@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-27 by Artificer (pick-announcement-look).
+> of truth. Updated 2026-12-31 by Artificer (extra-round).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -15,7 +15,7 @@
 | `lib/contracts/` | Zod schemas of the API | `lib/draft/` |
 | `lib/messages/` | Interface text in Portuguese | — |
 | `lib/friends/` | Friends' initials, from their names | — |
-| `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/names/` |
+| `lib/db/` | Database queries | `prisma/`, `lib/config/`, `lib/draft/`, `lib/names/` |
 | `lib/auth/` | Sign-in and friend's identity | `lib/config/`, `lib/db/`, `lib/logging/` |
 | `hooks/` | Polled state, names asked, visible viewport | `lib/{contracts,draft,names}/` |
 | `components/auth/` | Views of `/`, and their night look | `components/art/`, `styles/` |
@@ -97,6 +97,11 @@ The files to open first.
   `components/draft/useRegisterName.ts`, `components/draft/usePickList.ts`,
   `lib/names/searchNames.ts`, `lib/draft/listClosing.ts`, `hooks/useRegisteredNames.ts`,
   `app/api/names/route.ts`
+- `extra-round` — `lib/draft/turnPosition.ts` (turns beyond 20, `nextTurn`), `lib/draft/planPick.ts`,
+  `app/readExtraFacts.ts` (year over, names outside the lists), `lib/db/picks.ts`,
+  `lib/messages/extraRoundMessages.ts`, `components/draft/correctionProblems.ts`,
+  `testing/extraRound.harness.ts` (opens a round: nothing in the app does yet),
+  `prisma/migrations/20261231220000_add_extra_rounds/`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/BackLink.tsx`,
   `components/draft/draft.module.css`, `components/draft/useFocusRequest.ts`,
