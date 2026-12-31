@@ -18,7 +18,10 @@ import {
 } from "@/testing/draftPick.harness";
 import { addExtraPick, openExtraRound } from "@/testing/extraRound.harness";
 import { exampleWorld, ROUND_6_DAY } from "@/testing/extraRoundExample.harness";
-import { useBrowser, type Browser } from "@/testing/friendRecords.harness";
+import {
+  useBrowser as switchTo,
+  type Browser,
+} from "@/testing/friendRecords.harness";
 import { setUpSignInWorld } from "@/testing/googleSignIn.harness";
 import { correct, turnsWithButton } from "@/testing/pickCorrection.harness";
 import { testDatabaseUrl, useTestDatabase } from "@/testing/useTestDatabase";
@@ -40,7 +43,7 @@ async function roundSix() {
 
 /** What the route answers an open page of this browser. */
 async function asked(browser: Browser) {
-  useBrowser(browser);
+  switchTo(browser);
   const response = await seasonRoute(new Request("http://localhost/"), {
     params: Promise.resolve({ year: "2027" }),
   });
@@ -48,7 +51,7 @@ async function asked(browser: Browser) {
 }
 
 async function home(friends: Friends) {
-  useBrowser(friends.Ana);
+  switchTo(friends.Ana);
   const route = await (await homeRoute()).json();
   return { page: await load(friends.Ana), route };
 }
@@ -64,7 +67,7 @@ describe.skipIf(!testDatabaseUrl)("extra-round draft page", () => {
     it("sends a board with no new field", async () => {
       const { friends } = await draftOf2027();
       await addPicks(2027);
-      useBrowser(friends.Ana);
+      switchTo(friends.Ana);
       const response = await seasonRoute(new Request("http://localhost/"), {
         params: Promise.resolve({ year: "2027" }),
       });

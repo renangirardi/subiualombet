@@ -193,7 +193,7 @@ describe("extra-round criterion 4: the date of an extra name's death", () => {
 
   it("has nothing to record or undo for a turn with no pick", () => {
     expect(plan(TODAY, null)).toBe("no_extra_pick");
-    expect(planDeath("remove", season(), extra(TODAY), TODAY)).toBe(
+    expect(planDeath("undo", season(), extra(TODAY), TODAY)).toBe(
       "no_extra_pick",
     );
   });

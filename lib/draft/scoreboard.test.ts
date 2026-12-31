@@ -189,7 +189,7 @@ describe("extra-round criterion 5: points over all the names", () => {
       [{ position: 1, number: 1 }],
       picks.map((_, i) => ({ number: i + 1, date: "2027-12-31" })),
     );
-    expect(rows(scoreboard(view))).toEqual([
+    expect(rows(scoreboard(view, true))).toEqual([
       ["Caio", 1, 17],
       ["Ana", 2, 16],
       ["Duda", 2, 16],

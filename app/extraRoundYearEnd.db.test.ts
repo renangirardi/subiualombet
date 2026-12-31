@@ -23,7 +23,10 @@ import {
   exampleWorld,
   signInAt,
 } from "@/testing/extraRoundExample.harness";
-import { useBrowser, type Browser } from "@/testing/friendRecords.harness";
+import {
+  useBrowser as switchTo,
+  type Browser,
+} from "@/testing/friendRecords.harness";
 import { setUpSignInWorld } from "@/testing/googleSignIn.harness";
 import { correct } from "@/testing/pickCorrection.harness";
 import { readScoreboard } from "@/testing/scoreboard.harness";
@@ -37,7 +40,7 @@ const CLOSED = "O ano acabou, e a rodada extra foi encerrada.";
 const SAVED = { problem: null };
 
 async function asked(browser: Browser) {
-  useBrowser(browser);
+  switchTo(browser);
   const response = await seasonRoute(new Request("http://localhost/"), {
     params: Promise.resolve({ year: "2027" }),
   });
@@ -131,7 +134,7 @@ describe.skipIf(!testDatabaseUrl)("extra-round and the end of the year", () => {
           .filter((name) => name.length >= 5),
       ];
       const sent: string[] = [];
-      useBrowser(friends.Ana);
+      switchTo(friends.Ana);
       sent.push(JSON.stringify(await draftPage(friends.Ana, "2027")));
       sent.push(JSON.stringify(await captainPage(friends.Ana)));
       sent.push(await openBoard(friends.Ana, "2027"));
