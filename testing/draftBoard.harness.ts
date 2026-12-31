@@ -39,21 +39,25 @@ export async function openBoard(
 export function readBoard(html: string) {
   const rounds = [
     ...html.matchAll(
-      /<h2 [^>]*>([^<]*)<\/h2>(<p>[^<]*<\/p>)?<\/div><ol [^>]*start="(\d+)"[^>]*>(.*?)<\/ol>/g,
+      /<h2 [^>]*>([^<]*)<\/h2>(<p>Rodada extra<\/p>)?(<p>[^<]*<\/p>)?<\/div><ol [^>]*start="(\d+)"[^>]*>(.*?)<\/ol>/g,
     ),
   ];
   const names = (markup: string) =>
     [...markup.matchAll(/<span>([^<]*)<\/span><\/li>/g)].map((m) => m[1]);
+  /** The titles of the rounds marked as extra; absent when there is none. */
+  const extra = rounds.filter(([, , mark]) => mark).map(([, title]) => title);
   return {
+    ...(extra.length > 0 && { extra }),
     heading: /<h1>([^<]*)<\/h1>/.exec(html)?.[1] ?? null,
     starter:
       /<span>Quem começa:<\/span>.*?<span>([^<]*)<\/span><\/span>/.exec(
         html,
       )?.[1] ?? null,
     rounds: rounds.map(([, title]) => title),
-    reversed: rounds.map(([, , note]) => note === "<p>Ordem inversa</p>"),
-    starts: rounds.map(([, , , start]) => Number(start)),
-    names: rounds.map(([, , , , items]) => names(items)),
+
+    reversed: rounds.map(([, , , note]) => note === "<p>Ordem inversa</p>"),
+    starts: rounds.map(([, , , , start]) => Number(start)),
+    names: rounds.map(([, , , , , items]) => names(items)),
   };
 }
 
