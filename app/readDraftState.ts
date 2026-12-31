@@ -9,6 +9,7 @@ import { planDraft } from "@/lib/draft/planDraft";
 import { nextTurn } from "@/lib/draft/turnPosition";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
+import { yearIsOver } from "./readExtraFacts";
 
 type Season = Awaited<ReturnType<typeof findSeasons>>[number];
 
@@ -45,13 +46,18 @@ function logReadFailure(error: unknown) {
 /** A year's draft as its own page shows it to one friend. */
 function toBoard(season: Season, listed: readonly string[], email: string) {
   const { year, startedAt, players } = toOrder(season, listed);
-  const turn = nextTurn(season.picks.length);
+  const extraRounds = season.extraRounds.length;
+  // Neither is sent for a year without extra rounds.
+  const extra = extraRounds
+    ? { extraRounds, extraClosed: yearIsOver(year) }
+    : {};
+  const turn = nextTurn(season.picks.length, extra);
   // Null for a friend who is not one of this draft's players.
   const ownPosition =
     season.players.find(({ user }) => user.email === email)?.position ?? null;
   const onTurn = turn !== null && turn.position === ownPosition;
   const picks = season.picks.map((pick) => pick.name);
-  return { year, startedAt, players, picks, onTurn, ownPosition };
+  return { year, startedAt, players, picks, onTurn, ownPosition, ...extra };
 }
 
 /**

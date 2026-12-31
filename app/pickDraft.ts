@@ -10,6 +10,7 @@ import {
 } from "@/lib/draft/planPick";
 import { turnPosition } from "@/lib/draft/turnPosition";
 import { logEvent } from "@/lib/logging/logEvent";
+import { readExtraFacts } from "./readExtraFacts";
 
 export type AskedPick = Omit<PickRequest, "email"> & { year: number };
 
@@ -17,7 +18,8 @@ type Friend = { id: string; email: string };
 
 async function decide(friend: Friend, asked: AskedPick): Promise<PickStep> {
   const [season] = await findSeasons([asked.year]);
-  return planPick(season, { ...asked, email: friend.email });
+  const facts = await readExtraFacts(asked, season);
+  return planPick(season, { ...asked, email: friend.email }, facts);
 }
 
 /** The answer to a step that saves nothing. */
@@ -25,6 +27,10 @@ function answer(step: Exclude<PickStep, "save">, userId: string): PickResult {
   if (step === "saved") return { problem: null };
   if (step === "not_a_player" || step === "not_on_turn") {
     logEvent("warn", "draft_pick_refused", { userId, reason: step });
+    return { problem: "failed" };
+  }
+  if (step === "no_round") {
+    logEvent("warn", "draft_pick_refused", { userId, reason: "bad_request" });
     return { problem: "failed" };
   }
   return { problem: step };

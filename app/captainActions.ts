@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getSignedInFriend } from "@/lib/auth/getSignedInFriend";
 import type { CaptainResult } from "@/lib/draft/captain";
+import { INITIAL_TURNS } from "@/lib/draft/turnPosition";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
 import { chooseCaptain, type AskedCaptain } from "./chooseCaptain";
@@ -16,7 +17,8 @@ const captainValues = z.object(turnShape);
 function readCaptain(formData: unknown): AskedCaptain | null {
   if (!(formData instanceof FormData)) return null;
   const parsed = captainValues.safeParse(turnEntries(formData));
-  return parsed.success ? toTurn(parsed.data) : null;
+  // An extra name is never the captain.
+  return parsed.success ? toTurn(parsed.data, INITIAL_TURNS) : null;
 }
 
 /**

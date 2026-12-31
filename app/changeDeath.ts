@@ -1,4 +1,5 @@
 import { deleteDeath, findDeathSeason, saveDeath } from "@/lib/db/deaths";
+import { findExtraPickTime } from "@/lib/db/picks";
 import {
   planDeath,
   todayOfGame,
@@ -7,6 +8,7 @@ import {
   type DeathResult,
   type DeathStep,
 } from "@/lib/draft/death";
+import { INITIAL_TURNS } from "@/lib/draft/turnPosition";
 import { logEvent } from "@/lib/logging/logEvent";
 
 type Change = {
@@ -16,9 +18,21 @@ type Change = {
   asked: DeathRequest;
 };
 
+/** The day of an extra name's pick; null without one, and up to turn 20. */
+async function pickDay(
+  { year, number }: DeathRequest,
+  season: { createdAt: Date } | null,
+) {
+  if (number <= INITIAL_TURNS || !season) return null;
+  const at = await findExtraPickTime(year, season.createdAt, number);
+  return at && todayOfGame(at);
+}
+
 async function decide({ action, asked }: Change): Promise<DeathStep> {
   const season = await findDeathSeason(asked.year, asked.number);
-  return planDeath(action, season, asked, todayOfGame(new Date()));
+  const pickedOn = await pickDay(asked, season);
+  const today = todayOfGame(new Date());
+  return planDeath(action, season, asked, today, pickedOn);
 }
 
 /** The answer to a step that writes nothing. */
@@ -27,8 +41,10 @@ function answer(
   { action, userId }: Change,
 ): DeathResult {
   if (step === "done") return { problem: null };
-  if (step === "not_over" || step === "bad_date") {
-    logEvent("warn", "death_refused", { userId, action, reason: step });
+  const absent = step === "no_extra_pick";
+  if (step === "not_over" || step === "bad_date" || absent) {
+    const reason = absent ? "bad_request" : step;
+    logEvent("warn", "death_refused", { userId, action, reason });
     return { problem: "failed" };
   }
   return { problem: step };

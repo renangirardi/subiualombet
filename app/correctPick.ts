@@ -10,6 +10,7 @@ import {
 } from "@/lib/draft/planCorrection";
 import { turnPosition } from "@/lib/draft/turnPosition";
 import { logEvent } from "@/lib/logging/logEvent";
+import { readExtraFacts } from "./readExtraFacts";
 
 export type AskedCorrection = Omit<CorrectionRequest, "email"> & {
   year: number;
@@ -22,7 +23,8 @@ async function decide(
   asked: AskedCorrection,
 ): Promise<CorrectionStep> {
   const [season] = await findSeasons([asked.year]);
-  return planCorrection(season, { ...asked, email: friend.email });
+  const { dead } = await readExtraFacts(asked, season);
+  return planCorrection(season, { ...asked, email: friend.email }, dead);
 }
 
 /** The answer to a step that saves nothing. */
@@ -33,6 +35,11 @@ function answer(
   if (step === "saved") return { problem: null };
   if (step === "not_a_player" || step === "not_own_pick") {
     logEvent("warn", "draft_correction_refused", { userId, reason: step });
+    return { problem: "failed" };
+  }
+  if (step === "no_extra_pick") {
+    const reason = "bad_request";
+    logEvent("warn", "draft_correction_refused", { userId, reason });
     return { problem: "failed" };
   }
   return { problem: step };
