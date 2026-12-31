@@ -60,6 +60,26 @@ describe.skipIf(!testDatabaseUrl)("extra-round draft page", () => {
     vi.setSystemTime(ROUND_6_DAY);
   });
 
+  describe("extra-round criterion 1: a year without extra rounds", () => {
+    it("sends a board with no new field", async () => {
+      const { friends } = await draftOf2027();
+      await addPicks(2027);
+      useBrowser(friends.Ana);
+      const response = await seasonRoute(new Request("http://localhost/"), {
+        params: Promise.resolve({ year: "2027" }),
+      });
+      const { board } = await response.json();
+      expect(Object.keys(board).sort()).toEqual([
+        "onTurn",
+        "ownPosition",
+        "picks",
+        "players",
+        "startedAt",
+        "year",
+      ]);
+    });
+  });
+
   describe("extra-round criterion 3: the draft page", () => {
     it("lists round 6 first, marked current, extra and reversed", async () => {
       const { friends } = await roundSix();

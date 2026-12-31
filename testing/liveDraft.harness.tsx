@@ -36,6 +36,9 @@ type BoardOptions = {
   own?: number | null;
   year?: number;
   names?: string[];
+  /** Left out, as for a year without extra rounds. */
+  extraRounds?: number;
+  extraClosed?: boolean;
 };
 
 export function boardOf(options: BoardOptions = {}): BoardView {
@@ -47,7 +50,9 @@ export function boardOf(options: BoardOptions = {}): BoardView {
     imageUrl: null,
     listPosition: index,
   }));
-  const onTurn = nextTurn(picks.length)?.position === own;
+  const { extraRounds, extraClosed } = options;
+  const extra = extraRounds ? { extraRounds, extraClosed } : {};
+  const onTurn = nextTurn(picks.length, extra)?.position === own;
   return {
     year,
     startedAt,
@@ -55,6 +60,7 @@ export function boardOf(options: BoardOptions = {}): BoardView {
     picks,
     onTurn,
     ownPosition: own,
+    ...extra,
   };
 }
 
