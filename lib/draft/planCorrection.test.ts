@@ -110,8 +110,10 @@ describe("pick-correction: what to do about a correction", () => {
   );
 
   it("throws for a turn outside the draft that has a pick", () => {
-    const over = season(..."ABCDEFGHIJKLMNOPQRSTU");
-    expect(() => planCorrection(over, asked({ number: 21 }))).toThrow(
+    const over = season(
+      ...Array.from({ length: 65 }, (_, index) => `Nome ${index + 1}`),
+    );
+    expect(() => planCorrection(over, asked({ number: 65 }))).toThrow(
       RangeError,
     );
   });

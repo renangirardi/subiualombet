@@ -5,6 +5,7 @@
 import type { FriendCaptain, OverView } from "./captain";
 import { turnsOf } from "./death";
 import type { OrderPlayer } from "./draftState";
+import { TURN_LIMIT } from "./turnPosition";
 
 export type Standing = {
   player: OrderPlayer;
@@ -31,9 +32,11 @@ export type Scoreboard = {
 
 function pointsOf(friend: FriendCaptain, dead: ReadonlySet<number>) {
   const { player, names, captain } = friend;
-  return turnsOf(player.position).reduce((sum, turn, index) => {
-    if (!dead.has(turn)) return sum;
-    return sum + (names[index] === captain ? 2 : 1);
+  // Over the names the friend has: a turn with no pick is worth nothing.
+  const turns = turnsOf(player.position, TURN_LIMIT);
+  return names.reduce((sum, name, index) => {
+    if (!dead.has(turns[index])) return sum;
+    return sum + (name === captain ? 2 : 1);
   }, 0);
 }
 

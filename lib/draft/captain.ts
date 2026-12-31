@@ -3,7 +3,7 @@
 // id: all of them may reach the browser.
 import type { Death } from "./death";
 import type { BoardView, OrderPlayer } from "./draftState";
-import { TURN_COUNT, turnPosition } from "./turnPosition";
+import { INITIAL_TURNS, turnPosition } from "./turnPosition";
 import type { UnlistedDeath } from "./unlistedDeath";
 
 /** A player's place and the turn of their captain, if chosen. */
@@ -16,7 +16,7 @@ export type OwnCaptain = { captain: string } | { names: OwnName[] };
 
 export type FriendCaptain = {
   player: OrderPlayer;
-  /** The friend's five names, in turn order. */
+  /** The friend's names, in turn order: five, and those of extra rounds. */
   names: string[];
   chosen: boolean;
   /** Null when there is none, and while the friend looking may not see it. */
@@ -40,7 +40,14 @@ export type OverView = {
    * section for them.
    */
   unlisted?: readonly UnlistedDeath[];
+  /** How many extra rounds the year has; absent when it has none. */
+  extraRounds?: number;
+  /** The day each extra name was picked, by turn. */
+  pickedOn?: readonly PickDay[];
 };
+
+/** A pick's turn and the day it was made, by the game's time zone. */
+export type PickDay = { number: number; date: string };
 
 /** A year's lists and captains page as one friend sees it. */
 export type CaptainView =
@@ -67,7 +74,7 @@ export function overView(
   stored: readonly StoredCaptain[],
   deaths: readonly Death[] = [],
 ): OverView {
-  const { year, startedAt, players, picks, ownPosition } = board;
+  const { year, startedAt, players, picks, ownPosition, extraRounds } = board;
   const turnOf = (position: number) =>
     stored.find((each) => each.position === position)?.number ?? null;
   const nameOf = (number: number) => picks[number - 1];
@@ -88,11 +95,18 @@ export function overView(
 
   let own: OwnCaptain | null = null;
   if (ownTurn !== null) own = { captain: nameOf(ownTurn) };
-  else if (choosing) own = { names: turnsOf(ownPosition) };
+  else if (choosing) {
+    // Only the first five names can be the captain.
+    const first = turnsOf(ownPosition).filter(
+      ({ number }) => number <= INITIAL_TURNS,
+    );
+    own = { names: first };
+  }
   const waiting = friends.some(
     ({ chosen, player }) => !chosen && player.position !== ownPosition,
   );
-  return { kind: "over", year, startedAt, own, friends, waiting, deaths };
+  const view = { year, startedAt, own, friends, waiting, deaths };
+  return { kind: "over", ...view, ...(extraRounds && { extraRounds }) };
 }
 
 export type CaptainStep =
@@ -132,8 +146,10 @@ export function planCaptain(
   if (season?.createdAt.toISOString() !== asked.startedAt) return "undone";
   const player = season.players.find((each) => each.user.email === asked.email);
   if (!player) return "not_a_player";
-  if (season._count.picks < TURN_COUNT) return "not_over";
-  if (turnPosition(asked.number) !== player.position) return "not_own_pick";
+  if (season._count.picks < INITIAL_TURNS) return "not_over";
+  // An extra name is never the captain.
+  const own = turnPosition(asked.number) === player.position;
+  if (!own || asked.number > INITIAL_TURNS) return "not_own_pick";
   if (!player.captainPick) return "save";
   return player.captainPick.number === asked.number
     ? "saved"

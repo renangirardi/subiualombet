@@ -88,7 +88,7 @@ describe("draft-board criterion 1: the snake", () => {
     },
   );
 
-  it.each([0, -1, 21, 1.5, Number.NaN, Number.POSITIVE_INFINITY])(
+  it.each([0, -1, 65, 1.5, Number.NaN, Number.POSITIVE_INFINITY])(
     "refuses turn %s, which does not exist",
     (turn) => {
       expect(() => turnPosition(turn)).toThrow(RangeError);

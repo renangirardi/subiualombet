@@ -1,11 +1,12 @@
 import type { BoardView } from "./draftState";
-import { TURN_COUNT } from "./turnPosition";
+import { nextTurn } from "./turnPosition";
 
 /** A year's board, or null while the year has no draft. */
 export type Shown = BoardView | null;
 
-/** Whether nothing is left to pick. A year without a draft is not over. */
-export const isOver = (board: Shown) => board?.picks.length === TURN_COUNT;
+/** Whether no turn is pending. A year without a draft is not over. */
+export const isOver = (board: Shown) =>
+  !!board && nextTurn(board.picks.length, board) === null;
 
 const content = (board: Shown) =>
   board &&
@@ -21,9 +22,14 @@ const content = (board: Shown) =>
     board.picks,
     board.onTurn,
     board.ownPosition,
+    board.extraRounds,
+    board.extraClosed,
   ]);
 
-/** Whether the two show the same: draft, picks, names, photos and place. */
+/**
+ * Whether the two show the same: draft, picks, names, photos, place and extra
+ * rounds.
+ */
 export const sameBoard = (one: Shown, other: Shown) =>
   content(one) === content(other);
 
