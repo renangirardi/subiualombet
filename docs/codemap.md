@@ -97,7 +97,8 @@ The files to open first.
   `components/draft/useRegisterName.ts`, `components/draft/usePickList.ts`,
   `lib/names/searchNames.ts`, `lib/draft/listClosing.ts`, `hooks/useRegisteredNames.ts`,
   `app/api/names/route.ts`
-- `extra-round` — `lib/draft/turnPosition.ts` (turns beyond 20, `nextTurn`), `lib/draft/planPick.ts`,
+- `extra-round` — `lib/draft/turnPosition.ts` (turns beyond 20, `nextTurn`),
+  `lib/draft/planPick.ts`,
   `app/readExtraFacts.ts` (year over, names outside the lists), `lib/db/picks.ts`,
   `lib/messages/extraRoundMessages.ts`, `components/draft/correctionProblems.ts`,
   `testing/extraRound.harness.ts` (opens a round: nothing in the app does yet),

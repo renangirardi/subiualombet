@@ -81,8 +81,8 @@ dialog fits the rule of `live-draft-room` that an update disturbs nothing a frie
 
 ### Extra rounds
 
-A rule the developer asked for on 2026-12-31, split in two; they approved the split the same day. The
-recommendation is to publish both together, before 2027-02-01, the first day a round could open.
+A rule the developer asked for on 2026-12-31, split in two; they approved the split the same day.
+The recommendation is to publish both together, before 2027-02-01, the first day a round could open.
 
 - **extra-round** (`in-progress`): The app keeps rounds beyond the fifth and plays them on the draft
   page, in the same snake order. The extra names count in the lists, the deaths and the scoreboard,
