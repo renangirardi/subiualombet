@@ -156,3 +156,52 @@ describe("current-round-first criterion 2: the state of each round", () => {
     },
   );
 });
+
+describe("extra-round criterion 2: turns beyond the fifth round", () => {
+  const FRIENDS = ["Caio", "Ana", "Duda", "Bia"];
+  const owners = (turns: number[], order = FRIENDS) =>
+    turns.map((turn) => order[turnPosition(turn) - 1]);
+
+  it("gives the Brief's table for rounds 6 and 7", () => {
+    expect(owners([21, 22, 23, 24])).toEqual(["Bia", "Duda", "Ana", "Caio"]);
+    expect(owners([25, 26, 27, 28])).toEqual(["Caio", "Ana", "Duda", "Bia"]);
+  });
+
+  it.each(orders(FRIENDS))(
+    "keeps the snake up to round 16 for %s, %s, %s, %s",
+    (...order) => {
+      const rounds = draftRounds(11).map((round) =>
+        owners(
+          round.turns.map((turn) => turn.number),
+          order,
+        ),
+      );
+      const backward = [...order].reverse();
+      expect(rounds).toEqual(
+        Array.from({ length: 16 }, (_, i) => (i % 2 ? backward : order)),
+      );
+    },
+  );
+
+  it("ends at turn 64 and leaves a closed round with no turn pending", () => {
+    expect(nextTurn(63, { extraRounds: 11 })).toEqual({
+      number: 64,
+      position: 1,
+    });
+    expect(nextTurn(64, { extraRounds: 11 })).toBeNull();
+    expect(() => turnPosition(65)).toThrow(RangeError);
+    expect(nextTurn(20, { extraRounds: 1, extraClosed: true })).toBeNull();
+    // The first five rounds never close.
+    expect(nextTurn(19, { extraRounds: 1, extraClosed: true })?.number).toBe(
+      20,
+    );
+  });
+
+  it("lists the current round first, then those to come, then the finished", () => {
+    const listed = boardRounds(24, { extraRounds: 2 });
+    expect(listed.map((round) => [round.number, round.state])).toEqual([
+      [7, "current"],
+      ...[1, 2, 3, 4, 5, 6].map((number) => [number, "finished"]),
+    ]);
+  });
+});

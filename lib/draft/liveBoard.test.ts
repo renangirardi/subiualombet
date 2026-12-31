@@ -126,3 +126,24 @@ describe("boardAfterPage", () => {
     });
   });
 });
+
+describe("extra-round: live updates", () => {
+  it.each([
+    ["an extra turn is pending", { extraRounds: 1 }, false],
+    ["its round is closed", { extraRounds: 1, extraClosed: true }, true],
+  ])("asks or stops with 20 picks when %s", (_, extra, over) => {
+    expect(isOver(board({ picks: TWENTY, ...extra }))).toBe(over);
+  });
+
+  it.each([
+    ["a round opened", {}, { extraRounds: 1 }],
+    ["a second round", { extraRounds: 1 }, { extraRounds: 2 }],
+    [
+      "the year closing it",
+      { extraRounds: 1, extraClosed: false },
+      { extraRounds: 1, extraClosed: true },
+    ],
+  ])("sees %s as a change", (_, one, other) => {
+    expect(sameBoard(board(one), board(other))).toBe(false);
+  });
+});

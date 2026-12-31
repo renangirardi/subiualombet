@@ -118,3 +118,42 @@ describe("pick-correction: what to do about a correction", () => {
     );
   });
 });
+
+describe("extra-round: what to do about a correction of an extra name", () => {
+  const names = [...Array.from({ length: 20 }, (_, i) => `N${i}`), "Zé"];
+  const stored = (rounds = [6]): PickedSeason => ({
+    ...season(...names),
+    extraRounds: rounds.map((number) => ({ number })),
+  });
+  const extra = (name: string, over = {}) =>
+    asked({ email: BIA, number: 21, current: "Zé", name, ...over });
+
+  it("saves a new name, and refuses one that is outside the lists", () => {
+    expect(planCorrection(stored(), extra("Gal"))).toBe("save");
+    expect(planCorrection(stored(), extra("Gal"), ["gal"])).toBe(
+      "already_dead",
+    );
+  });
+
+  it("never refuses a change of case, accents or spaces only", () => {
+    expect(planCorrection(stored(), extra("ZE"), ["ze"])).toBe("save");
+  });
+
+  it("keeps today's rule for a name of the first five rounds", () => {
+    const first = asked({ current: "N0", name: "Gal" });
+    expect(planCorrection(stored(), first, ["gal"])).toBe("save");
+  });
+
+  it.each([
+    ["no such round", stored([]), extra("Gal")],
+    ["no such pick", stored(), extra("Gal", { number: 22 })],
+  ])("finds no extra pick with %s", (_, given, request) => {
+    expect(planCorrection(given, request)).toBe("no_extra_pick");
+  });
+
+  it("is another friend's pick for who did not make it", () => {
+    expect(planCorrection(stored(), extra("Gal", { email: CAIO }))).toBe(
+      "not_own_pick",
+    );
+  });
+});

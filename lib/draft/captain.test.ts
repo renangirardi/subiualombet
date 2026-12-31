@@ -175,3 +175,22 @@ describe("captain-choice: what to do about a choice", () => {
     expect(planCaptain(season(20, 1), asked(ANA, 2))).toBe("save");
   });
 });
+
+describe("extra-round criterion 5: the captain and extra names", () => {
+  const picks = [...PICKS, "Extra 21", "Extra 22", "Extra 23", "Extra 24"];
+  const view = overView(
+    { ...board(1), picks, extraRounds: 1 },
+    stored(null, null, null, null),
+  );
+
+  it("offers Caio the first five of his six names", () => {
+    expect(view.friends[0].names).toHaveLength(6);
+    const own = view.own as { names: { number: number }[] };
+    expect(own.names.map((name) => name.number)).toEqual([1, 8, 9, 16, 17]);
+    expect(view.extraRounds).toBe(1);
+  });
+
+  it("refuses an own turn above 20", () => {
+    expect(planCaptain(season(24), asked(CAIO, 24))).toBe("not_own_pick");
+  });
+});
