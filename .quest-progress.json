@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-31T23:23:04Z",
+  "updatedAt": "2026-12-31T23:50:04Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -804,7 +804,7 @@
     {
       "slug": "extra-round",
       "brief": "docs/features/extra-round.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-31T21:54:30Z",
       "baseline": {
         "recordedAt": "2026-12-31T21:43:30Z",
@@ -826,9 +826,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "Review, 2026-12-31: nothing blocking; two minor findings (a wrong comment, a blank line, both in test files) fixed without another review pass, by the developer's choice. docs/architecture.md is owed to Loremaster before extra-round-opening, which must open and cancel rounds under a lock on the season row. Merging migrates production: a Neon backup branch comes first. Not checked: two real browsers, a screen reader, a real phone, Safari, Firefox."
     }
   ],
   "deploys": [
