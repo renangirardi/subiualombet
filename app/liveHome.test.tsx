@@ -35,7 +35,7 @@ function saveDraft(year: number, moment: string, names = NAMES) {
     user: { email: emailOf(name), name, imageUrl: null },
   }));
   const createdAt = new Date(moment);
-  seasons = [{ year, createdAt, players, picks: [] }];
+  seasons = [{ year, createdAt, players, picks: [], extraRounds: [] }];
 }
 
 function savePick() {

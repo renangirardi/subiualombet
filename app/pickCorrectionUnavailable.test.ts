@@ -30,6 +30,7 @@ const season = (name: string, second?: string) => ({
     name: each,
     normalizedName: each.toLowerCase(),
   })),
+  extraRounds: [],
 });
 const STORED = season("Pele");
 

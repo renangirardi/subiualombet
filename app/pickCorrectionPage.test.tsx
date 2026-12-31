@@ -27,6 +27,7 @@ const season = {
     user: { name, imageUrl: null, email: `${name}@example.com` },
   })),
   picks: [{ number: 1, name: "Pele", normalizedName: "pele" }],
+  extraRounds: [],
 } as unknown as Awaited<ReturnType<typeof findSeasons>>[number];
 
 const signedIn = (name: string) =>

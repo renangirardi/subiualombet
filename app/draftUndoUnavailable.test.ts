@@ -19,6 +19,7 @@ const SEASON = {
   createdAt: new Date(STARTED),
   players: [],
   picks: [],
+  extraRounds: [],
 };
 const down = Object.assign(new Error("ana@example.com: no connection"), {
   code: "ECONNREFUSED",
