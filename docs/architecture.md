@@ -1,8 +1,8 @@
 # Architecture: subiualombet
 
-Current design, written by Loremaster at `/quest-embark` on 2026-12-23 and updated on 2026-12-24
-for `google-sign-in`, `friend-records` and `visual-theme`. Requirements are in
-`docs/quest-brief.md`; modules are in `docs/codemap.md`.
+Current design, written by Loremaster at `/quest-embark` on 2026-12-23, updated on 2026-12-24 for
+`google-sign-in`, `friend-records` and `visual-theme`, and on 2027-01-01 for `extra-round`.
+Requirements are in `docs/quest-brief.md`; modules are in `docs/codemap.md`.
 
 ## Language exception
 All text the app shows to its users is in **Brazilian Portuguese**. Code, identifiers, comments,
@@ -36,26 +36,28 @@ must last all year. Postgres with Prisma is the Data Guild's default. Naming, UU
 timestamps follow that Guild.
 
 ### Tables
-
 - **`users`**: `email` (unique), `name`, `image_url`, `signed_in_at`.
 - **`seasons`**: `year` (unique), `started_by_user_id`.
 - **`season_players`**: `season_id`, `user_id`, `position` (1-4), `captain_pick_id` (nullable).
   Unique (`season_id`, `user_id`) and unique (`season_id`, `position`).
-- **`picks`**: `season_id`, `season_player_id`, `number` (1-20), `name`, `normalized_name`.
-  Unique (`season_id`, `number`) and unique (`season_id`, `normalized_name`).
+- **`picks`**: `season_id`, `season_player_id`, `number` (1-64), `extra_round_id` (above 20 only),
+  `name`, `normalized_name`. Unique (`season_id`, `number`) and (`season_id`, `normalized_name`).
+- **`extra_rounds`**: `season_id`, `number` (round 6-16), `dry_month` (1-11), `opened_by_user_id`.
+  Unique (`season_id`, `number`) and (`season_id`, `dry_month`). A pick blocks its deletion.
 
 Rules of the model:
-- `number` is the turn number across the whole draft, not within one list.
+- A pick's `number` is the turn number across the whole draft, not within one list.
 - `name` is stored as typed. `normalized_name` is lower case, without accents, trimmed, with
   repeated spaces collapsed. It exists only to detect duplicates.
-- Whose turn it is, the round, and whether the draft is over are computed from the order and the
-  number of picks. They are never stored, so they cannot disagree with the picks.
+- Whose turn it is, the round, and whether a turn is pending are computed from the order, the
+  number of picks, the number of extra rounds and the date: extra rounds close when the year ends
+  in `America/Sao_Paulo`. The initial draft is over at 20 picks, for good. None of this is stored,
+  so it cannot disagree with the picks.
 - Picks are never deleted and never change owner. The integrity rules below rely on this.
 
 ## Draft integrity under simultaneous requests
 The server decides everything; the browser only proposes. Unique constraints settle races, so no
 lock or queue is needed.
-
 - **One draft per year, one order**: the season and its four players are created in one
   transaction. A second start hits the unique `year` and returns the existing draft.
 - **Random order**: shuffled on the server with a cryptographic random source, then never changed.
@@ -63,10 +65,10 @@ lock or queue is needed.
   order. Anyone else is refused.
 - **One name per turn**: unique (`season_id`, `number`). Of two simultaneous picks, one is saved.
 - **No duplicate names**: unique (`season_id`, `normalized_name`), for picks and corrections.
-- **Five names each**: turns stop at 20, and the snake order gives each friend exactly five.
+- **Five names each**, in 20 turns, plus one per extra round: each round gives a friend one turn.
 - **Only the author corrects**: the update applies only to a pick of the signed-in friend.
-- **Final captain**: allowed after pick 20, for an own pick, by an update that applies only while
-  `captain_pick_id` is null.
+- **Final captain**: allowed after pick 20, for an own pick of turns 1 to 20, by an update that
+  applies only while `captain_pick_id` is null.
 
 **The browser sends the turn number with each pick.** In a snake draft the last friend of a round
 also opens the next one, so two turns in a row belong to the same person. Without the number, a
@@ -88,7 +90,7 @@ The normal delay is up to 2 seconds plus one request, and one failed request sti
 
 - Polling runs only while the tab is visible and the draft is waiting to start or in progress. It
   refreshes at once when the tab becomes visible again.
-- It stops after pick 20. Other pages load once and refresh when the tab regains focus.
+- It stops when no turn is pending. Other pages load once and refresh when the tab regains focus.
 - After 30 minutes with no change it pauses and offers a button to resume, so a forgotten tab does
   not use up the free plans.
 - The response is never cached. A pick also returns the new state, so its author sees it at once.
@@ -239,7 +241,7 @@ For the Checkpoint. The stack, database, ORM, modeling and folder defaults are f
 | --- | --- |
 | A draft started by mistake cannot be undone in the app | `draft-order` |
 | The starter confirms the year; which year is suggested in December is undecided | `draft-order` |
-| Four friends and five names, constants in `lib/draft/` | `draft-order`, `season-history` |
+| 4 friends, 5 names, 11 extra rounds: constants in `lib/draft/` | `draft-order`, `season-history` |
 | An absent friend stops the draft: no skip and no substitute | `draft-picks`, `live-draft-room` |
 | Polling, and its pause after 30 idle minutes | `live-draft-room`, `notifications` |
 | Only spelling is normalized; punctuation counts as a difference | `draft-picks` |
