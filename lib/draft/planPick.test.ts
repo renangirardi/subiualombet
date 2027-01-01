@@ -80,3 +80,48 @@ describe("draft-picks: what to do about a pick", () => {
     expect(planPick(season("pele"), asked(ANA, 2, "PELÉ"))).toBe("name_taken");
   });
 });
+
+describe("extra-round: what to do about an extra pick", () => {
+  /** Twenty picks, "A" to "T", and these extra rounds. */
+  const full = (rounds: number[] = [6], ...extra: string[]): PickedSeason => ({
+    ...season(..."ABCDEFGHIJKLMNOPQRST", ...extra),
+    extraRounds: rounds.map((number) => ({ number })),
+  });
+
+  it("saves turn 21 for Bia, and turn 25 for Caio once round 6 is full", () => {
+    expect(planPick(full(), asked(BIA, 21))).toBe("save");
+    const next = full([6, 7], "U", "V", "W", "X");
+    expect(planPick(next, asked(CAIO, 25))).toBe("save");
+  });
+
+  it.each([
+    ["no extra round", full([]), asked(BIA, 21)],
+    ["a round not opened yet", full([6]), asked(CAIO, 25)],
+  ])("finds no round with %s", (_, stored, request) => {
+    expect(planPick(stored, request)).toBe("no_round");
+  });
+
+  it("refuses another friend's turn, a later turn and a repeated name", () => {
+    expect(planPick(full(), asked(CAIO, 21))).toBe("not_on_turn");
+    expect(planPick(full(), asked(DUDA, 22))).toBe("turn_over");
+    expect(planPick(full(), asked(BIA, 21, "a"))).toBe("name_taken");
+  });
+
+  it("refuses a name that is outside the lists, after a repeated one", () => {
+    const facts = { dead: ["gal", "a"] };
+    expect(planPick(full(), asked(BIA, 21), facts)).toBe("already_dead");
+    expect(planPick(full(), asked(BIA, 21, "A"), facts)).toBe("name_taken");
+  });
+
+  it("is closed once the year is over, except for the retry of a saved pick", () => {
+    const facts = { yearOver: true };
+    expect(planPick(full(), asked(BIA, 21), facts)).toBe("round_closed");
+    expect(planPick(full([6], "Gal"), asked(BIA, 21), facts)).toBe("saved");
+  });
+
+  it("closes nothing in the first five rounds", () => {
+    const nineteen = season(..."ABCDEFGHIJKLMNOPQRS");
+    const facts = { yearOver: true, dead: ["gal"] };
+    expect(planPick(nineteen, asked(BIA, 20), facts)).toBe("save");
+  });
+});

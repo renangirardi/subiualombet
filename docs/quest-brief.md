@@ -25,8 +25,10 @@ The first version (v1) covers:
   It is a snake draft: the order reverses each round (1-2-3-4, then 4-3-2-1, and so on).
 - A confirmation screen before each pick is saved. Afterwards its author may correct the spelling,
   but not switch to another person.
-- One captain per friend, chosen among their own five names after the draft ends. The choice asks
-  for confirmation, because it cannot be changed.
+- One captain per friend, chosen among their own first five names after the initial five rounds.
+  The choice asks for confirmation, because it cannot be changed.
+  (Amended at the `/quest-forge extra-round` Checkpoint, Herald, 2026-12-31. It said: "chosen among
+  their own five names after the draft ends".)
 - The resulting lists, visible to all four friends.
 - A rich visual style with color, icons and, where possible, illustrations.
 
@@ -41,6 +43,10 @@ Game rules that later versions build on:
 - Any of the friends can confirm a death. The date they enter is the one that counts, and the
   field may come pre-filled with the current date.
 - There is no tie-break: friends tied for first place all win.
+- Extra rounds: after a whole calendar month without points, the friends may open a new round, in
+  which each adds one name. The snake order goes on from the initial draw.
+  (Added at the `/quest-forge extra-round` Checkpoint, Herald, 2026-12-31. The Scope said only:
+  "one name per turn, until everyone has five", which now describes the initial draft.)
 
 ## Out of scope
 Never part of this app, by the developer's choice:
@@ -64,16 +70,25 @@ Not planned:
    any draft or list, signed in or not.
 2. Starting a draft produces a random order containing each of the four friends exactly once,
    and all four see the same order.
-3. Rounds 1, 3 and 5 follow the generated order; rounds 2 and 4 follow it in reverse.
+3. Odd rounds follow the generated order and even rounds follow it in reverse, extra rounds
+   included: round 6 is reversed, round 7 is not.
+   (Amended at the `/quest-forge extra-round` Checkpoint, Herald, 2026-12-31. It said: "Rounds 1, 3
+   and 5 follow the generated order; rounds 2 and 4 follow it in reverse.")
 4. Only the friend whose turn it is can pick, and each turn adds exactly one name.
 5. Before a pick is saved, a confirmation screen shows the chosen name. Going back from it saves
    nothing and keeps the turn.
 6. A name already picked in the draft, by anyone, is refused with a message saying so.
 7. After a pick is saved, its author, and nobody else, can correct the spelling. A correction
    that matches another pick is refused with a message saying so.
-8. The draft ends on its own when all four friends have five names each; no list can exceed five.
-9. Choosing a captain is possible only after the draft ends. Each friend chooses exactly one,
-   from their own five names.
+8. The initial draft ends on its own when all four friends have five names each. After that, a list
+   grows only by extra rounds, by one name in each.
+   (Amended at the `/quest-forge extra-round` Checkpoint, Herald, 2026-12-31. It said: "The draft
+   ends on its own when all four friends have five names each; no list can exceed five.")
+9. Choosing a captain is possible only after the initial draft ends. Each friend chooses exactly
+   one, from their own first five names.
+   (Amended at the `/quest-forge extra-round` Checkpoint, Herald, 2026-12-31. It said: "Choosing a
+   captain is possible only after the draft ends. Each friend chooses exactly one, from their own
+   five names.")
 10. The captain is saved only after a confirmation step that says the choice is final. Once
     saved, it cannot be changed.
 11. Every friend can see all four lists, with each captain marked once they have chosen their own.

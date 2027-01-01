@@ -42,6 +42,15 @@ export function findUnlistedSeason(year: number, normalizedName: string) {
   });
 }
 
+/** The normalized names of that very draft's deaths outside the lists. */
+export async function findUnlistedNames(year: number, createdAt: Date) {
+  const deaths = await getDb().unlistedDeath.findMany({
+    where: { season: { year, createdAt } },
+    select: { normalizedName: true },
+  });
+  return deaths.map((each) => each.normalizedName);
+}
+
 function findSeason({ year, createdAt }: UnlistedRecord) {
   return getDb().season.findFirst({
     where: { year, createdAt },

@@ -2,7 +2,7 @@
 // file may export only async functions.
 import { z } from "zod";
 import { parseSeasonYear } from "@/lib/draft/parseSeasonYear";
-import { TURN_COUNT } from "@/lib/draft/turnPosition";
+import { TURN_LIMIT } from "@/lib/draft/turnPosition";
 
 // Exactly one value each: of four digits, a moment with milliseconds in UTC, or
 // of one or two digits.
@@ -28,10 +28,13 @@ export function turnEntries(formData: FormData) {
 
 type TurnValues = z.infer<z.ZodObject<typeof turnShape>>;
 
-/** The turn these values ask about, or null for a year or turn there is not. */
-export function toTurn(values: TurnValues) {
+/**
+ * The turn these values ask about, or null for a year or turn there is not.
+ * `last` is the last turn the request may name.
+ */
+export function toTurn(values: TurnValues, last = TURN_LIMIT) {
   const year = parseSeasonYear(values.year[0]);
   const number = Number(values.number[0]);
-  if (year === null || number < 1 || number > TURN_COUNT) return null;
+  if (year === null || number < 1 || number > last) return null;
   return { year, startedAt: values.startedAt[0], number };
 }

@@ -166,3 +166,34 @@ describe("scoreboard: no hint of a captain", () => {
     for (const board of boards) expect(board).toStrictEqual(boards[0]);
   });
 });
+
+describe("extra-round criterion 5: points over all the names", () => {
+  it("gives 17 to who has all 16 names dead, the captain among them", () => {
+    const picks = Array.from({ length: 64 }, (_, i) => `Famoso ${i + 1}`);
+    const players = NAMES.map((name, index) => ({
+      position: index + 1,
+      name,
+      imageUrl: null,
+      listPosition: index,
+    }));
+    const view = overView(
+      {
+        year: 2027,
+        startedAt: "2027-01-05T12:00:00.000Z",
+        players,
+        picks,
+        onTurn: false,
+        ownPosition: 1,
+        extraRounds: 11,
+      },
+      [{ position: 1, number: 1 }],
+      picks.map((_, i) => ({ number: i + 1, date: "2027-12-31" })),
+    );
+    expect(rows(scoreboard(view, true))).toEqual([
+      ["Caio", 1, 17],
+      ["Ana", 2, 16],
+      ["Duda", 2, 16],
+      ["Bia", 2, 16],
+    ]);
+  });
+});

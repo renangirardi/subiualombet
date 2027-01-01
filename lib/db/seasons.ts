@@ -5,8 +5,8 @@ const UNIQUE_VIOLATION = "P2002";
 const RECORD_NOT_FOUND = "P2025";
 
 /**
- * The drafts of these years, each with its players in draft order and its picks
- * in turn order.
+ * The drafts of these years, each with its players in draft order, its picks in
+ * turn order and its extra rounds.
  */
 export function findSeasons(years: number[]) {
   return getDb().season.findMany({
@@ -25,6 +25,7 @@ export function findSeasons(years: number[]) {
         orderBy: { number: "asc" },
         select: { number: true, name: true, normalizedName: true },
       },
+      extraRounds: { orderBy: { number: "asc" }, select: { number: true } },
     },
   });
 }

@@ -176,3 +176,36 @@ describe("planDeath, steps 5 to 7, to undo", () => {
     expect(planDeath("undo", season(died), asked(date), TODAY)).toBe(step);
   });
 });
+
+describe("extra-round criterion 4: the date of an extra name's death", () => {
+  const PICKED = "2027-02-05";
+  const extra = (date: string) => asked(date, { number: 21 });
+  const plan = (date: string, pickedOn: string | null = PICKED) =>
+    planDeath("record", season(), extra(date), TODAY, pickedOn);
+
+  it.each([
+    ["2027-02-04", "bad_date"],
+    ["2027-02-05", "write"],
+    ["2027-02-06", "write"],
+  ])("answers %s with %s for a pick of 5 February", (date, step) => {
+    expect(plan(date)).toBe(step);
+  });
+
+  it("has nothing to record or undo for a turn with no pick", () => {
+    expect(plan(TODAY, null)).toBe("no_extra_pick");
+    expect(planDeath("undo", season(), extra(TODAY), TODAY)).toBe(
+      "no_extra_pick",
+    );
+  });
+
+  it("still takes 1 January for turn 1", () => {
+    expect(
+      planDeath("record", season(), asked("2027-01-01"), TODAY, null),
+    ).toBe("write");
+  });
+
+  it("gives a place its extra turns when told how many turns there are", () => {
+    expect(turnsOf(4, 28)).toEqual([4, 5, 12, 13, 20, 21, 28]);
+    expect(turnsOf(4)).toEqual([4, 5, 12, 13, 20]);
+  });
+});

@@ -24,7 +24,12 @@ function send({ year, startedAt, number, name }: PickTarget, action: Action) {
 }
 
 /** The answers that leave the friend to choose again, by the same button. */
-const AT_THE_BUTTON = ["failed", "name_taken", "not_registered"];
+const AT_THE_BUTTON = [
+  "failed",
+  "name_taken",
+  "not_registered",
+  "already_dead",
+];
 
 /** Names the draft and turn shown: a message goes when it changes. */
 const turnShown = (shown: ShownTurn | undefined) =>

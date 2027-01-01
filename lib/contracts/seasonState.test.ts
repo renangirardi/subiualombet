@@ -44,3 +44,26 @@ describe("seasonAnswer", () => {
     expect(seasonAnswer.safeParse(body).success).toBe(false);
   });
 });
+
+describe("seasonAnswer with extra rounds", () => {
+  const picks = (count: number) => Array(count).fill("x");
+  const parse = (change: object) =>
+    seasonAnswer.safeParse({ board: { ...board, ...change } });
+
+  it.each([
+    [1, 24],
+    [11, 64],
+  ])("accepts, with %i rounds, %i picks", (extraRounds, count) => {
+    const sent = { extraRounds, extraClosed: false, picks: picks(count) };
+    expect(parse(sent).data?.board).toMatchObject(sent);
+  });
+
+  it.each([
+    ["more picks than turns", { extraRounds: 1, picks: picks(25) }],
+    ["no round at all as a number", { extraRounds: 0 }],
+    ["twelve rounds", { extraRounds: 12 }],
+    ["a closing that is not a boolean", { extraClosed: "yes" }],
+  ])("rejects %s", (_, change) => {
+    expect(parse(change).success).toBe(false);
+  });
+});

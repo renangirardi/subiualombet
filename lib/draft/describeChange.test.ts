@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeChange } from "./describeChange";
+import { describeChange, turnNews } from "./describeChange";
 import type { BoardView } from "./draftState";
 
 const EARLY = "2027-01-05T12:00:00.000Z";
@@ -123,5 +123,37 @@ describe("describeChange", () => {
       friend: "",
       turn: { kind: "turnOf", friend: "" },
     });
+  });
+});
+
+describe("extra-round: why no turn is pending", () => {
+  const picks = (count: number) =>
+    Array.from({ length: count }, (_, i) => `Nome ${i + 1}`);
+
+  it.each([
+    ["the initial draft ends", 19, {}, { kind: "over" }],
+    [
+      "every extra round is full",
+      23,
+      { extraRounds: 1 },
+      { kind: "extraFull", names: 6 },
+    ],
+  ])("tells that %s with its last pick", (_, before, extra, turn) => {
+    const change = describeChange(
+      board(picks(before), extra),
+      board(picks(before + 1), extra),
+      notOwn,
+    );
+    expect(change).toMatchObject({ kind: "picked", turn });
+  });
+
+  it("tells that the year closed a round with a turn left", () => {
+    const closed = board(picks(20), { extraRounds: 1, extraClosed: true });
+    expect(turnNews(closed)).toEqual({ kind: "extraClosed" });
+  });
+
+  it("tells whose turn it is in an extra round", () => {
+    const after = board(picks(21), { extraRounds: 1 });
+    expect(turnNews(after)).toEqual({ kind: "turnOf", friend: "Duda" });
   });
 });

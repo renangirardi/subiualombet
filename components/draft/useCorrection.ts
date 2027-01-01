@@ -35,6 +35,7 @@ const STAYS_OPEN: unknown[] = [
   "name_taken",
   "changed",
   "not_registered",
+  "already_dead",
   "failed",
 ];
 

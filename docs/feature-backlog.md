@@ -79,6 +79,17 @@ dialog fits the rule of `live-draft-room` that an update disturbs nothing a frie
 - **pick-announcement-look** (`done`): In that dialog, the picked name stands out, with a
   tiny photo of the friend who picked last beside it. The developer asked for it on 2026-12-27.
 
+### Extra rounds
+
+A rule the developer asked for on 2026-12-31, split in two; they approved the split the same day.
+The recommendation is to publish both together, before 2027-02-01, the first day a round could open.
+
+- **extra-round** (`done`): The app keeps rounds beyond the fifth and plays them on the draft
+  page, in the same snake order. The extra names count in the lists, the deaths and the scoreboard,
+  and nothing already recorded changes.
+- **extra-round-opening** (`planned`): After a whole month without points, any friend can open an
+  extra round, after a confirmation. It can be cancelled before its first pick.
+
 ### Later
 
 - **name-removal** (`done`): A name registered by mistake can be removed from the shared

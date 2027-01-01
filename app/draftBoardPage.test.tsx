@@ -24,6 +24,7 @@ const season = {
     user: { name, imageUrl: null, email: `${name}@example.com` },
   })),
   picks: [],
+  extraRounds: [],
 } as unknown as Awaited<ReturnType<typeof findSeasons>>[number];
 
 beforeEach(() => {

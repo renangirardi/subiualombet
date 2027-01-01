@@ -5,6 +5,7 @@ import { messages } from "@/lib/messages/messages";
 import { ConfirmDialog } from "./ConfirmDialog";
 import form from "./correction.module.css";
 import { useCorrectionControls } from "./CorrectionProvider";
+import { CORRECTION_PROBLEMS } from "./correctionProblems";
 import styles from "./draft.module.css";
 import own from "./pick.module.css";
 import { CORRECTION_BACK_ID, CORRECTION_SAVE_ID } from "./titleIds";
@@ -31,7 +32,7 @@ export function ConfirmCorrection({ saved, chosen }: Props) {
       message={
         problem && (
           <p role="alert" className={`${styles.message} ${form.problem}`}>
-            {text.problems[problem]}
+            {CORRECTION_PROBLEMS[problem]}
           </p>
         )
       }

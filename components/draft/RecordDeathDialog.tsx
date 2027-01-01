@@ -4,10 +4,12 @@ import { useState, type FormEvent, type RefObject } from "react";
 import { Icon } from "@/components/art/Icon";
 import {
   dateProblem,
+  showDate,
   todayOfGame,
   type DateProblem,
   type Death,
 } from "@/lib/draft/death";
+import { extraRoundMessages } from "@/lib/messages/extraRoundMessages";
 import { messages } from "@/lib/messages/messages";
 import { ConfirmButtons } from "./ConfirmButtons";
 import form from "./correction.module.css";
@@ -25,10 +27,11 @@ const MESSAGE_ID = "death-message";
 export type NameGroup = {
   position: number;
   friend: string;
-  names: { number: number; name: string }[];
+  /** `pickedOn`, of an extra name only: no earlier date counts. */
+  names: { number: number; name: string; pickedOn?: string }[];
 };
 
-type Problem = "no_name" | DateProblem;
+type Problem = "no_name" | DateProblem | { pickedOn: string };
 
 type Props = {
   year: number;
@@ -42,6 +45,9 @@ type Props = {
 
 function problemText(problem: Problem, year: number) {
   const { formProblems } = messages.death;
+  if (typeof problem === "object") {
+    return extraRoundMessages.beforePick(showDate(problem.pickedOn));
+  }
   return problem === "wrong_year"
     ? formProblems.wrong_year(year)
     : formProblems[problem];
@@ -86,8 +92,26 @@ function Fields({ year, groups, problem, first }: FieldsProps) {
   );
 }
 
+/** What is wrong with a death of this name on this date, or null. */
+function problemOf(
+  { number, date }: Death,
+  year: number,
+  groups: NameGroup[],
+): Problem | null {
+  if (!number) return "no_name";
+  const wrong = dateProblem(date, year, todayOfGame(new Date()));
+  if (wrong) return wrong;
+  const names = groups.flatMap((group) => group.names);
+  const pickedOn = names.find((each) => each.number === number)?.pickedOn;
+  return pickedOn && date < pickedOn ? { pickedOn } : null;
+}
+
 /** The form's own check: what is wrong with it, or nothing is. */
-function useDeathForm(year: number, onSave: Props["onSave"]) {
+function useDeathForm(
+  year: number,
+  groups: NameGroup[],
+  onSave: Props["onSave"],
+) {
   const [problem, setProblem] = useState<Problem | null>(null);
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -97,9 +121,7 @@ function useDeathForm(year: number, onSave: Props["onSave"]) {
     const number = Number(data.get("number"));
     // Empty also while a date is incomplete.
     const date = String(data.get("date"));
-    const found = !number
-      ? "no_name"
-      : dateProblem(date, year, todayOfGame(new Date()));
+    const found = problemOf({ number, date }, year, groups);
     setProblem(found);
     if (!found) return onSave({ number, date });
     const id = found === "no_name" ? NAME_ID : DATE_ID;
@@ -118,7 +140,7 @@ type FormProps = Props & {
 /** The fields, what is wrong and the buttons. */
 function DeathForm(props: FormProps) {
   const { year, groups, pending, failed, held, first, onBack } = props;
-  const { problem, submit } = useDeathForm(year, (death) => {
+  const { problem, submit } = useDeathForm(year, groups, (death) => {
     if (!pending) props.onSave(death);
   });
   const text = messages.death;

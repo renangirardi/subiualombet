@@ -2,6 +2,7 @@
 
 import type { OverView } from "@/lib/draft/captain";
 import { turnsOf } from "@/lib/draft/death";
+import { TURN_LIMIT } from "@/lib/draft/turnPosition";
 import { messages } from "@/lib/messages/messages";
 import { SeasonLists } from "../lists/SeasonLists";
 import { ConfirmDeathUndo } from "./ConfirmDeathUndo";
@@ -13,11 +14,15 @@ import type { DeathActions, DeathControls } from "./useDeaths";
 /** Every listed name with its turn, by friend, in draft order. */
 function listed(view: OverView): NameGroup[] {
   return view.friends.map(({ player, names }) => {
-    const turns = turnsOf(player.position);
+    const turns = turnsOf(player.position, TURN_LIMIT);
     return {
       position: player.position,
       friend: player.name || messages.draft.nameless,
-      names: names.map((name, index) => ({ number: turns[index], name })),
+      names: names.map((name, index) => {
+        const number = turns[index];
+        const day = view.pickedOn?.find((each) => each.number === number);
+        return { number, name, pickedOn: day?.date };
+      }),
     };
   });
 }

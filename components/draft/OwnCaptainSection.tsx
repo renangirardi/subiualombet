@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Icon } from "@/components/art/Icon";
 import type { OwnCaptain, OwnName } from "@/lib/draft/captain";
+import { extraRoundMessages } from "@/lib/messages/extraRoundMessages";
 import { messages } from "@/lib/messages/messages";
 import styles from "./captain.module.css";
 import buttons from "./draft.module.css";
@@ -15,18 +16,20 @@ type Props = {
   /** While a choice, a record or an undo is on its way, none can be chosen. */
   pending: boolean;
   onChoose: (name: OwnName) => void;
+  /** Whether the year has an extra round. */
+  extra?: boolean;
 };
 
-/** One's own captain, or the five names to choose it from. */
+/** One's own captain, or the first five names to choose it from. */
 export function OwnCaptainSection(props: Props) {
-  const { own, message, pending, onChoose } = props;
+  const { own, message, pending, onChoose, extra } = props;
   const text = messages.captain;
   return (
     <section className={styles.section}>
       <h2>{text.ownHeading}</h2>
       {"names" in own && (
         <div>
-          <p>{text.intro}</p>
+          <p>{extra ? extraRoundMessages.captainIntro : text.intro}</p>
           <p>{text.final}</p>
         </div>
       )}

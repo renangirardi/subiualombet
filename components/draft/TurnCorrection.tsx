@@ -4,6 +4,7 @@ import { Icon } from "@/components/art/Icon";
 import { messages } from "@/lib/messages/messages";
 import own from "./correction.module.css";
 import { useCorrectionControls } from "./CorrectionProvider";
+import { CORRECTION_PROBLEMS } from "./correctionProblems";
 import styles from "./draft.module.css";
 import { correctButtonId } from "./titleIds";
 
@@ -34,7 +35,7 @@ export function TurnCorrection({ name, ...turn }: Props) {
       {late && (
         // A `span`: the turn's text is phrasing content.
         <span role="alert" className={`${styles.message} ${own.late}`}>
-          {text.problems[late]}
+          {CORRECTION_PROBLEMS[late]}
         </span>
       )}
       <button

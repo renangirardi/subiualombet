@@ -1,5 +1,10 @@
 import type { OrderPlayer } from "@/lib/draft/draftState";
-import { boardRounds, nextTurn } from "@/lib/draft/turnPosition";
+import {
+  boardRounds,
+  INITIAL_TURNS,
+  nextTurn,
+  type ExtraRounds,
+} from "@/lib/draft/turnPosition";
 import { messages } from "@/lib/messages/messages";
 import { BackLink } from "./BackLink";
 import { CaptainLink } from "./CaptainLink";
@@ -11,7 +16,7 @@ import { PickButton } from "./PickButton";
 import { PickMessage } from "./PickMessage";
 import { TurnLine } from "./TurnLine";
 
-type Props = {
+type Props = ExtraRounds & {
   year: number;
   startedAt: string;
   players: OrderPlayer[];
@@ -26,14 +31,20 @@ type Props = {
 /** A year's draft turn by turn, with the button of the friend on turn. */
 export function DraftBoard(props: Props) {
   const { year, startedAt, players, picks, onTurn } = props;
-  const { ownPosition = null } = props;
-  const turn = nextTurn(picks.length);
+  const { ownPosition = null, extraRounds, extraClosed } = props;
+  const extra = { extraRounds, extraClosed };
+  const turn = nextTurn(picks.length, extra);
   const picking = onTurn && turn !== null;
   return (
     <>
       <h1>{messages.board.heading(year)}</h1>
       <div className={styles.part}>
-        <TurnLine players={players} picked={picks.length} onTurn={onTurn} />
+        <TurnLine
+          players={players}
+          picked={picks.length}
+          onTurn={onTurn}
+          {...extra}
+        />
         <CorrectionMessage startedAt={startedAt} />
         {!picking && <PickMessage />}
         {turn && <p>{messages.board.snake}</p>}
@@ -47,11 +58,11 @@ export function DraftBoard(props: Props) {
             picks={picks}
           />
         )}
-        {!turn && <CaptainLink year={year} />}
+        {picks.length >= INITIAL_TURNS && <CaptainLink year={year} />}
         <BackLink />
       </div>
       <div className={styles.draft}>
-        {boardRounds(picks.length).map((round) => (
+        {boardRounds(picks.length, extra).map((round) => (
           <DraftRound
             key={round.number}
             draft={{ year, startedAt }}

@@ -27,6 +27,7 @@ model User {
   seasonPlayers  SeasonPlayer[]
   recordedDeaths Death[]
   unlistedDeaths UnlistedDeath[]
+  openedRounds   ExtraRound[]
 
   @@map("users")
 }
@@ -44,21 +45,22 @@ model Season {
   players        SeasonPlayer[]
   picks          Pick[]
   unlistedDeaths UnlistedDeath[]
+  extraRounds    ExtraRound[]
 
   @@map("seasons")
 }
 
 /// A friend's place in the draft order of a season, from 1 to 4. It never changes.
 model SeasonPlayer {
-  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  seasonId  String   @map("season_id") @db.Uuid
-  userId    String   @map("user_id") @db.Uuid
-  position  Int
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  seasonId      String   @map("season_id") @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  position      Int
   /// The pick named captain, worth double: empty until chosen, then never
   /// changed. It is paired with `id`, so that only an own pick fits.
-  captainPickId String? @map("captain_pick_id") @db.Uuid
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  captainPickId String?  @map("captain_pick_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   season      Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
   user        User   @relation(fields: [userId], references: [id], onDelete: Restrict)
@@ -71,15 +73,18 @@ model SeasonPlayer {
 }
 
 /// A name picked in the draft. Never deleted, and its number and owner never
-/// change; it blocks the deletion of its season and of its player. The ranges of
-/// `number` and of the length of `name` are check constraints, written by hand in
-/// its migration.
+/// change; it blocks the deletion of its season, of its player and of its extra
+/// round. The ranges of `number` and of the length of `name`, and that only a turn
+/// above 20 has an extra round, are check constraints, written by hand in the
+/// migrations.
 model Pick {
   id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   seasonId       String   @map("season_id") @db.Uuid
   seasonPlayerId String   @map("season_player_id") @db.Uuid
-  /// The turn across the whole draft, from 1 to 20.
+  /// The turn across the whole draft, from 1 to 64.
   number         Int
+  /// The round of a turn above 20; empty for the first five rounds.
+  extraRoundId   String?  @map("extra_round_id") @db.Uuid
   /// As cleaned by cleanPickName, in lib/draft/pickName.ts.
   name           String
   /// Only finds duplicates, and never leaves the server.
@@ -89,8 +94,9 @@ model Pick {
 
   // `season` comes first, so that its foreign key is created first: a pick and an
   // undo then lock the rows in the same order.
-  season       Season       @relation(fields: [seasonId], references: [id], onDelete: Restrict)
-  seasonPlayer SeasonPlayer @relation(fields: [seasonPlayerId], references: [id], onDelete: Restrict)
+  season       Season         @relation(fields: [seasonId], references: [id], onDelete: Restrict)
+  seasonPlayer SeasonPlayer   @relation(fields: [seasonPlayerId], references: [id], onDelete: Restrict)
+  extraRound   ExtraRound?    @relation(fields: [extraRoundId], references: [id], onDelete: Restrict)
   /// At most its own player, by the pair that the captain's key refers to.
   captainOf    SeasonPlayer[] @relation("captain")
   death        Death?
@@ -99,6 +105,31 @@ model Pick {
   @@unique([seasonId, number])
   @@unique([seasonId, normalizedName])
   @@map("picks")
+}
+
+/// A round beyond the fifth, one for each month without points. Its numbers
+/// follow one another from 6, and it exists only once the season has 20 picks:
+/// whoever writes the row keeps both. It goes with its season. The ranges of
+/// `number` and `dry_month` are check constraints, written by hand in its
+/// migration.
+model ExtraRound {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  seasonId       String   @map("season_id") @db.Uuid
+  /// From 6 to 16.
+  number         Int
+  /// The month without points, from 1 to 11.
+  dryMonth       Int      @map("dry_month")
+  openedByUserId String   @map("opened_by_user_id") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  season   Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  openedBy User   @relation(fields: [openedByUserId], references: [id], onDelete: Restrict)
+  picks    Pick[]
+
+  @@unique([seasonId, number])
+  @@unique([seasonId, dryMonth])
+  @@map("extra_rounds")
 }
 
 /// The death of the person of a pick, one at most. Deleted when the record is

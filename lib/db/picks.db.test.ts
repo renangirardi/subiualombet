@@ -153,7 +153,7 @@ describe.skipIf(!testDatabaseUrl)("draft-picks: stored picks", () => {
       expect(await count()).toBe(1);
     });
 
-    it.each([0, 21])("refuses turn %i", async (number) => {
+    it.each([0, 65])("refuses turn %i", async (number) => {
       const { season } = await draft();
       await expect(
         savePick(asked(season.createdAt, { number })),

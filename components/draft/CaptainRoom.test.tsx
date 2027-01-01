@@ -1,8 +1,10 @@
 // Criteria 1, 4 and 6 of docs/features/captain-choice.md: what each view of the
 // captains' page says, and the automated accessibility checks on each.
-import { screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { CaptainRoom } from "@/components/draft/CaptainRoom";
 import {
+  action,
   alert,
   buttons,
   chooseButton,
@@ -158,6 +160,37 @@ describe("captain-choice criterion 6: the confirmation and the messages", () => 
     await confirmName("Famoso 1");
     await answer(problem, () => page(after));
     expect(alert()).toBe(text);
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("extra-round criteria 5 and 6: the lists with extra names", () => {
+  const picks = Array.from({ length: 25 }, (_, i) => `Famoso ${i + 1}`);
+  const view = {
+    ...overOf({ picks, captains: [null, 2, 3, 4] }),
+    extraRounds: 2,
+    pickedOn: [21, 22, 23, 24, 25].map((number) => ({
+      number,
+      date: "2027-02-05",
+    })),
+  };
+  const deaths = {
+    record: async () => ({ problem: null }),
+    remove: async () => ({ problem: null }),
+    open: true,
+  };
+
+  it("offers Registrar morte the extra names, and has no violations", async () => {
+    const { container } = render(
+      <CaptainRoom view={view} action={action} deaths={deaths} />,
+    );
+    await expectNoA11yViolations(container);
+    await press(screen.getByRole("button", { name: "Registrar morte" }));
+    const offered = Array.from(
+      dialog()!.querySelectorAll("option"),
+      (option) => option.textContent,
+    );
+    expect(offered).toEqual(expect.arrayContaining(["Famoso 21", "Famoso 25"]));
     await expectNoA11yViolations(container);
   });
 });

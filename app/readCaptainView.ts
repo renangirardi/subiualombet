@@ -1,8 +1,10 @@
 import { findCaptainSeason } from "@/lib/db/captains";
 import { findDeaths } from "@/lib/db/deaths";
+import { findExtraPickTimes } from "@/lib/db/picks";
 import { findUnlistedDeaths } from "@/lib/db/unlistedDeaths";
 import { overView, type CaptainView } from "@/lib/draft/captain";
-import { nextTurn } from "@/lib/draft/turnPosition";
+import { todayOfGame } from "@/lib/draft/death";
+import { INITIAL_TURNS } from "@/lib/draft/turnPosition";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
 import { readDraftBoard } from "./readDraftState";
@@ -20,7 +22,8 @@ export async function readCaptainView(
   if (board === "unavailable") return board;
   if (!board) return { kind: "no_draft", year };
   const { startedAt } = board;
-  if (nextTurn(board.picks.length)) {
+  // The lists stay open during an extra round.
+  if (board.picks.length < INITIAL_TURNS) {
     return { kind: "not_over", year, startedAt };
   }
   try {
@@ -36,7 +39,14 @@ export async function readCaptainView(
     }));
     const deaths = await findDeaths(year, season.createdAt);
     const unlisted = await findUnlistedDeaths(year, season.createdAt);
-    return { ...overView(board, captains, deaths), unlisted };
+    const view = { ...overView(board, captains, deaths), unlisted };
+    if (!board.extraRounds) return view;
+    const times = await findExtraPickTimes(year, season.createdAt);
+    const pickedOn = times.map(({ number, createdAt }) => ({
+      number,
+      date: todayOfGame(createdAt),
+    }));
+    return { ...view, pickedOn };
   } catch (error) {
     logEvent("error", "draft_read_failed", errorCode(error));
     return "unavailable";

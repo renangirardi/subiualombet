@@ -1,5 +1,6 @@
 import type { DraftId, OrderPlayer } from "@/lib/draft/draftState";
-import type { BoardRound } from "@/lib/draft/turnPosition";
+import { INITIAL_ROUNDS, type BoardRound } from "@/lib/draft/turnPosition";
+import { extraRoundMessages } from "@/lib/messages/extraRoundMessages";
 import { messages } from "@/lib/messages/messages";
 import { roundMessages } from "@/lib/messages/roundMessages";
 import styles from "./draft.module.css";
@@ -28,6 +29,7 @@ export function DraftRound(props: Props) {
         <h2 id={titleId} aria-current={current || undefined}>
           {messages.board.round(round.number)}
         </h2>
+        {round.number > INITIAL_ROUNDS && <p>{extraRoundMessages.mark}</p>}
         {round.reversed && <p>{messages.board.reversed}</p>}
       </div>
       <ol

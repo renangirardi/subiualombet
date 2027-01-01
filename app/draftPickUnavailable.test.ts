@@ -28,6 +28,7 @@ const EMPTY = {
     { position: 2, user: user("bia@example.com") },
   ],
   picks: [] as { number: number; name: string; normalizedName: string }[],
+  extraRounds: [],
 };
 const season = (number: number, name: string) => ({
   ...EMPTY,

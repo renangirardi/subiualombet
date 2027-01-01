@@ -3,7 +3,7 @@
 // they are for picks. The browser and the server share these.
 import { dateProblem } from "./death";
 import { normalizePickName } from "./pickName";
-import { TURN_COUNT } from "./turnPosition";
+import { INITIAL_TURNS } from "./turnPosition";
 
 /** A recorded death of someone in no list. */
 export type UnlistedDeath = { name: string; date: string };
@@ -49,7 +49,7 @@ const storedDate = (season: UnlistedSeason) =>
 /** The checks both requests share. */
 function checkDraft(season: UnlistedSeason | null, asked: UnlistedRequest) {
   if (season?.createdAt.toISOString() !== asked.startedAt) return "undone";
-  return season.picks.length < TURN_COUNT ? "not_over" : null;
+  return season.picks.length < INITIAL_TURNS ? "not_over" : null;
 }
 
 function planRecord(

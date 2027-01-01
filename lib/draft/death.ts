@@ -3,7 +3,7 @@
 // given the moment. Dates are written "2027-07-28" and compared as text: a
 // `Date` made from one is UTC, a day earlier in the game's time zone.
 import { GAME_TIME_ZONE } from "./draftYears";
-import { TURN_COUNT, turnPosition } from "./turnPosition";
+import { INITIAL_TURNS, turnPosition } from "./turnPosition";
 
 const calendar = new Intl.DateTimeFormat("en-US", {
   timeZone: GAME_TIME_ZONE,
@@ -73,9 +73,12 @@ export function showDate(date: string): string {
   return date.split("-").reverse().join("/");
 }
 
-/** The turns of one place of the draft order, in the order of its names. */
-export function turnsOf(position: number): number[] {
-  return Array.from({ length: TURN_COUNT }, (_, index) => index + 1).filter(
+/**
+ * The turns of one place of the draft order, in the order of its names: those of
+ * the initial draft, or of a draft of `count` turns.
+ */
+export function turnsOf(position: number, count = INITIAL_TURNS): number[] {
+  return Array.from({ length: count }, (_, index) => index + 1).filter(
     (turn) => turnPosition(turn) === position,
   );
 }
@@ -84,6 +87,8 @@ export type DeathStep =
   /** The year's draft is not the one the friend was looking at. */
   | "undone"
   | "not_over"
+  /** A turn above 20 with no pick. */
+  | "no_extra_pick"
   | "bad_date"
   /** It is already as asked. */
   | "done"
@@ -99,25 +104,37 @@ export type DeathSeason = {
   _count: { picks: number };
 };
 
+/** What is known of the pick of a turn above 20: the day it was made. */
+type PickedOn = string | null;
+
 export type DeathRequest = Death & { year: number; startedAt: string };
 
 const storedDate = (season: DeathSeason) =>
   season.picks[0]?.death?.diedOn.toISOString().slice(0, 10) ?? null;
 
 /** The checks both requests share. */
-function checkDraft(season: DeathSeason | null, asked: DeathRequest) {
+function checkDraft(
+  season: DeathSeason | null,
+  asked: DeathRequest,
+  pickedOn: PickedOn,
+) {
   if (season?.createdAt.toISOString() !== asked.startedAt) return "undone";
-  return season._count.picks < TURN_COUNT ? "not_over" : null;
+  if (season._count.picks < INITIAL_TURNS) return "not_over";
+  const missing = asked.number > INITIAL_TURNS && pickedOn === null;
+  return missing ? "no_extra_pick" : null;
 }
 
 function planRecord(
   season: DeathSeason | null,
   asked: DeathRequest,
   today: string,
+  pickedOn: PickedOn,
 ): DeathStep {
-  const problem = checkDraft(season, asked);
+  const problem = checkDraft(season, asked, pickedOn);
   if (problem) return problem;
   if (dateProblem(asked.date, asked.year, today)) return "bad_date";
+  // An extra name counts from the day of its pick, that day included.
+  if (pickedOn !== null && asked.date < pickedOn) return "bad_date";
   const stored = storedDate(season!);
   if (stored === null) return "write";
   return stored === asked.date ? "done" : "already_recorded";
@@ -126,8 +143,9 @@ function planRecord(
 function planRemoval(
   season: DeathSeason | null,
   asked: DeathRequest,
+  pickedOn: PickedOn,
 ): DeathStep {
-  const problem = checkDraft(season, asked);
+  const problem = checkDraft(season, asked, pickedOn);
   if (problem) return problem;
   const stored = storedDate(season!);
   if (stored === null) return "done";
@@ -135,14 +153,18 @@ function planRemoval(
   return stored === asked.date ? "write" : "changed";
 }
 
-/** What to do about a request, given the year's draft as stored, if any. */
+/**
+ * What to do about a request, given the year's draft as stored, if any.
+ * `pickedOn` is the day of the pick, needed only for a turn above 20.
+ */
 export function planDeath(
   action: DeathAction,
   season: DeathSeason | null,
   asked: DeathRequest,
   today: string,
+  pickedOn: PickedOn = null,
 ): DeathStep {
   return action === "record"
-    ? planRecord(season, asked, today)
-    : planRemoval(season, asked);
+    ? planRecord(season, asked, today, pickedOn)
+    : planRemoval(season, asked, pickedOn);
 }

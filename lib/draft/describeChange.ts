@@ -1,10 +1,31 @@
 import type { BoardView } from "./draftState";
 import type { Shown } from "./liveBoard";
-import { nextTurn, turnPosition } from "./turnPosition";
+import {
+  INITIAL_ROUNDS,
+  nextTurn,
+  turnCount,
+  turnPosition,
+  type ExtraRounds,
+} from "./turnPosition";
+
+/**
+ * Why no turn is pending: the initial draft is done, every extra round is full,
+ * with so many names each, or the year closed them with a turn left.
+ */
+export type EndNews =
+  | { kind: "over" }
+  | { kind: "extraFull"; names: number }
+  | { kind: "extraClosed" };
+
+export function endNews(picked: number, { extraRounds }: ExtraRounds): EndNews {
+  if (!extraRounds) return { kind: "over" };
+  if (picked < turnCount(extraRounds)) return { kind: "extraClosed" };
+  return { kind: "extraFull", names: INITIAL_ROUNDS + extraRounds };
+}
 
 /** Whose turn it is, as told to the friend looking. */
 export type TurnNews =
-  | { kind: "over" }
+  | EndNews
   | { kind: "yours" }
   | { kind: "starts"; friend: string }
   | { kind: "turnOf"; friend: string };
@@ -19,8 +40,8 @@ export const friendAt = (board: BoardView, position: number) =>
   board.players.find((player) => player.position === position)?.name ?? "";
 
 export function turnNews(board: BoardView): TurnNews {
-  const turn = nextTurn(board.picks.length);
-  if (!turn) return { kind: "over" };
+  const turn = nextTurn(board.picks.length, board);
+  if (!turn) return endNews(board.picks.length, board);
   if (board.onTurn) return { kind: "yours" };
   const friend = friendAt(board, turn.position);
   return { kind: board.picks.length === 0 ? "starts" : "turnOf", friend };
