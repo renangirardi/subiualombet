@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2027-01-01T19:35:11Z",
+  "updatedAt": "2027-01-01T20:16:31Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -834,7 +834,7 @@
     {
       "slug": "extra-round-opening",
       "brief": "docs/features/extra-round-opening.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2027-01-01T15:20:00Z",
       "baseline": {
         "recordedAt": "2027-01-01T15:14:17Z",
@@ -856,9 +856,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
-      }
+      },
+      "note": "Review, 2027-01-01: nothing blocking; three minor findings (a message that outlived its reason, fixed with a test, and two comments) fixed without another review pass, by the developer's choice. Not checked: opening a round against Neon (the app's first transaction with a lock), a screen reader, a real phone, Safari, Firefox. Publish together with extra-round, before 2027-02-01."
     }
   ],
   "deploys": [

@@ -87,7 +87,7 @@ The recommendation is to publish both together, before 2027-02-01, the first day
 - **extra-round** (`done`): The app keeps rounds beyond the fifth and plays them on the draft
   page, in the same snake order. The extra names count in the lists, the deaths and the scoreboard,
   and nothing already recorded changes.
-- **extra-round-opening** (`in-progress`): After a whole month without points, any friend can open
+- **extra-round-opening** (`done`): After a whole month without points, any friend can open
   an extra round, after a confirmation. It can be cancelled before its first pick.
 
 ### Later
