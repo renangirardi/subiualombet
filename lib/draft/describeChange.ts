@@ -33,6 +33,7 @@ export type TurnNews =
 export type Change =
   | { kind: "picked"; friend: string; name: string; turn: TurnNews }
   | { kind: "picks"; count: number; turn: TurnNews }
+  | { kind: "round"; opened: boolean; number: number; turn: TurnNews }
   | { kind: "drawn" | "redrawn"; year: number; turn: TurnNews }
   | { kind: "undone"; year: number };
 
@@ -59,6 +60,15 @@ function newPicks(
     .filter((pick) => !ignore(pick.number, pick.name));
 }
 
+/** The extra round that `now` has more or less than `before`, or null. */
+function roundChange(before: BoardView, now: BoardView, turn: TurnNews) {
+  const had = before.extraRounds ?? 0;
+  const has = now.extraRounds ?? 0;
+  if (had === has) return null;
+  const number = INITIAL_ROUNDS + Math.max(had, has);
+  return { kind: "round", opened: has > had, number, turn } as const;
+}
+
 /**
  * What there is to tell between two boards of a year, or null. Corrections,
  * names and photos are not told. `ownSave` says which picks were saved on this
@@ -78,7 +88,7 @@ export function describeChange(
   const picks = newPicks(before, now, (number, name) =>
     ownSave(now.startedAt, number, name),
   );
-  if (picks.length === 0) return null;
+  if (picks.length === 0) return roundChange(before, now, turn);
   if (picks.length > 1) return { kind: "picks", count: picks.length, turn };
   const [{ number, name }] = picks;
   const friend = friendAt(now, turnPosition(number));

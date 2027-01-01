@@ -104,9 +104,10 @@ describe.skipIf(!testDatabaseUrl)("extra-round turns", () => {
     it("refuses a turn of a round that was not opened", async () => {
       const { friends, draft } = await draftOf2027();
       await addPicks(2027);
+      const logged = pickLogs().length;
       const answer = await pick(friends.Bia, draft, 21, "Gal Costa");
-      expect(answer).toStrictEqual(refused("failed"));
-      expect(pickLogs().at(-1)).toMatchObject({ reason: "bad_request" });
+      expect(answer).toStrictEqual(refused("round_closed"));
+      expect(pickLogs()).toHaveLength(logged);
       expect(await getDb().pick.count()).toBe(20);
     });
 
@@ -139,7 +140,7 @@ describe.skipIf(!testDatabaseUrl)("extra-round turns", () => {
       await addPicks(2028);
       await openExtraRound(6, 1, 2028);
       expect(await pick(friends.Bia, draft, 21, "Gal Costa")).toStrictEqual(
-        refused("failed"),
+        refused("round_closed"),
       );
       expect(await extraPicks()).toEqual([]);
     });

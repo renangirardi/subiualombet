@@ -10,7 +10,10 @@ export type PickStep =
   /** The year's draft is not the one the friend was looking at. */
   | "undone"
   | "not_a_player"
-  /** A turn above 20 of a round that the year does not have. */
+  /**
+   * A turn above 20 of a round that the year does not have, asked by another
+   * than its owner or before pick 20.
+   */
   | "no_round"
   /** This friend already saved this name for this turn. */
   | "saved"
@@ -63,7 +66,12 @@ export function planPick(
   if (season?.createdAt.toISOString() !== asked.startedAt) return "undone";
   const player = season.players.find((each) => each.user.email === asked.email);
   if (!player) return "not_a_player";
-  if (lacksRound(season, asked.number)) return "no_round";
+  if (lacksRound(season, asked.number)) {
+    // Its owner saw the turn, so the round was cancelled since.
+    const own = turnPosition(asked.number) === player.position;
+    const done = season.picks.length >= INITIAL_TURNS;
+    return own && done ? "round_closed" : "no_round";
+  }
   const taken = season.picks.find((pick) => pick.number === asked.number);
   if (taken) {
     const own = turnPosition(asked.number) === player.position;
