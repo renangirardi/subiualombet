@@ -42,7 +42,7 @@ export type UndoResult = { problem: "replaced" | "picked" | "failed" | null };
  * request. `undone`: that draft is gone. `turn_over`: the turn has passed.
  * `not_registered`: the name is not in the list of registered names. For an
  * extra round only, `already_dead`: the name is among the deaths outside the
- * lists; `round_closed`: the year is over.
+ * lists; `round_closed`: the year is over, or the round was cancelled.
  */
 export type PickResult = {
   problem:

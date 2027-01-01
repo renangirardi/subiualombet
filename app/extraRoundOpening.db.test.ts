@@ -1,5 +1,6 @@
 // Criterion 3 of docs/features/extra-round-opening.md, on the server:
-// opening a round, what it leaves alone, every refusal and the logs. The real sign-in, check, page, actions and database.
+// opening a round, what it leaves alone, every refusal and the logs. The real
+// sign-in, check, page, actions and database.
 import { revalidatePath } from "next/cache";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cancelRoundAction, openRoundAction } from "@/app/extraRoundActions";
