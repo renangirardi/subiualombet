@@ -93,6 +93,18 @@ describe("extra-round-opening: after an opening", () => {
     },
   );
 
+  it("drops the message of had_points once the month is offered again", async () => {
+    const view = drawRounds();
+    const answer = holdCall(openCall);
+    await open();
+    await answer("had_points", () => view.page(viewWith()));
+    expect(alerts()).toEqual([HAD_POINTS]);
+    // The death was undone on this page.
+    view.page(viewWith({ offer: OFFER }));
+    expect(alerts()).toEqual([]);
+    expect(button("Abrir a rodada 6")).toBeDefined();
+  });
+
   it("forgets the message when the next question opens", async () => {
     drawRounds();
     const answer = holdCall(openCall);

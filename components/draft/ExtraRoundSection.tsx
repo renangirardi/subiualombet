@@ -22,12 +22,15 @@ type Props = Draft & {
 };
 
 /** What the last answer says of this draft, or null. */
-function said(notice: RoundNotice | null, startedAt: string) {
+function said({ notice, startedAt, section }: Props) {
   if (!notice || notice.startedAt !== startedAt) return null;
   // A draft undone is told of at the top of the page.
   if (notice.problem === "undone") return null;
   if (notice.action === "open") {
     const { problem, month } = notice;
+    // The month is offered again: its death was undone since.
+    if (problem === "had_points" && section?.offer?.month === month)
+      return null;
     return problem && text.openProblems[problem](month);
   }
   const { problem, number } = notice;
@@ -91,8 +94,8 @@ type OpenProps = Draft &
 
 /** The offer of an extra round and the round that can still be cancelled. */
 export function ExtraRoundSection(props: Props) {
-  const { section, notice, pending, onAsk, year, startedAt } = props;
-  const message = said(notice, startedAt);
+  const { section, pending, onAsk, year, startedAt } = props;
+  const message = said(props);
   const { offer, open } = section ?? {};
   if (!offer && !open && !message) return null;
   return (
