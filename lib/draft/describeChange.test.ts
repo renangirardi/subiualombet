@@ -157,3 +157,28 @@ describe("extra-round: why no turn is pending", () => {
     expect(turnNews(after)).toEqual({ kind: "turnOf", friend: "Duda" });
   });
 });
+
+describe("extra-round-opening: telling of a round", () => {
+  const rounds = (extraRounds?: number, picks = TWENTY) =>
+    board(picks, extraRounds ? { extraRounds } : {});
+
+  it.each([
+    ["the first opened", rounds(), rounds(1), true, 6],
+    ["a second opened", rounds(1), rounds(2), true, 7],
+    ["the only one cancelled", rounds(1), rounds(), false, 6],
+    ["the second cancelled", rounds(2), rounds(1), false, 7],
+  ])("names the round: %s", (_, before, now, opened, number) => {
+    expect(describeChange(before, now, notOwn)).toMatchObject({
+      kind: "round",
+      opened,
+      number,
+    });
+  });
+
+  it("tells the pick only when the same update brings one", () => {
+    const now = rounds(1, [...TWENTY, "Jô"]);
+    expect(describeChange(rounds(), now, notOwn)).toMatchObject({
+      kind: "picked",
+    });
+  });
+});

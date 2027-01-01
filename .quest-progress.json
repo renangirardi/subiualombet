@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-31T23:50:04Z",
+  "updatedAt": "2027-01-01T20:16:31Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-12-24T02:04:13Z",
@@ -830,6 +830,36 @@
         }
       },
       "note": "Review, 2026-12-31: nothing blocking; two minor findings (a wrong comment, a blank line, both in test files) fixed without another review pass, by the developer's choice. docs/architecture.md is owed to Loremaster before extra-round-opening, which must open and cancel rounds under a lock on the season row. Merging migrates production: a Neon backup branch comes first. Not checked: two real browsers, a screen reader, a real phone, Safari, Firefox."
+    },
+    {
+      "slug": "extra-round-opening",
+      "brief": "docs/features/extra-round-opening.md",
+      "status": "done",
+      "forgedAt": "2027-01-01T15:20:00Z",
+      "baseline": {
+        "recordedAt": "2027-01-01T15:14:17Z",
+        "passing": 3830,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Review, 2027-01-01: nothing blocking; three minor findings (a message that outlived its reason, fixed with a test, and two comments) fixed without another review pass, by the developer's choice. Not checked: opening a round against Neon (the app's first transaction with a lock), a screen reader, a real phone, Safari, Firefox. Publish together with extra-round, before 2027-02-01."
     }
   ],
   "deploys": [

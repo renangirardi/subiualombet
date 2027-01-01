@@ -3,6 +3,7 @@
 import { useLayoutEffect } from "react";
 import { useLiveSeason, type Page } from "@/hooks/useLiveSeason";
 import type { CorrectionResult, PickResult } from "@/lib/draft/draftState";
+import { turnCount } from "@/lib/draft/turnPosition";
 import { Announcer } from "./Announcer";
 import { CorrectionProvider } from "./CorrectionProvider";
 import { DraftBoard } from "./DraftBoard";
@@ -34,6 +35,7 @@ export function LiveDraft({ year, page, ...actions }: Props) {
   const startedAt = board?.startedAt ?? null;
   const picked = board?.picks.length ?? 0;
   const onTurn = board?.onTurn ?? false;
+  const turns = turnCount(board?.extraRounds);
 
   return (
     // Around the board, so that they outlive one that an undo removed.
@@ -41,7 +43,7 @@ export function LiveDraft({ year, page, ...actions }: Props) {
       <PickProvider
         action={pick}
         addNames={register}
-        shown={{ startedAt, picked, onTurn }}
+        shown={{ startedAt, picked, onTurn, turns }}
       >
         <LiveNotice notice={notice} onResume={live.resume} />
         {board ? <DraftBoard {...board} /> : <NoDraft year={year} />}

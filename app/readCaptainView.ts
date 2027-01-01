@@ -1,13 +1,34 @@
 import { findCaptainSeason } from "@/lib/db/captains";
 import { findDeaths } from "@/lib/db/deaths";
+import { findRoundFacts } from "@/lib/db/extraRounds";
 import { findExtraPickTimes } from "@/lib/db/picks";
 import { findUnlistedDeaths } from "@/lib/db/unlistedDeaths";
-import { overView, type CaptainView } from "@/lib/draft/captain";
+import { overView, type CaptainView, type OverView } from "@/lib/draft/captain";
 import { todayOfGame } from "@/lib/draft/death";
+import { roundSection } from "@/lib/draft/roundOpening";
 import { INITIAL_TURNS } from "@/lib/draft/turnPosition";
 import { errorCode } from "@/lib/logging/errorCode";
 import { logEvent } from "@/lib/logging/logEvent";
 import { readDraftBoard } from "./readDraftState";
+
+/** The offer and the round to cancel, for a player; nothing to add without. */
+async function readRoundSection(year: number, createdAt: Date, view: OverView) {
+  if (!view.own) return {};
+  const facts = await findRoundFacts(year, createdAt);
+  const section = facts && roundSection(year, facts, view.deaths, new Date());
+  return section ? { roundSection: section } : {};
+}
+
+/** The day of each extra name's pick, in a year with extra rounds. */
+async function readPickDays(year: number, createdAt: Date, view: OverView) {
+  if (!view.extraRounds) return {};
+  const times = await findExtraPickTimes(year, createdAt);
+  const pickedOn = times.map(({ number, createdAt }) => ({
+    number,
+    date: todayOfGame(createdAt),
+  }));
+  return { pickedOn };
+}
 
 /**
  * A year's captains as their page shows them to the friend of this address, or
@@ -40,13 +61,11 @@ export async function readCaptainView(
     const deaths = await findDeaths(year, season.createdAt);
     const unlisted = await findUnlistedDeaths(year, season.createdAt);
     const view = { ...overView(board, captains, deaths), unlisted };
-    if (!board.extraRounds) return view;
-    const times = await findExtraPickTimes(year, season.createdAt);
-    const pickedOn = times.map(({ number, createdAt }) => ({
-      number,
-      date: todayOfGame(createdAt),
-    }));
-    return { ...view, pickedOn };
+    return {
+      ...view,
+      ...(await readRoundSection(year, season.createdAt, view)),
+      ...(await readPickDays(year, season.createdAt, view)),
+    };
   } catch (error) {
     logEvent("error", "draft_read_failed", errorCode(error));
     return "unavailable";

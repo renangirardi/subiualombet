@@ -11,6 +11,8 @@ export type ShownTurn = {
   startedAt: string | null;
   picked: number;
   onTurn: boolean;
+  /** How many turns the draft has; without it, none was taken away. */
+  turns?: number;
 };
 
 /**
@@ -24,5 +26,9 @@ export function listClosing(
   if (shown.startedAt === null) return { problem: null };
   if (shown.startedAt !== listed.startedAt) return { problem: "undone" };
   if (shown.picked >= listed.number) return { problem: "turn_over" };
+  // Its extra round was cancelled.
+  if (shown.turns !== undefined && listed.number > shown.turns) {
+    return { problem: "round_closed" };
+  }
   return shown.onTurn ? null : { problem: null };
 }

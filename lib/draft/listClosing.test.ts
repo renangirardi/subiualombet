@@ -26,3 +26,15 @@ describe("pick-from-list criterion 5: what closes the open list", () => {
     expect(listClosing(listed, shown)).toEqual({ problem: "undone" });
   });
 });
+
+describe("extra-round-opening: a list of a round that is gone", () => {
+  const listed = { year: 2027, startedAt: STARTED, number: 25 };
+  const shown = { startedAt: STARTED, picked: 24, onTurn: false };
+
+  it.each([
+    ["its round cancelled", 24, { problem: "round_closed" }],
+    ["its round still there, and the turn another's", 28, { problem: null }],
+  ])("closes with %s", (_, turns, closing) => {
+    expect(listClosing(listed, { ...shown, turns })).toStrictEqual(closing);
+  });
+});

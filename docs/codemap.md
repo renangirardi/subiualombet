@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-31 by Artificer (extra-round).
+> of truth. Updated 2027-01-01 by Artificer (extra-round-opening).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -101,8 +101,9 @@ The files to open first.
   `lib/draft/planPick.ts`,
   `app/readExtraFacts.ts` (year over, names outside the lists), `lib/db/picks.ts`,
   `lib/messages/extraRoundMessages.ts`, `components/draft/correctionProblems.ts`,
-  `testing/extraRound.harness.ts` (opens a round: nothing in the app does yet),
-  `prisma/migrations/20261231220000_add_extra_rounds/`
+  `testing/extraRound.harness.ts`, `prisma/migrations/20261231220000_add_extra_rounds/`
+- `extra-round-opening` — `lib/draft/roundOpening.ts` (rules), `lib/db/extraRounds.ts` (writes
+  `extra_rounds`), `app/changeExtraRound.ts`, `components/draft/ExtraRoundSection.tsx`
 - (shared) — `components/draft/ConfirmDialog.tsx`, `components/draft/useConfirmedAction.ts`,
   `components/draft/PlayerIdentity.tsx`, `components/draft/BackLink.tsx`,
   `components/draft/draft.module.css`, `components/draft/useFocusRequest.ts`,
@@ -132,6 +133,7 @@ The files to open first.
   (`app/changeDeath.ts`)
 - `app/unlistedDeathActions.ts` — server actions that record the death of someone in no list and
   undo the record (`app/changeUnlistedDeath.ts`)
+- `app/extraRoundActions.ts` — server actions that open an extra round and cancel one
 - `app/names/page.tsx` — the registered names, the field that adds them and the search that removes
   (`app/readNames.ts`)
 - `app/nameActions.ts` — server actions that register names and remove one

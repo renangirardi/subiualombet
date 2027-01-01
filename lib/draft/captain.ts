@@ -3,6 +3,7 @@
 // id: all of them may reach the browser.
 import type { Death } from "./death";
 import type { BoardView, OrderPlayer } from "./draftState";
+import type { RoundSection } from "./roundOpening";
 import { INITIAL_TURNS, turnPosition } from "./turnPosition";
 import type { UnlistedDeath } from "./unlistedDeath";
 
@@ -42,6 +43,8 @@ export type OverView = {
   unlisted?: readonly UnlistedDeath[];
   /** How many extra rounds the year has; absent when it has none. */
   extraRounds?: number;
+  /** For a player only, and only with an offer or a round to cancel. */
+  roundSection?: RoundSection;
   /** The day each extra name was picked, by turn. */
   pickedOn?: readonly PickDay[];
 };

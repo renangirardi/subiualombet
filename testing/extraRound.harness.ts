@@ -1,5 +1,5 @@
-// Writes extra rounds and their picks to the disposable database, as
-// `extra-round-opening` will: nothing in the app opens a round yet.
+// Writes extra rounds and their picks to the disposable database, for tests of
+// rounds already open.
 import { getDb } from "@/lib/db/getDb";
 import { normalizePickName } from "@/lib/draft/pickName";
 import { roundOfTurn, turnPosition } from "@/lib/draft/turnPosition";

@@ -26,6 +26,11 @@ function changeText(before: Shown, now: Shown, ownSave: OwnSave) {
   const change = describeChange(before, now, ownSave);
   if (!change) return null;
   if (change.kind === "undone") return text.undone(change.year);
+  if (change.kind === "round") {
+    const { roundOpened, roundCancelled } = extraRoundMessages;
+    const round = (change.opened ? roundOpened : roundCancelled)(change.number);
+    return `${round} ${turnText(change.turn)}`;
+  }
   const news =
     change.kind === "picked"
       ? text.picked(named(change.friend), change.name)

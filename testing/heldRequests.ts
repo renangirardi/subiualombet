@@ -34,6 +34,7 @@ export async function holdEach(moment: "BEFORE" | "AFTER", event: string) {
 
 export async function releaseHolds() {
   await sql("DROP TRIGGER IF EXISTS held ON picks");
+  await sql("DROP TRIGGER IF EXISTS held ON extra_rounds");
   await sql("DROP TRIGGER IF EXISTS held ON seasons");
   await sql("DROP TRIGGER IF EXISTS held ON season_players");
   await sql("DROP TRIGGER IF EXISTS held ON deaths");
@@ -65,4 +66,45 @@ export async function inOrder<A, B>(
     { timeout: 10_000 },
   );
   return Promise.all([started.one, started.two]);
+}
+
+/**
+ * Starts `held`, waits until the trigger holds it, runs `other` to its end,
+ * which waits for nothing, and only then lets `held` go.
+ */
+export async function whileHeld<A, B>(
+  held: () => Promise<A>,
+  other: () => Promise<B>,
+): Promise<[A, B]> {
+  const started = await getDb().$transaction(
+    async (tx) => {
+      await tx.$executeRawUnsafe(`SELECT pg_advisory_xact_lock(${LOCK})`);
+      const one = held();
+      await seen(["advisory"]);
+      return { one, other: await other() };
+    },
+    { timeout: 10_000 },
+  );
+  return [await started.one, started.other];
+}
+
+/**
+ * Locks the season's row, starts the request, waits until it waits for the row,
+ * runs `meanwhile` and only then lets go.
+ */
+export async function whileSeasonLocked<A>(
+  request: () => Promise<A>,
+  meanwhile: () => void,
+): Promise<A> {
+  const started = await getDb().$transaction(
+    async (tx) => {
+      await tx.$queryRaw`SELECT id FROM seasons FOR UPDATE`;
+      const one = request();
+      await seen(["transactionid"]);
+      meanwhile();
+      return { one };
+    },
+    { timeout: 10_000 },
+  );
+  return started.one;
 }

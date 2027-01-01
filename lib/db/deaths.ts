@@ -1,3 +1,4 @@
+import type { Prisma } from "./generated/client";
 import { getDb } from "./getDb";
 
 // A `date` column goes through Prisma as midnight UTC of that day.
@@ -12,8 +13,12 @@ export type DeathPick = {
 };
 
 /** The recorded deaths of that very draft, each with its pick's turn. */
-export async function findDeaths(year: number, createdAt: Date) {
-  const deaths = await getDb().death.findMany({
+export async function findDeaths(
+  year: number,
+  createdAt: Date,
+  db: Prisma.TransactionClient = getDb(),
+) {
+  const deaths = await db.death.findMany({
     where: { pick: { season: { year, createdAt } } },
     select: { diedOn: true, pick: { select: { number: true } } },
   });
