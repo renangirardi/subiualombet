@@ -1,15 +1,22 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { CaptainResult, CaptainView } from "@/lib/draft/captain";
+import type { CaptainResult, CaptainView, OverView } from "@/lib/draft/captain";
 import { messages } from "@/lib/messages/messages";
 import { CaptainWays } from "./CaptainWays";
 import { ConfirmCaptain } from "./ConfirmCaptain";
+import { ConfirmExtraRound } from "./ConfirmExtraRound";
 import styles from "./draft.module.css";
+import { ExtraRoundSection } from "./ExtraRoundSection";
 import { OverSeason } from "./OverSeason";
 import { OwnCaptainSection } from "./OwnCaptainSection";
 import { useCaptainChoice } from "./useCaptainChoice";
 import type { DeathActions } from "./useDeaths";
+import {
+  useExtraRound,
+  type ExtraRoundControls,
+  type RoundActions,
+} from "./useExtraRound";
 import { useRecords, type UnlistedActions } from "./useUnlistedDeaths";
 
 type Props = {
@@ -21,6 +28,8 @@ type Props = {
   unlisted?: UnlistedActions;
   /** Whether the lists' year has ended. Without it, there is no scoreboard. */
   yearOver?: boolean;
+  /** Sent only with an offer or a round to cancel. */
+  rounds?: RoundActions;
 };
 
 function headingOf(view: CaptainView) {
@@ -74,15 +83,83 @@ function isReplaced(
   );
 }
 
-/** The captain's choice and the deaths, which hold each other back. */
-function useRoom({ view, action, deaths, unlisted }: Props) {
+/** The choice, the extra round and the deaths, which hold each other back. */
+function useRoom({ view, action, deaths, unlisted, rounds }: Props) {
   const startedAt = "startedAt" in view ? view.startedAt : null;
   const choice = useCaptainChoice(action, startedAt);
-  // One state for the choice, the records and the undos.
-  const records = useRecords(deaths, unlisted, choice.pending);
+  const round = useExtraRound(rounds);
+  // One state for all of them: while one is on its way, no other is sent.
+  const elsewhere = choice.pending || round.pending;
+  const records = useRecords(deaths, unlisted, elsewhere);
   const notices = [records.deaths.notice, records.unlisted.notice];
-  const replaced = isReplaced(startedAt, notices);
-  return { startedAt, choice, records, replaced };
+  const replaced = isReplaced(startedAt, [...notices, round.notice]);
+  return { startedAt, choice, round, records, replaced };
+}
+
+/** One's own captain and the extra round, above the rest: for a player only. */
+function OwnPart(props: {
+  view: OverView;
+  message: ReactNode;
+  pending: boolean;
+  onChoose: ReturnType<typeof useCaptainChoice>["choose"];
+  round: ExtraRoundControls;
+}) {
+  const { view, message, pending, onChoose, round } = props;
+  const { year, startedAt, own, extraRounds, roundSection } = view;
+  if (!own) return null;
+  return (
+    <>
+      <OwnCaptainSection
+        own={own}
+        extra={extraRounds !== undefined}
+        message={message}
+        pending={pending}
+        onChoose={(name) => {
+          if (!pending) onChoose({ ...name, year, startedAt });
+        }}
+      />
+      <ExtraRoundSection
+        year={year}
+        startedAt={startedAt}
+        section={roundSection}
+        notice={round.notice}
+        pending={pending}
+        onAsk={(target, from) => {
+          if (!pending) round.ask(target, from);
+        }}
+      />
+    </>
+  );
+}
+
+/** The question open, about a captain or an extra round. */
+function Confirmations(props: {
+  choice: ReturnType<typeof useCaptainChoice>;
+  round: ExtraRoundControls;
+  pending: boolean;
+}) {
+  const { choice, round, pending } = props;
+  const { confirming } = choice;
+  return (
+    <>
+      {confirming !== null && (
+        <ConfirmCaptain
+          name={confirming.name}
+          pending={pending}
+          onConfirm={() => choice.confirm(confirming)}
+          onBack={choice.back}
+        />
+      )}
+      {round.confirming !== null && (
+        <ConfirmExtraRound
+          target={round.confirming}
+          pending={pending}
+          onConfirm={() => round.confirm(round.confirming!)}
+          onBack={round.back}
+        />
+      )}
+    </>
+  );
 }
 
 /**
@@ -91,8 +168,8 @@ function useRoom({ view, action, deaths, unlisted }: Props) {
  */
 export function CaptainRoom(props: Props) {
   const { view, deaths: actions, yearOver } = props;
-  const { startedAt, choice, records, replaced } = useRoom(props);
-  const { confirming, problem, choose, confirm, back } = choice;
+  const { startedAt, choice, round, records, replaced } = useRoom(props);
+  const { problem, choose } = choice;
   const { deaths } = records;
   const message = problem && (
     <Alert>{messages.captain.problems[problem]}</Alert>
@@ -112,31 +189,19 @@ export function CaptainRoom(props: Props) {
           unlistedActions={props.unlisted}
           yearOver={yearOver}
         >
-          {view.own && (
-            <OwnCaptainSection
-              own={view.own}
-              extra={view.extraRounds !== undefined}
-              message={!atTop && message}
-              pending={deaths.pending}
-              onChoose={(name) => {
-                if (deaths.pending) return;
-                choose({ ...name, year: view.year, startedAt: view.startedAt });
-              }}
-            />
-          )}
+          <OwnPart
+            view={view}
+            message={!atTop && message}
+            pending={deaths.pending}
+            onChoose={choose}
+            round={round}
+          />
         </OverSeason>
       )}
       <CaptainWays
         draftYear={startedAt !== null && "year" in view ? view.year : null}
       />
-      {confirming !== null && (
-        <ConfirmCaptain
-          name={confirming.name}
-          pending={deaths.pending}
-          onConfirm={() => confirm(confirming)}
-          onBack={back}
-        />
-      )}
+      <Confirmations choice={choice} round={round} pending={deaths.pending} />
     </>
   );
 }

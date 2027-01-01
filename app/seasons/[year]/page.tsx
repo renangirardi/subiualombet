@@ -8,6 +8,7 @@ import { messages } from "@/lib/messages/messages";
 import { captainAction } from "../../captainActions";
 import { recordDeathAction, removeDeathAction } from "../../deathActions";
 import { readCaptainView } from "../../readCaptainView";
+import { cancelRoundAction, openRoundAction } from "../../extraRoundActions";
 import { readFriend } from "../../readFriend";
 import { unavailableView } from "../../unavailableView";
 import {
@@ -43,6 +44,11 @@ export default async function SeasonPage({ params }: Props) {
   };
   // A year is over once the dates of the next one are open.
   const yearOver = year !== null && datesOpen(year + 1, today);
+  // Only with something to act on, so that the page is otherwise as it was.
+  const rounds =
+    view.kind === "over" && view.roundSection
+      ? { rounds: { open: openRoundAction, cancel: cancelRoundAction } }
+      : {};
   return (
     <NightView wide={view.kind === "over"}>
       <CaptainRoom
@@ -52,6 +58,7 @@ export default async function SeasonPage({ params }: Props) {
         deaths={deaths}
         unlisted={unlisted}
         yearOver={yearOver}
+        {...rounds}
       />
     </NightView>
   );
