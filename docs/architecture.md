@@ -56,8 +56,8 @@ Rules of the model:
 - Picks are never deleted and never change owner. The integrity rules below rely on this.
 
 ## Draft integrity under simultaneous requests
-The server decides everything; the browser only proposes. Unique constraints settle races, so no
-lock or queue is needed.
+The server decides; the browser only proposes. Unique constraints settle races. Only opening and
+cancelling an extra round, which alone write `extra_rounds`, first lock the season's row.
 - **One draft per year, one order**: the season and its four players are created in one
   transaction. A second start hits the unique `year` and returns the existing draft.
 - **Random order**: shuffled on the server with a cryptographic random source, then never changed.

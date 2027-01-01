@@ -340,20 +340,20 @@ such as one of an earlier year, is deleted from the `dev` database by hand, with
 **A deleted real draft cannot be drawn again in the same order.** Never remove the address
 condition, and check the branch before running anything.
 
-**Try an extra round.** Nothing in the app opens one yet. On a complete draft of 2027 (20 picks),
-started by a made-up friend, run this in the `dev` database, checking as in steps 1 to 3 above that
-it is `dev`. It opens round 6 for January; the friend on turn then picks on the draft's page. Delete
-this draft with steps 4 to 6, which take the round with it.
+**Try an extra round.** A round can be opened only in the month after one without points, so try it
+by changing your computer's date: on your computer, with the `dev` database and made-up friends
+only. It works when the draft is completed from January to October.
 
-```sql
-INSERT INTO extra_rounds (season_id, number, dry_month, opened_by_user_id)
-SELECT s.id, 6, 1, s.started_by_user_id
-FROM seasons s
-JOIN users u ON u.id = s.started_by_user_id
-WHERE s.year = 2027
-  AND u.email LIKE '%@example.com'
-  AND (SELECT count(*) FROM picks p WHERE p.season_id = s.id) >= 20;
-```
+1. Complete a test draft of this year (20 picks).
+2. Set the computer's date to the first day of the month after next: in January, 1 March. The whole
+   month in between then has no points.
+3. Restart `npm run dev`, sign in again and open the year's page,
+   <http://localhost:3000/seasons/2027> for 2027. Press **Abrir a rodada 6**.
+4. Put the date back at the end.
+
+**Not checked:** that the connection to Neon accepts a changed date. Its certificate may be refused.
+No statement is run, in any database. To delete this draft afterwards, use steps 4 to 6 above, which
+take the round with it.
 
 **Never run a statement by hand in production.**
 

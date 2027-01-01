@@ -669,3 +669,20 @@ and two deaths.
 
 Not checked: a screen reader, a real phone, Safari, Firefox, the built app, 180 px wide and
 enlarged text.
+
+## Extra round opening, by-hand checks (2027-01-01)
+
+`next dev` with the test sign-in and four made-up friends on a disposable local database, in
+Chromium, at 360 px and 1280 px. The server's clock was shifted to February and March 2027.
+
+- The year page with the offer, the open round and both at once, with 80-character friends' names
+  and picks: neither it, its two dialogs nor the draft page scrolls sideways.
+- Screenshots of the offer, the open round, each dialog and each message showed no overlap at 360 px
+  and 1280 px. With the 80-character names, only 360 px was looked at; 1280 px was measured.
+- After "Voltar" the focus is on the button used; after an opening, a cancellation and a refusal,
+  on the section's heading.
+- A draft page with the list open closed it and said so as the round was cancelled; an open
+  confirmation stayed and got the same message once sent.
+
+Not checked: axe in a browser, a screen reader, a real phone, Safari, Firefox, the built app, 180 px
+wide and enlarged text.
