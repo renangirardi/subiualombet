@@ -97,8 +97,18 @@ describe("extra-round: what to do about an extra pick", () => {
   it.each([
     ["no extra round", full([]), asked(BIA, 21)],
     ["a round not opened yet", full([6]), asked(CAIO, 25)],
-  ])("finds no round with %s", (_, stored, request) => {
-    expect(planPick(stored, request)).toBe("round_closed");
+  ])(
+    "tells the turn's owner the round is closed with %s",
+    (_, stored, request) => {
+      expect(planPick(stored, request)).toBe("round_closed");
+    },
+  );
+
+  it.each([
+    ["another than the turn's owner", full([]), asked(CAIO, 21)],
+    ["nineteen picks", season(..."ABCDEFGHIJKLMNOPQRS"), asked(BIA, 21)],
+  ])("finds no round for %s", (_, stored, request) => {
+    expect(planPick(stored, request)).toBe("no_round");
   });
 
   it("refuses another friend's turn, a later turn and a repeated name", () => {
